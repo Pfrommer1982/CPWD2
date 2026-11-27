@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { getProjectText } from '~/data/projects'
+
+const { locale } = useI18n()
 import type { ProjectGalleryItem } from '~/data/projects'
 
 defineProps<{ items: ProjectGalleryItem[] }>()
@@ -39,13 +42,13 @@ onMounted(async () => {
       :class="`gallery-item--${item.layout}`"
     >
       <template v-if="item.type === 'image' || !item.type">
-        <img :src="item.src" :alt="item.alt || item.caption || ''" loading="lazy" class="gallery-item__media">
+        <img :src="item.src" :alt="getProjectText(item.alt || item.caption || '', locale)" loading="lazy" class="gallery-item__media">
       </template>
       <template v-else-if="item.type === 'video'">
         <video :src="item.src" controls class="gallery-item__media" />
       </template>
       <p v-if="item.caption" class="gallery-item__caption">
-        {{ item.caption }}
+        {{ getProjectText(item.caption, locale) }}
       </p>
     </div>
   </div>

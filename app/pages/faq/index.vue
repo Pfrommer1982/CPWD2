@@ -377,6 +377,7 @@ onMounted(async () => {
   }
 
   &__title {
+    @include type-page-title;
     margin-top: $space-5;
     max-width: 14ch;
   }
@@ -594,10 +595,9 @@ onMounted(async () => {
   }
 
   &__title {
+    @include type-section-title;
     margin-top: $space-2;
-    font-size: $text-2xl;
-    font-weight: 500;
-    letter-spacing: $tracking-tight;
+
     color: $color-text;
   }
 
@@ -636,9 +636,9 @@ onMounted(async () => {
   }
 
   &__title {
+    @include type-section-title;
     margin-top: $space-4;
-    font-size: $text-2xl;
-    font-weight: 500;
+
     max-width: 18ch;
   }
 

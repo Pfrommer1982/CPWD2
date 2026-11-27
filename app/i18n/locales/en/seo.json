@@ -2,11 +2,11 @@
   "seo": {
     "home": {
       "title": "Custom website, built in the Netherlands",
-      "description": "CPWD builds bespoke websites and web apps from the Netherlands. One-page sites from €175, business sites from €325. Get a no-obligation estimate in the planner."
+      "description": "Need a website, webshop or web app? CPWD builds custom projects from Berghem, the Netherlands. Business websites from €325. Explore the work and pricing."
     },
     "about": {
       "title": "Web development studio, Netherlands",
-      "description": "CPWD is a web development studio in the Netherlands. Bespoke websites, web apps and hosting, from brief to launch."
+      "description": "Meet Christoph, the designer and developer behind CPWD. Direct contact and clear agreements from first idea to live website."
     },
     "work": {
       "title": "Web design portfolio",
@@ -14,23 +14,19 @@
     },
     "services": {
       "title": "Web design and web development",
-      "description": "Web design, web development, hosting, motion and sound at CPWD. One studio in the Netherlands, from brief to a live custom website."
+      "description": "Have your website built by CPWD: design, development and optional hosting, with a fixed quote before work starts."
     },
     "contact": {
-      "title": "Contact, commission a website",
-      "description": "Need a website built? Email info{'@'}cpwd.nl. CPWD is a web development studio in the Netherlands and replies personally within 24 hours on business days."
+      "title": "Contact",
+      "description": "A question, idea or project? Contact CPWD using the contact form or send us an email."
     },
     "faq": {
       "title": "Website knowledge base",
       "description": "Answers about commissioning a website: pricing, timeline, technology, SEO and maintenance. The knowledge base of web studio CPWD."
     },
-    "websiteScanner": {
-      "title": "Free website scan",
-      "description": "Free scan of speed, SEO, accessibility and technical quality. CPWD turns the measurement into a clear report about your website."
-    },
     "projectEstimator": {
-      "title": "Website price estimate",
-      "description": "What does a website cost? Answer a few questions and get a no-obligation price indication for a custom site from CPWD."
+      "title": "Website pricing | CPWD",
+      "description": "What does a website cost? See starting prices for one-page sites, business websites, webshops and web apps from CPWD. Request a personal estimate if you need one."
     },
     "privacy": {
       "title": "Privacy policy",

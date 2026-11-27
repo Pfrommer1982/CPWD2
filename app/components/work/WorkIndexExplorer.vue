@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getProjectText } from '~/data/projects'
 import type { Project } from '~/data/projects'
 
 const props = defineProps<{
@@ -25,6 +26,14 @@ const yearRange = computed(() => {
 
 function padIndex(index: number) {
   return String(index + 1).padStart(2, '0')
+}
+
+function projectCategory(project: Project) {
+  return getProjectText(project.category, locale.value)
+}
+
+function projectSubtitle(project: Project) {
+  return getProjectText(project.subtitle, locale.value)
 }
 
 onMounted(async () => {
@@ -111,7 +120,7 @@ onMounted(async () => {
 
         <div class="work-dossier__body">
           <div class="work-dossier__meta font-mono">
-            <span>{{ project.category }}</span>
+            <span>{{ projectCategory(project) }}</span>
             <span
               v-if="project.badge"
               class="work-dossier__badge"
@@ -123,7 +132,7 @@ onMounted(async () => {
           </h2>
 
           <p class="work-dossier__subtitle">
-            {{ project.subtitle }}
+            {{ projectSubtitle(project) }}
           </p>
 
           <ul v-if="project.technologies.length" class="work-dossier__tags font-mono">

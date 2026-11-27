@@ -786,6 +786,83 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       },
     ],
   },
+  {
+    slug: 'waarom-levert-mijn-website-geen-aanvragen-op',
+    categoryId: 'seo',
+    order: 4,
+    updated: '2026-11-27',
+    keywords: [
+      'website levert geen aanvragen op',
+      'website converteert niet',
+      'weinig contactaanvragen website',
+      'site levert geen klanten op',
+    ],
+    related: ['hoe-scoort-mijn-site-google', 'wat-is-seo-standaard', 'wat-doet-cpwd'],
+    question: {
+      nl: 'Waarom levert mijn website geen aanvragen op?',
+      en: 'Why is my website not bringing in enquiries?',
+    },
+    answer: {
+      nl: 'Vaak ontbreekt er duidelijkheid, bewijs of een logische volgende stap. Controleer eerst waar bezoekers afhaken en of de juiste mensen je pagina bereiken.',
+      en: 'Often, clarity, evidence or an obvious next step is missing. First check where visitors drop off and whether the right people reach your page.',
+    },
+    body: [
+      {
+        type: 'paragraph',
+        content: {
+          nl: 'Een website kan er goed uitzien en technisch prima werken, maar toch weinig gesprekken opleveren. Dat betekent niet automatisch dat je een nieuwe site nodig hebt. Begin met de boodschap en de route die een bezoeker doorloopt.',
+          en: 'A website can look good and work technically while still bringing in few conversations. That does not automatically mean you need a new site. Start with the message and the path a visitor follows.',
+        },
+      },
+      {
+        type: 'heading',
+        content: {
+          nl: 'Loop deze vijf vragen na',
+          en: 'Work through these five questions',
+        },
+      },
+      {
+        type: 'list',
+        content: {
+          nl: [
+            'Is op de eerste pagina meteen duidelijk welke diensten of producten je aanbiedt?',
+            'Sluit de inhoud aan op de reden waarom iemand op deze pagina terechtkomt?',
+            'Beantwoord je echte twijfels met relevant werk, ervaring of concrete uitleg?',
+            'Is er één duidelijke volgende stap, en is helder wat er na contact gebeurt?',
+            'Bereiken de bezoekers die je krijgt ook de juiste pagina en doelgroep?',
+          ],
+          en: [
+            'Does the first page make it clear which services or products you offer?',
+            'Does the content match the reason someone landed on that page?',
+            'Do relevant work, experience or clear explanations answer real concerns?',
+            'Is there one clear next step, and is it clear what happens after someone gets in touch?',
+            'Are the visitors you attract reaching the right page and audience?',
+          ],
+        },
+      },
+      {
+        type: 'heading',
+        content: {
+          nl: 'Meet gedrag dat tot een gesprek kan leiden',
+          en: 'Measure behaviour that can lead to a conversation',
+        },
+      },
+      {
+        type: 'paragraph',
+        content: {
+          nl: 'Kijk naar de herkomst en landingspagina van bezoekers, klikken op belangrijke acties en geslaagde aanvragen. Een klik is nog geen prospect, dus beoordeel ook of de aanvragen inhoudelijk passen. Tijd op de site op zichzelf vertelt niet of je aanbod landt.',
+          en: 'Look at visitor sources and landing pages, clicks on key actions, and successfully submitted enquiries. A click is not a prospect, so also assess whether enquiries are a good fit. Time on site alone does not tell you whether your offer is resonating.',
+        },
+      },
+      {
+        type: 'paragraph',
+        content: {
+          nl: 'Een eenvoudige eerste check: laat iemand uit je doelgroep alleen de eerste pagina lezen en vraag daarna welke diensten of producten je aanbiedt en wat diegene nu kan doen. Als het antwoord niet overeenkomt met wat je bedoelt, weet je waar je moet beginnen.',
+          en: 'A simple first check: ask someone in your target audience to read only the first page, then ask which services or products you offer and what they can do next. If their answer does not match what you intend, you know where to start.',
+        },
+      },
+    ],
+  },
 
   // ---------------------------------------------------------------
   // SUPPORT

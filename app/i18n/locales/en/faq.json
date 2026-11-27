@@ -2,7 +2,7 @@
   "faq": {
     "label": "KNOWLEDGE BASE",
     "heading": "Answers to your questions",
-    "intro": "Everything you want to know about working with CPWD: our approach, pricing, technology and what happens after launch. Question not listed? Feel free to get in touch.",
+    "intro": "Answers about my approach, pricing, technology and what happens after launch. Can’t find your question? Get in touch.",
     "searchPlaceholder": "Search a question...",
     "searchLabel": "Search the knowledge base",
     "clearSearch": "Clear search",
@@ -16,7 +16,7 @@
     "cta": {
       "label": "STILL QUESTIONS",
       "heading": "Can't find your question?",
-      "body": "Tell us about your project or ask your question directly. You get a personal reply within 24 hours on business days.",
+      "body": "Tell me about your project or ask your question directly. You’ll receive a personal reply.",
       "button": "Get in touch"
     }
   }

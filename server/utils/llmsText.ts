@@ -44,9 +44,9 @@ Werktaal: Nederlands en Engels. Klanten in Nederland en daarbuiten. De bedragen 
 - [Diensten](${siteUrl}/services): Webdesign, webdevelopment, hosting, motion, sound en merk
 - [Werk](${siteUrl}/work): Portfolio, waaronder CareerPulse en Accurate Black
 - [Over](${siteUrl}/about): Het bureau en de aanpak
-- [Website planner](${siteUrl}/project-estimator): Vrijblijvende prijsindicatie
-- [Website scanner](${siteUrl}/website-scanner): Gratis scan van snelheid, SEO en techniek
+- [Prijzen](${siteUrl}/project-estimator): Vanafprijzen en vrijblijvende persoonlijke prijsindicatie
 - [Kennisbank](${siteUrl}/faq): Vragen over prijs, proces, techniek en SEO
+- [Website laten maken in Berghem](${siteUrl}/website-laten-maken-berghem?lang=nl): Websiteontwikkeling vanuit Berghem, voor Oss en omgeving en projecten op afstand
 - [Contact](${siteUrl}/contact): info@cpwd.nl, antwoord binnen 24 uur op werkdagen
 
 ## Kennisbank

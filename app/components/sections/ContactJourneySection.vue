@@ -1,34 +1,36 @@
 <script setup lang="ts">
-import { useMediaQuery } from '@vueuse/core'
 import { localeList, resolveLocaleMessage } from '~/utils/i18n'
-import { resolveElementRef, type TemplateRefValue } from '~/utils/dom'
-import { CPWD_GITHUB_URL, CPWD_LINKEDIN_URL } from '~/constants/brand'
+import ContactTurnstile from '~/components/contact/ContactTurnstile.vue'
+import { PROJECT_PRICING } from '~/data/projectPricing'
 
 const contact = useSectionTranslations('contact')
-
-const isMobile = useMediaQuery('(max-width: 1099px)', { ssrWidth: 1100 })
-const layout = computed(() => (isMobile.value ? 'mobile' : 'desktop'))
-
-const rootRef = ref<HTMLElement | null>(null)
-const heroRef = ref<HTMLElement | null>(null)
-const spineFillRef = ref<HTMLElement | null>(null)
-const chapterRefs = ref<HTMLElement[]>([])
-const finaleRef = ref<HTMLElement | null>(null)
-const activeChapter = ref(-1)
-const journeyReady = ref(false)
-
-const spineCodes = ['SAT-01', 'GND-02', 'ENC-03'] as const
-
-const form = reactive({
-  name: '',
-  email: '',
-  message: '',
-})
-
+const estimator = useSectionTranslations('projectEstimator')
+const route = useRoute()
+const localePath = useLocalePath()
+const { attribution } = useSiteAttribution()
+const formRef = ref<HTMLFormElement | null>(null)
+const form = reactive({ name: '', email: '', message: '' })
 const honeypot = ref('')
-
+const token = ref('')
+const turnstile = ref<{ reset: () => void } | null>(null)
+const captchaOpen = ref(false)
+const pendingSubmit = ref(false)
+const started = ref(false)
 const status = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
+const errorKey = ref('error')
 const feedback = ref<'success' | 'error' | null>(null)
+const rootRef = ref<HTMLElement | null>(null)
+const finaleRef = ref<HTMLElement | null>(null)
+const journeyReady = ref(false)
+const isSubmitting = computed(() => status.value === 'loading')
+const packageKeys = { 'one-page': 'onePage', business: 'business', portfolio: 'portfolio', webshop: 'webshop', webapp: 'webapp' } as const
+const selectedPackage = computed(() => {
+  const value = route.query.package
+  return typeof value === 'string' && Object.hasOwn(PROJECT_PRICING.types, value)
+    ? value as keyof typeof packageKeys
+    : null
+})
+const packageLabel = computed(() => selectedPackage.value ? estimator.t(`pricing.options.${packageKeys[selectedPackage.value]}.title`) : '')
 
 const {
   phase: txPhase,
@@ -70,25 +72,6 @@ const encryptStepLabel = computed(() => {
 
 const isTransmitting = computed(() => txPhase.value !== 'idle')
 
-const orbitalTelemetry = computed(() => {
-  const raw = contact.tm('page.orbital.telemetry')
-  return localeList<string>(raw).map(t => resolveLocaleMessage(t, contact.rt))
-})
-
-const groundNodes = computed(() => {
-  const raw = contact.tm('page.ground.nodes')
-  return localeList<{ code: string; name: string; status: string }>(raw).map(n => ({
-    code: resolveLocaleMessage(n.code, contact.rt),
-    name: resolveLocaleMessage(n.name, contact.rt),
-    status: resolveLocaleMessage(n.status, contact.rt),
-  }))
-})
-
-const secureDirectives = computed(() => {
-  const raw = contact.tm('page.secure.directives')
-  return localeList<string>(raw).map(d => resolveLocaleMessage(d, contact.rt))
-})
-
 const txStatus = computed(() => {
   if (txPhase.value === 'prepare') return contact.t('page.transmit.prepareLabel')
   if (txPhase.value === 'encrypt') return encryptStepLabel.value
@@ -102,302 +85,103 @@ const txStatus = computed(() => {
   return contact.t('page.transmit.statusIdle')
 })
 
-function setChapterRef(el: TemplateRefValue, index: number) {
-  const resolved = resolveElementRef(el)
-  if (resolved) chapterRefs.value[index] = resolved
+function startForm() {
+  if (started.value) return
+  started.value = true
+  trackSiteAction('contact_start')
 }
 
-function titleWords(title: string) {
-  return title.split(/\s+/).filter(Boolean)
+function captchaFailed() {
+  pendingSubmit.value = false
+  errorKey.value = 'captchaUnavailable'
+  status.value = 'error'
+  trackSiteAction('contact_captcha_error')
 }
 
-function spinePointActive(index: number) {
-  return activeChapter.value >= index
-}
+watch(token, value => {
+  if (value && pendingSubmit.value) {
+    pendingSubmit.value = false
+    void submitForm()
+  }
+})
 
 async function submitForm() {
-  if (isTransmitting.value || honeypot.value) return
-
+  if (isSubmitting.value || isTransmitting.value || status.value === 'success' || honeypot.value) return
+  if (!formRef.value?.reportValidity()) return
+  startForm()
+  if (!token.value) {
+    pendingSubmit.value = true
+    captchaOpen.value = true
+    return
+  }
   feedback.value = null
   status.value = 'loading'
-  const payload = {
-    name: form.name,
-    email: form.email,
-    message: form.message,
-    website: honeypot.value,
-  }
-
+  trackSiteAction('contact_submit')
   try {
+    const payload = {
+      ...form,
+      website: honeypot.value,
+      turnstileToken: token.value,
+      package: selectedPackage.value || undefined,
+      source: attribution.value.source,
+      campaign: attribution.value.campaign,
+    }
     await runPreparePhase()
     await runEncryptPhase(payload.name, payload.email, payload.message)
     await runHashPhase(payload.name, payload.email, payload.message)
-
-    const [, fetchResult] = await Promise.all([
+    await Promise.all([
       runTransmitPhase(transmitHops.value.length),
       $fetch('/api/contact', { method: 'POST', body: payload }),
     ])
-
-    void fetchResult
     status.value = 'success'
     txPhase.value = 'complete'
+    feedback.value = 'success'
     form.name = ''
     form.email = ''
     form.message = ''
-
-    await new Promise(r => setTimeout(r, 3200))
-    feedback.value = 'success'
-    resetTransmit()
-    status.value = 'idle'
-
-    await new Promise(r => setTimeout(r, 6000))
-    if (feedback.value === 'success') feedback.value = null
-  } catch {
+    captchaOpen.value = false
+    token.value = ''
+  } catch (error: unknown) {
+    const code = (error as { data?: { data?: { code?: string } } })?.data?.data?.code
+    errorKey.value = code === 'captcha' ? 'captchaUnavailable' : 'error'
     status.value = 'error'
     txPhase.value = 'complete'
-
-    await new Promise(r => setTimeout(r, 3200))
     feedback.value = 'error'
-    resetTransmit()
-    status.value = 'idle'
+    trackSiteAction(code === 'captcha' ? 'contact_captcha_error' : 'contact_send_error')
+    turnstile.value?.reset()
+  } finally {
+    resetTimer = setTimeout(() => resetTransmit(), 3200)
   }
 }
 
-useContactJourney({
-  root: rootRef,
-  chapters: chapterRefs,
-  spineFill: spineFillRef,
-  hero: heroRef,
-  finale: finaleRef,
-  activeChapter,
-  layout,
-  ready: journeyReady,
+let resetTimer: ReturnType<typeof setTimeout> | undefined
+onMounted(() => { journeyReady.value = true })
+onBeforeUnmount(() => clearTimeout(resetTimer))
+watch(() => form.message, (message) => {
+  if (message && status.value === 'success' && !isTransmitting.value) {
+    status.value = 'idle'
+    feedback.value = null
+  }
 })
 
-onMounted(async () => {
-  await nextTick()
-  requestAnimationFrame(() => {
-    journeyReady.value = true
-  })
-})
 </script>
 
 <template>
-  <div ref="rootRef" class="contact-journey">
-    <ClientOnly>
-      <ContactCommBackdrop
-        :root="rootRef"
-        :finale="finaleRef"
-        :ready="journeyReady"
-        :active-chapter="activeChapter"
-        :transmit-active="isTransmitting"
-      />
-    </ClientOnly>
-
-    <header ref="heroRef" class="contact-journey__hero" data-page-hero>
+  <div ref="rootRef" class="contact-journey contact-page">
+    <ClientOnly><ContactCommBackdrop :root="rootRef" :finale="finaleRef" :ready="journeyReady" :active-chapter="0" :transmit-active="isTransmitting" /></ClientOnly>
+    <header class="contact-journey__hero" data-page-hero>
       <div class="contact-journey__hero-inner container">
-        <div class="contact-journey__stamp font-mono" data-hero-fade>
-          {{ contact.t('page.hero.classification') }}
-        </div>
         <span class="section-label" data-hero-fade>{{ contact.t('page.hero.label') }}</span>
-        <p class="contact-journey__file-id font-mono" data-hero-fade>{{ contact.t('page.hero.fileId') }}</p>
-        <UiStaggeredHeroTitle
-          :text="contact.t('page.hero.heading')"
-          class="contact-journey__heading"
-          :delay="0.15"
-          :supporting-at="0.2"
-        />
-        <p class="contact-journey__intro" data-hero-fade>
-          {{ contact.t('page.hero.intro') }}
-        </p>
-        <div class="contact-journey__hero-meta" data-hero-fade>
-          <span class="contact-journey__hero-available label">{{ contact.t('page.hero.available') }}</span>
+        <UiStaggeredHeroTitle :text="contact.t('page.hero.heading')" class="contact-journey__heading" :delay="0.12" :supporting-at="0.2" />
+        <p class="contact-journey__intro" data-hero-fade>{{ contact.t('page.hero.intro') }}</p>
+        <div class="contact-page__hero-contact" data-hero-fade>
+          <a :href="`mailto:${contact.t('email')}`" class="contact-page__email link-slide" @click="trackSiteAction('email_click')">{{ contact.t('email') }}</a>
+          <span class="contact-page__response label">{{ contact.t('page.direct.responseTime') }}</span>
         </div>
-        <span class="contact-journey__hint font-mono" data-hero-fade>
-          {{ contact.t('page.hero.scrollHint') }}
-        </span>
       </div>
     </header>
-
-    <div
-      v-if="layout === 'desktop'"
-      class="contact-journey__hud"
-      aria-hidden="true"
-    >
-      <div class="contact-journey__hud-frame">
-        <span class="contact-journey__hud-corner contact-journey__hud-corner--tl" />
-        <span class="contact-journey__hud-corner contact-journey__hud-corner--tr" />
-        <span class="contact-journey__hud-corner contact-journey__hud-corner--bl" />
-        <span class="contact-journey__hud-corner contact-journey__hud-corner--br" />
-
-        <aside class="contact-journey__spine">
-          <div class="contact-journey__spine-track">
-            <div ref="spineFillRef" class="contact-journey__spine-fill" />
-          </div>
-          <ol class="contact-journey__spine-points">
-            <li
-              class="contact-journey__spine-point"
-              :class="{ 'contact-journey__spine-point--active': activeChapter >= -1 }"
-            >
-              <span class="contact-journey__spine-dot" />
-              <span class="contact-journey__spine-label font-mono">{{ contact.t('page.spine.departure') }}</span>
-            </li>
-            <li
-              v-for="(code, index) in spineCodes"
-              :key="code"
-              class="contact-journey__spine-point"
-              :class="{ 'contact-journey__spine-point--active': spinePointActive(index) }"
-            >
-              <span class="contact-journey__spine-dot" />
-              <span class="contact-journey__spine-label font-mono">{{ code }}</span>
-            </li>
-            <li
-              class="contact-journey__spine-point"
-              :class="{ 'contact-journey__spine-point--active': activeChapter >= spineCodes.length }"
-            >
-              <span class="contact-journey__spine-dot" />
-              <span class="contact-journey__spine-label font-mono">{{ contact.t('page.spine.arrival') }}</span>
-            </li>
-          </ol>
-        </aside>
-      </div>
-    </div>
-
-    <div class="contact-journey__route">
-      <!-- SAT-01 Orbital -->
-      <article
-        :ref="el => setChapterRef(el, 0)"
-        class="contact-chapter"
-        :class="{ 'contact-chapter--mobile': layout === 'mobile' }"
-      >
-        <div class="contact-chapter__sticky">
-          <span class="contact-chapter__code font-mono">{{ contact.t('page.orbital.code') }}</span>
-          <div class="contact-chapter__inner container">
-            <div class="contact-chapter__content" data-chapter-side="right">
-              <span class="section-label">{{ contact.t('page.orbital.label') }}</span>
-              <h2 class="contact-chapter__title font-display">
-                <span
-                  v-for="(word, wi) in titleWords(contact.t('page.orbital.heading'))"
-                  :key="`orb-${wi}`"
-                  class="contact-chapter__title-word"
-                >
-                  <span class="contact-chapter__title-inner" data-chapter-word>{{ word }}</span>
-                </span>
-              </h2>
-              <p class="contact-chapter__desc" data-chapter-desc>
-                {{ contact.t('page.orbital.body') }}
-              </p>
-              <ul class="contact-telemetry">
-                <li
-                  v-for="(line, ti) in orbitalTelemetry"
-                  :key="`tel-${ti}`"
-                  class="contact-telemetry__line font-mono"
-                  data-chapter-fade
-                >
-                  {{ line }}
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- GND-02 Ground -->
-      <article
-        :ref="el => setChapterRef(el, 1)"
-        class="contact-chapter"
-        :class="{ 'contact-chapter--mobile': layout === 'mobile' }"
-      >
-        <div class="contact-chapter__sticky">
-          <span class="contact-chapter__code font-mono">{{ contact.t('page.ground.code') }}</span>
-          <div class="contact-chapter__inner container">
-            <div class="contact-chapter__content contact-chapter__content--wide" data-chapter-side="left">
-              <span class="section-label">{{ contact.t('page.ground.label') }}</span>
-              <h2 class="contact-chapter__title font-display">
-                <span
-                  v-for="(word, wi) in titleWords(contact.t('page.ground.heading'))"
-                  :key="`gnd-${wi}`"
-                  class="contact-chapter__title-word"
-                >
-                  <span class="contact-chapter__title-inner" data-chapter-word>{{ word }}</span>
-                </span>
-              </h2>
-              <p class="contact-chapter__desc" data-chapter-desc>
-                {{ contact.t('page.ground.body') }}
-              </p>
-              <div class="contact-node-grid">
-                <article
-                  v-for="node in groundNodes"
-                  :key="node.code"
-                  class="contact-node-grid__item"
-                  data-chapter-item
-                >
-                  <span class="contact-node-grid__code font-mono">{{ node.code }}</span>
-                  <h3 class="contact-node-grid__name font-mono">{{ node.name }}</h3>
-                  <span class="contact-node-grid__status font-mono">{{ node.status }}</span>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ENC-03 Secure -->
-      <article
-        :ref="el => setChapterRef(el, 2)"
-        class="contact-chapter"
-        :class="{ 'contact-chapter--mobile': layout === 'mobile' }"
-      >
-        <div class="contact-chapter__sticky">
-          <span class="contact-chapter__code font-mono">{{ contact.t('page.secure.code') }}</span>
-          <div class="contact-chapter__inner container">
-            <div class="contact-chapter__content" data-chapter-side="right">
-              <span class="section-label">{{ contact.t('page.secure.label') }}</span>
-              <h2 class="contact-chapter__title font-display">
-                <span
-                  v-for="(word, wi) in titleWords(contact.t('page.secure.heading'))"
-                  :key="`enc-${wi}`"
-                  class="contact-chapter__title-word"
-                >
-                  <span class="contact-chapter__title-inner" data-chapter-word>{{ word }}</span>
-                </span>
-              </h2>
-              <p class="contact-chapter__desc" data-chapter-desc>
-                {{ contact.t('page.secure.body') }}
-              </p>
-              <ul class="contact-directives">
-                <li
-                  v-for="(directive, di) in secureDirectives"
-                  :key="`dir-${di}`"
-                  class="contact-directives__item font-mono"
-                  data-chapter-item
-                >
-                  <span class="contact-directives__index">{{ String(di + 1).padStart(2, '0') }}</span>
-                  {{ directive }}
-                </li>
-              </ul>
-              <a
-                :href="`mailto:${contact.t('email')}`"
-                class="contact-email-link font-mono"
-                data-chapter-fade
-                data-cursor="hover"
-              >
-                {{ contact.t('email') }} →
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- TX-04 Transmit -->
-      <footer
-        ref="finaleRef"
-        class="contact-chapter contact-chapter--finale"
-        :class="{ 'contact-chapter--mobile': layout === 'mobile' }"
-      >
-        <div class="contact-chapter__sticky">
-          <span class="contact-chapter__code font-mono">{{ contact.t('page.transmit.code') }}</span>
-          <div class="contact-chapter__inner container">
-            <div class="contact-terminal" data-chapter-fade>
+    <section ref="finaleRef" class="contact-page__form-section section"><div class="container">
+<div class="contact-terminal">
               <div class="contact-terminal__header font-mono">
                 <span class="contact-terminal__prompt">{{ contact.t('page.transmit.terminalPrompt') }}</span>
                 <span
@@ -415,104 +199,47 @@ onMounted(async () => {
               <div class="contact-terminal__body" :class="{ 'contact-terminal__body--locked': isTransmitting }">
                 <div class="contact-terminal__intro">
                   <span class="section-label">{{ contact.t('page.transmit.label') }}</span>
-                  <h2 class="contact-terminal__heading font-display">
-                    {{ contact.t('page.transmit.heading') }}
-                  </h2>
-                  <p class="contact-terminal__subtext">
-                    {{ contact.t('page.transmit.subtext') }}
-                  </p>
-
-                  <div class="contact-terminal__direct">
-                    <span class="label">{{ contact.t('page.direct.label') }}</span>
-                    <a
-                      :href="`mailto:${contact.t('email')}`"
-                      class="contact-terminal__email link-slide"
-                    >
-                      {{ contact.t('email') }}
-                    </a>
-                    <p class="contact-terminal__response label">
-                      {{ contact.t('page.direct.responseTime') }}
-                    </p>
-                  </div>
-
-                  <div class="contact-terminal__availability">
-                    <span class="contact-terminal__availability-dot" aria-hidden="true" />
-                    <div>
-                      <p class="contact-terminal__availability-status label">
-                        {{ contact.t('page.direct.availableStatus') }}
-                      </p>
-                      <p class="contact-terminal__availability-detail label">
-                        {{ contact.t('page.direct.availableDetail') }}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="contact-terminal__social font-mono">
-                    <span class="contact-terminal__social-label">{{ contact.t('page.social.label') }}</span>
-                    <div class="contact-terminal__social-links">
-                      <a
-                        :href="CPWD_LINKEDIN_URL"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="contact-terminal__social-link"
-                        data-cursor="hover"
-                      >
-                        <svg class="contact-terminal__social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                          <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                        <span>{{ contact.t('page.social.linkedin') }}</span>
-                      </a>
-                      <a
-                        :href="CPWD_GITHUB_URL"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="contact-terminal__social-link"
-                        data-cursor="hover"
-                      >
-                        <svg class="contact-terminal__social-icon" viewBox="0 0 24 24" aria-hidden="true">
-                          <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                        </svg>
-                        <span>{{ contact.t('page.social.github') }}</span>
-                      </a>
-                    </div>
-                  </div>
+                  <h2 class="contact-terminal__heading font-display">{{ contact.t('page.transmit.heading') }}</h2>
+                  <p class="contact-terminal__subtext">{{ contact.t('page.transmit.subtext') }}</p>
+                  <p v-if="packageLabel" class="contact-terminal__subtext">{{ contact.t('form.selectedPackage', { name: packageLabel }) }}</p>
+                  <p class="contact-terminal__privacy">{{ contact.t('page.form.privacy') }}</p>
                 </div>
 
                 <form
-                  class="contact-terminal__form"
+                  ref="formRef" class="contact-terminal__form"
                   :class="{ 'contact-terminal__form--hidden': isTransmitting }"
-                  @submit.prevent="submitForm"
+                  @submit.prevent="submitForm" @focusin="startForm"
                 >
                   <div class="contact-terminal__field">
                     <label for="contact-name" class="font-mono">{{ contact.t('form.name') }}</label>
                     <input
-                      id="contact-name"
+                      id="contact-name" maxlength="120"
                       v-model="form.name"
                       type="text"
                       required
                       autocomplete="name"
-                      :disabled="isTransmitting"
+                      :disabled="isTransmitting || isSubmitting"
                     >
                   </div>
                   <div class="contact-terminal__field">
                     <label for="contact-email" class="font-mono">{{ contact.t('form.email') }}</label>
                     <input
-                      id="contact-email"
+                      id="contact-email" maxlength="254"
                       v-model="form.email"
                       type="email"
                       required
                       autocomplete="email"
-                      :disabled="isTransmitting"
+                      :disabled="isTransmitting || isSubmitting"
                     >
                   </div>
                   <div class="contact-terminal__field">
                     <label for="contact-message" class="font-mono">{{ contact.t('form.message') }}</label>
                     <textarea
-                      id="contact-message"
+                      id="contact-message" maxlength="5000"
                       v-model="form.message"
                       rows="5"
                       required
-                      :disabled="isTransmitting"
+                      :disabled="isTransmitting || isSubmitting"
                     />
                   </div>
                   <input
@@ -524,8 +251,11 @@ onMounted(async () => {
                     class="contact-terminal__honeypot"
                     aria-hidden="true"
                   >
-                  <GsapMagneticButton type="submit" class="contact-terminal__submit" :disabled="isTransmitting">
-                    {{ isTransmitting ? contact.t('form.loading') : contact.t('form.submit') }}
+                  <div class="contact-terminal__captcha">
+                    <ContactTurnstile v-if="captchaOpen" ref="turnstile" v-model="token" @error="captchaFailed" />
+                  </div>
+                  <GsapMagneticButton type="submit" class="contact-terminal__submit" :disabled="isTransmitting || isSubmitting">
+                    {{ isTransmitting || isSubmitting ? contact.t('form.loading') : contact.t('form.submit') }}
                     <span aria-hidden="true">→</span>
                   </GsapMagneticButton>
                 </form>
@@ -689,13 +419,8 @@ onMounted(async () => {
               <span class="contact-terminal__corner contact-terminal__corner--bl" aria-hidden="true" />
               <span class="contact-terminal__corner contact-terminal__corner--br" aria-hidden="true" />
             </div>
-          </div>
-        </div>
-      </footer>
-    </div>
-  </div>
+</div></section></div>
 </template>
-
 <style lang="scss" scoped>
 .contact-journey {
   position: relative;
@@ -1006,9 +731,8 @@ onMounted(async () => {
   }
 
   &__title {
-    font-size: clamp(2rem, 4vw + 0.5rem, 3.5rem);
-    font-weight: 300;
-    line-height: 1.05;
+    @include type-section-title;
+
     margin-block: $space-5;
   }
 
@@ -1177,8 +901,8 @@ onMounted(async () => {
   }
 
   &__heading {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 300;
+    @include type-section-title;
+
     margin-block: $space-4;
   }
 
@@ -1731,4 +1455,35 @@ onMounted(async () => {
   70% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); }
   100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
 }
+
+// Compact terminal page, as before the lead-generation revision.
+.contact-journey {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 76% 16%, rgba($color-gold, .075), transparent 38rem), linear-gradient(180deg, $color-bg, $color-bg-alt);
+  &__hero { min-height: 56svh; padding: clamp(136px, 18vh, 176px) 0 clamp(42px, 7vh, 72px); }
+  &__hero-inner { max-width: 1040px; padding-inline: max(24px, calc((100vw - 1200px) / 2)); }
+  &__heading { margin-block: $space-4; }
+  &__intro { max-width: 48ch; }
+}
+.contact-page {
+  &__hero-contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: $space-3 $space-5; margin-top: $space-4; }
+  &__email { color: $color-gold-light; font-size: $text-lg; }
+  &__response { color: $color-text-muted; }
+  &__form-section { position: relative; padding-top: 0; padding-bottom: clamp(64px, 10vh, 112px); }
+}
+.contact-terminal {
+  max-width: 1040px;
+  background: rgba($color-bg-alt, .88);
+  &__body { gap: clamp($space-5, 4vw, $space-8); padding: clamp($space-5, 4vw, $space-8); @media(min-width:768px) { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: start; } }
+  &__heading { max-width: 12ch; }
+  &__privacy { max-width: 38ch; color: $color-text-muted; font-size: $text-sm; line-height: $leading-relaxed; }
+  &__captcha { margin-top: $space-2; }
+  &__field :is(input,textarea):focus-visible { outline: 2px solid $color-gold; outline-offset: 3px; }
+}
+@media(max-width:767px) {
+  .contact-journey__hero { min-height: 0; padding: 128px 0 $space-8; }
+  .contact-journey__hero-inner { padding-inline: 20px; }
+  .contact-terminal__body { grid-template-columns: 1fr; }
+}
+
 </style>

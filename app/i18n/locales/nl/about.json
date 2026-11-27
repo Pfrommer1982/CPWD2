@@ -1,8 +1,8 @@
 {
   "about": {
-    "label": "OVER ONS",
+    "label": "OVER CHRISTOPH",
     "heading": "Hard gebouwd. Scherp afgewerkt.",
-    "body": "CPWD is een webdevelopment-bureau voor merken die online serieus genomen willen worden. Jij levert de briefing, wij leveren design, code en livegang.",
+    "body": "CPWD ontwerpt en bouwt maatwerk websites en webapps. Van een eerste idee naar een website die jouw diensten helder presenteert.",
     "cta": "Meer over CPWD",
     "stats": {
       "aws": "AWS certificeringen",
@@ -10,10 +10,10 @@
       "cases": "case study online"
     },
     "hook": {
-      "label": "EERSTE INDRUK",
-      "heading": "Je bezoeker beslist sneller dan je denkt.",
-      "body": "Binnen seconden weet iemand of jouw site vertrouwen wekt, of dat ze doorklikken. Wij leveren sites waar die eerste indruk telt.",
-      "cta": "Open het dossier",
+      "label": "AANPAK",
+      "heading": "Zo pakken we jouw website aan.",
+      "body": "Ontwerp en ontwikkeling in één traject. We stemmen eerst af wat je nodig hebt, leggen inhoud en prijs vast en bouwen daarna jouw website.",
+      "cta": "Meer over CPWD",
       "terminal": {
         "scanTag": "LIVE CHECK",
         "timerLabel": "BESLISSINGSTIJD",
@@ -24,25 +24,53 @@
         "dossierTitle": "Gedeeltelijke toegang",
         "clearanceNote": "Volledig dossier na contact",
         "scanItems": [
-          { "code": "CHK-01", "label": "Hero direct zichtbaar", "status": "pass" },
-          { "code": "CHK-02", "label": "Duidelijke call-to-action", "status": "fail" },
-          { "code": "CHK-03", "label": "Snelle laadtijd", "status": "fail" }
+          {
+            "code": "CHK-01",
+            "label": "Hero direct zichtbaar",
+            "status": "pass"
+          },
+          {
+            "code": "CHK-02",
+            "label": "Duidelijke call-to-action",
+            "status": "fail"
+          },
+          {
+            "code": "CHK-03",
+            "label": "Snelle laadtijd",
+            "status": "fail"
+          }
         ],
         "dossierLines": [
-          { "key": "CONVERSIE", "tease": "", "level": "redacted" },
-          { "key": "TEAM", "tease": "", "level": "redacted" },
-          { "key": "DESIGN", "tease": "Op maat, geen templates", "level": "partial" },
-          { "key": "SNELHEID", "tease": "Mobiel-first aanpak", "level": "partial" }
+          {
+            "key": "CONVERSIE",
+            "tease": "",
+            "level": "redacted"
+          },
+          {
+            "key": "TEAM",
+            "tease": "",
+            "level": "redacted"
+          },
+          {
+            "key": "DESIGN",
+            "tease": "Op maat, geen templates",
+            "level": "partial"
+          },
+          {
+            "key": "SNELHEID",
+            "tease": "Mobiel-first aanpak",
+            "level": "partial"
+          }
         ]
       }
     },
     "page": {
       "hero": {
         "label": "OVER CPWD",
-        "heading": "Het bureau achter de build",
-        "intro": "CPWD is webdevelopment uit Nederland. Maatwerk websites en webapps, van eerste schets tot livegang. Scroll voor het volledige dossier.",
-        "scrollHint": "Lees verder",
-        "classification": "INTERN // CPWD DOSSIER",
+        "heading": "De persoon achter CPWD",
+        "intro": "Ik ben Christoph. Ik ontwerp en bouw websites en webapps vanuit Nederland. Lees hoe ik werk en wat je van onze samenwerking kunt verwachten.",
+        "scrollHint": "Mijn aanpak",
+        "classification": "CHRISTOPH // CPWD",
         "fileId": "CPWD-001",
         "available": "● Beschikbaar voor nieuwe projecten"
       },
@@ -54,24 +82,36 @@
         "code": "01",
         "label": "PROFIEL",
         "heading": "Christoph",
-        "role": "Lead Developer // CPWD",
+        "role": "Designer & developer // CPWD",
         "feedConnecting": "Verbinding opzetten",
         "feedDownloading": "Profiel laden",
         "feedLive": "Online",
-        "bio": "Bouwt scherpe websites en webapps voor merken die online willen opvallen. Vier keer AWS gecertificeerd. Werkt vanuit Nederland, voor klanten in binnen- en buitenland.",
+        "bio": "Ik ontwerp en bouw websites en webapps vanuit Nederland. Je hebt rechtstreeks contact met mij, van het eerste gesprek tot de livegang.",
         "fields": [
-          { "key": "LOC", "value": "Nederland" },
-          { "key": "STATUS", "value": "Beschikbaar voor projecten" },
-          { "key": "SPECIALISATIE", "value": "Websites · Webapps · Cloud" },
-          { "key": "COMMS", "value": "info{'@'}cpwd.nl" }
+          {
+            "key": "LOC",
+            "value": "Nederland"
+          },
+          {
+            "key": "STATUS",
+            "value": "Beschikbaar voor projecten"
+          },
+          {
+            "key": "SPECIALISATIE",
+            "value": "Websites · Webapps · Cloud"
+          },
+          {
+            "key": "COMMS",
+            "value": "info{'@'}cpwd.nl"
+          }
         ],
         "github": "GitHub"
       },
       "mission": {
         "code": "02",
         "label": "AANPAK",
-        "heading": "Jij geeft de opdracht. Wij leveren.",
-        "body": "Geen templates, geen half werk. We ontwerpen en bouwen *sites die er premium uitzien*, snel laden en doen wat ze moeten doen: bezoekers overtuigen en conversie stimuleren.",
+        "heading": "Van jouw idee naar een werkende website.",
+        "body": "Ik vertaal jouw verhaal naar een heldere indeling, een passend ontwerp en een website die op mobiel en desktop werkt. We spreken vooraf af wat ik bouw en wat het kost.",
         "directives": [
           "Elke pagina heeft een duidelijk doel",
           "Animatie ondersteunt de boodschap, geen ruis",
@@ -82,13 +122,13 @@
       "loadout": {
         "code": "03",
         "label": "EXPERTISE",
-        "heading": "Waarmee we werken",
-        "intro": "Modern webdevelopment, van visueel concept tot live website. Alles onder één dak bij CPWD.",
+        "heading": "Waarmee ik werk",
+        "intro": "Ontwerp, development en hosting in één traject. Extra functies bespreken we waar ze voor jouw project nuttig zijn.",
         "items": [
           {
             "name": "Design",
             "type": "KERN",
-            "desc": "Visuele concepten, interfaces en design systems. Donker, scherp en doordacht."
+            "desc": "Een ontwerp dat aansluit op jouw bedrijf en voorkeuren, met duidelijke navigatie op mobiel en desktop."
           },
           {
             "name": "Development",
@@ -110,8 +150,8 @@
       "record": {
         "code": "04",
         "label": "TRACK RECORD",
-        "heading": "Cijfers die tellen",
-        "intro": "Ervaring, certificeringen en gepubliceerd werk. Meetbaar en transparant.",
+        "heading": "Certificeringen en projecten",
+        "intro": "AWS-certificeringen, open source-projecten en gepubliceerd werk.",
         "stats": {
           "aws": "AWS certificeringen",
           "repos": "open source projecten",
@@ -121,10 +161,31 @@
       "cta": {
         "code": "05",
         "label": "VOLGENDE STAP",
-        "heading": "Ready to lock in?",
-        "subtext": "Vertel ons over je project. We reageren met een concreet voorstel en planning.",
-        "button": "Start een project"
+        "heading": "Vertel me wat je wilt laten bouwen.",
+        "subtext": "Een paar zinnen is genoeg om het gesprek te beginnen. Je zit nog nergens aan vast.",
+        "button": "Vraag een voorstel aan"
       }
+    },
+    "process": {
+      "label": "ZO WERKEN WE SAMEN",
+      "steps": [
+        {
+          "title": "Eerst jouw verhaal",
+          "body": "We bespreken je diensten, doelen en wat je nodig hebt."
+        },
+        {
+          "title": "Dan een vaste offerte",
+          "body": "Inhoud, functies en afspraken staan vooraf op papier."
+        },
+        {
+          "title": "Samen naar live",
+          "body": "Je bekijkt het ontwerp en de website voordat we live gaan."
+        }
+      ],
+      "note": "Jij kijkt mee. Bij elke stap.",
+      "destination": "Jouw website live",
+      "pause": "Pauzeren",
+      "resume": "Hervatten"
     }
   }
 }

@@ -2,21 +2,21 @@
   "work": {
     "label": "PORTFOLIO",
     "heading": "Recent work",
-    "intro": "Two recent cases. Open a dossier for the full story, screenshots and video.",
+    "intro": "Explore what CPWD has designed and built. Open a project to see the approach, working features and screenshots.",
     "stats": {
       "projects": "Projects",
       "live": "Live sites",
       "years": "Period"
     },
     "index": {
-      "label": "CASE DOSSIERS",
-      "open": "Open dossier",
+      "label": "PROJECTS",
+      "open": "Explore project",
       "live": "Live"
     },
     "cta": {
-      "heading": "Next project?",
-      "body": "Ready to lock in? Tell us about your plan.",
-      "button": "Start a project"
+      "heading": "A website for your business too?",
+      "body": "Tell us what you need and we will discuss what fits your project.",
+      "button": "Request a proposal"
     },
     "viewAll": "All projects",
     "viewProject": "View project"

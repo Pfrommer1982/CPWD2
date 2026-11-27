@@ -2,21 +2,21 @@
   "work": {
     "label": "PORTFOLIO",
     "heading": "Recent werk",
-    "intro": "Twee recente cases. Klik op een dossier voor het volledige verhaal, screenshots en video.",
+    "intro": "Bekijk wat CPWD heeft ontworpen en gebouwd. Open een project voor de aanpak, werkende functies en beelden.",
     "stats": {
       "projects": "Projecten",
       "live": "Live sites",
       "years": "Periode"
     },
     "index": {
-      "label": "CASE DOSSIERS",
-      "open": "Open dossier",
+      "label": "PROJECTEN",
+      "open": "Bekijk project",
       "live": "Live"
     },
     "cta": {
-      "heading": "Volgend project?",
-      "body": "Ready to lock in? Vertel ons over je plan.",
-      "button": "Start een project"
+      "heading": "Ook een website voor jouw diensten?",
+      "body": "Vertel ons wat je nodig hebt. Dan bespreken we wat bij jouw project past.",
+      "button": "Vraag een voorstel aan"
     },
     "viewAll": "Alle projecten",
     "viewProject": "Bekijk project"

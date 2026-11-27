@@ -66,11 +66,12 @@ const schema = computed(() => {
       slogan: locale.value === 'nl'
         ? 'Maatwerk websites en webapps vanuit Nederland.'
         : 'Bespoke websites and web apps from the Netherlands.',
-      priceRange: `€${PROJECT_PRICING.types['one-page'].base}-€${PROJECT_PRICING.types.webapp.base}`,
+      priceRange: `€${PROJECT_PRICING.types['one-page'].base}+`,
       email: CPWD_CONTACT_EMAIL,
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'NL',
+        addressLocality: 'Berghem',
       },
       areaServed: {
         '@type': 'Country',

@@ -4,8 +4,11 @@
     "about": "Over",
     "services": "Diensten",
     "faq": "Kennisbank",
-    "websiteScanner": "Website scanner",
-    "projectEstimator": "Website planner",
-    "contact": "Contact"
+    "projectEstimator": "Prijzen",
+    "contact": "Contact",
+    "language": "Taal",
+    "openMenu": "Open menu",
+    "closeMenu": "Sluit menu",
+    "request": "Contact"
   }
 }

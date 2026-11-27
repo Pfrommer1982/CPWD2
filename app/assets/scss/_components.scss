@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 // Matches .container content edge on wide viewports - use for full-bleed sections (e.g. horizontal slides).
 :root {
@@ -139,11 +140,7 @@
   padding: 14px 32px;
   background: $color-gold;
   color: $color-bg;
-  font-family: $font-mono;
-  font-size: $text-xs;
-  font-weight: 400;
-  letter-spacing: $tracking-widest;
-  text-transform: uppercase;
+  @include type-action-label;
   border: none;
   border-radius: $radius-sm;
   cursor: pointer;

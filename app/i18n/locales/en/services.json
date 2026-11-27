@@ -1,17 +1,17 @@
 {
   "services": {
     "label": "SERVICES",
-    "heading": "Full scope. One agency.",
-    "intro": "Design, development, hosting and more. One point of contact, from brief to live website.",
+    "heading": "From first idea to live website.",
+    "intro": "Design and development in one project, with clear agreements on content, features and price.",
     "scrollHint": "Scroll for overview",
     "teaser": {
-      "cta": "View all services",
+      "cta": "Explore the options",
       "previewLabel": "On screen"
     },
     "journey": {
       "label": "APPROACH",
       "heading": "From brief to launch",
-      "intro": "Six disciplines, one team. Design, build, hosting, sound, motion and brand. CPWD handles the full scope for you.",
+      "intro": "A website starts with your offer and the people you want to reach. Design, development and hosting form the foundation. We discuss extra features where they help your project.",
       "scrollHint": "View the services",
       "departure": "Start",
       "chapter": "Step",
@@ -19,46 +19,76 @@
     },
     "cta": {
       "label": "NEXT STEP",
-      "heading": "Ready to lock in?",
-      "subtext": "Tell us what you need. We'll send back a concrete proposal.",
-      "button": "Start a project"
+      "heading": "What do you want to build?",
+      "subtext": "Tell us what you need. You will receive a proposal or a few focused questions.",
+      "button": "Request a proposal"
     },
     "items": [
       {
         "number": "01",
         "title": "Web Design",
-        "desc": "Visual concepts, design systems and interfaces that fit your brand. Dark, sharp and considered down to the last detail.",
-        "tags": ["UI/UX", "Design systems", "Visual identity", "Prototyping"]
+        "desc": "A design that fits your business, content and preferences, with clear navigation and a good experience on mobile and desktop.",
+        "tags": [
+          "UI/UX",
+          "Design systems",
+          "Visual identity",
+          "Prototyping"
+        ]
       },
       {
         "number": "02",
         "title": "Web Development",
         "desc": "Bespoke websites and web apps. Fast, scalable and built to last. No templates, everything custom.",
-        "tags": ["Custom websites", "Web apps", "Fast & scalable", "CMS"]
+        "tags": [
+          "Custom websites",
+          "Web apps",
+          "Fast & scalable",
+          "CMS"
+        ]
       },
       {
         "number": "03",
         "title": "Cloud & Hosting",
         "desc": "Reliable hosting, security and fast load times, so your site runs smoothly anywhere in the world.",
-        "tags": ["Hosting", "Security", "Fast load times", "Maintenance"]
+        "tags": [
+          "Hosting",
+          "Security",
+          "Fast load times",
+          "Maintenance"
+        ]
       },
       {
         "number": "04",
         "title": "Sound Design",
         "desc": "Audio identity for brands and labels, from subtle UI feedback to soundscapes that make your site distinctive.",
-        "tags": ["Sound identity", "Web audio", "Brands", "Immersive UX"]
+        "tags": [
+          "Sound identity",
+          "Web audio",
+          "Brands",
+          "Immersive UX"
+        ]
       },
       {
         "number": "05",
         "title": "Motion & Interaction",
         "desc": "Scroll animations, page transitions and micro-interactions that bring your site to life. With purpose, not as decoration.",
-        "tags": ["Scroll animation", "Page transitions", "Micro-interactions", "UX"]
+        "tags": [
+          "Scroll animation",
+          "Page transitions",
+          "Micro-interactions",
+          "UX"
+        ]
       },
       {
         "number": "06",
         "title": "Brand & Strategy",
         "desc": "Visual identity, tone of voice and digital brand experience, consistent across website, socials and campaigns.",
-        "tags": ["Branding", "Identity", "Copywriting", "Launch"]
+        "tags": [
+          "Branding",
+          "Identity",
+          "Copywriting",
+          "Launch"
+        ]
       }
     ]
   }

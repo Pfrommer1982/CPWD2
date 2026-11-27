@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Project, ProjectShowcase as ShowcaseData } from '~/data/projects'
-import { getStatLabel } from '~/data/projects'
+import { getProjectText, getStatLabel } from '~/data/projects'
 
 const props = defineProps<{
   project: Project
@@ -44,6 +44,8 @@ const videoCaption = computed(() => {
   return locale.value === 'nl' ? caption.nl : caption.en
 })
 
+const projectCategory = computed(() => getProjectText(props.project.category, locale.value))
+
 const lightboxImages = computed(() => {
   const fromGroups = props.showcase.imageGroups.flatMap(g => g.images)
   const fromGallery = props.project.gallery.map(item => ({
@@ -52,6 +54,7 @@ const lightboxImages = computed(() => {
   }))
   return [...fromGroups, ...fromGallery].map(img => ({
     ...img,
+    alt: getProjectText(img.alt, locale.value),
     url: imageKit.screenshot(img.src, 1800),
   }))
 })
@@ -214,7 +217,7 @@ onMounted(async () => {
 
       <div class="showcase-hero__content container">
         <div class="showcase-hero__meta" data-hero-fade>
-          <span class="label">{{ project.category }}</span>
+          <span class="label">{{ projectCategory }}</span>
           <span class="label showcase-hero__year">{{ project.year }}</span>
         </div>
 
@@ -266,7 +269,7 @@ onMounted(async () => {
           <div class="showcase-overview__col overview-reveal">
             <span class="label showcase-overview__key">• {{ projectI18n.t('role') }}</span>
             <ul class="showcase-overview__list">
-              <li v-for="role in project.role" :key="role">{{ role }}</li>
+              <li v-for="(role, index) in project.role" :key="index">{{ getProjectText(role, locale) }}</li>
             </ul>
           </div>
 
@@ -310,7 +313,7 @@ onMounted(async () => {
           <ProjectScreenshot
             :src="imageKit.screenshot(device.src, 1200)"
             :srcset="imageKit.srcsetScreenshot(device.src, [600, 900, 1200])"
-            :alt="device.alt"
+            :alt="getProjectText(device.alt, locale)"
             sizes="(max-width: 768px) 100vw, 760px"
             fit="contain"
           />
@@ -346,12 +349,12 @@ onMounted(async () => {
               <ProjectScreenshot
                 :src="imageKit.screenshot(image.src, 900)"
                 :srcset="imageKit.srcsetScreenshot(image.src, [500, 900, 1400])"
-                :alt="image.alt"
+                :alt="getProjectText(image.alt, locale)"
                 sizes="(max-width: 640px) 100vw, 50vw"
                 fit="cover"
               />
             </div>
-            <span class="gallery-tile__label">{{ image.alt }}</span>
+            <span class="gallery-tile__label">{{ getProjectText(image.alt, locale) }}</span>
           </button>
         </div>
       </div>
@@ -375,13 +378,13 @@ onMounted(async () => {
               <ProjectScreenshot
                 :src="imageKit.screenshot(item.src, 900)"
                 :srcset="imageKit.srcsetScreenshot(item.src, [500, 900, 1400])"
-                :alt="item.alt"
+                :alt="getProjectText(item.alt, locale)"
                 sizes="(max-width: 640px) 100vw, 50vw"
                 :fit="item.fit === 'contain' ? 'contain' : 'cover'"
               />
             </div>
             <span v-if="item.caption || item.alt" class="gallery-tile__label">
-              {{ item.caption || item.alt }}
+              {{ getProjectText(item.caption || item.alt, locale) }}
             </span>
           </button>
         </div>
@@ -483,6 +486,7 @@ onMounted(async () => {
   }
 
   &__title {
+    @include type-page-title;
     color: $color-text;
     max-width: 14ch;
   }
@@ -531,11 +535,8 @@ onMounted(async () => {
   }
 
   &__title {
-    font-family: $font-display;
-    font-size: clamp(2rem, 4vw + 0.5rem, 4rem);
-    font-weight: 300;
-    line-height: $leading-tight;
-    letter-spacing: $tracking-tight;
+    @include type-section-title;
+
     color: $color-text;
     margin-bottom: clamp(40px, 6vh, 72px);
     max-width: 16ch;

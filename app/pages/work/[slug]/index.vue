@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getProjectBySlug, getNextProject, getStatLabel } from '~/data/projects'
+import { getProjectBySlug, getNextProject, getProjectText, getStatLabel } from '~/data/projects'
 import type { ProjectGalleryItem } from '~/data/projects'
 
 definePageMeta({ layout: 'project' })
@@ -21,10 +21,12 @@ if (!project) {
 
 /** New-version frame: keep showcase for `/legacy`, not the main route. */
 const showShowcase = Boolean(project.showcase && !project.hasLegacy)
+const projectSubtitle = computed(() => getProjectText(project.subtitle, locale.value))
+const projectCategory = computed(() => getProjectText(project.category, locale.value))
 
-useSeo({
+useSeo(computed(() => ({
   title: project.title,
-  description: project.subtitle,
+  description: projectSubtitle.value,
   image: imageKit.hero(project.heroImage),
   imageAlt: project.title,
   type: 'article',
@@ -34,7 +36,7 @@ useSeo({
     { name: nav.t('work'), path: '/work' },
     { name: project.title, path: `/work/${project.slug}` },
   ],
-})
+})))
 
 const nonDuoItems = computed(() =>
   project.gallery.filter(item => item.layout !== 'duo'),
@@ -199,7 +201,7 @@ onMounted(async () => {
 
           <div class="project-hero__content container">
             <div class="project-hero__meta" data-hero-fade>
-              <span class="label">{{ project.category }}</span>
+              <span class="label">{{ projectCategory }}</span>
               <span class="label project-hero__year">{{ project.year }}</span>
             </div>
             <UiStaggeredHeroTitle
@@ -219,7 +221,7 @@ onMounted(async () => {
             <div class="project-info__grid">
               <div class="project-info__description">
                 <p class="project-info__subtitle">
-                  {{ project.subtitle }}
+                  {{ projectSubtitle }}
                 </p>
               </div>
 
@@ -227,8 +229,8 @@ onMounted(async () => {
                 <div class="project-info__meta-item">
                   <span class="label">{{ projectI18n.t('role') }}</span>
                   <ul>
-                    <li v-for="role in project.role" :key="role">
-                      {{ role }}
+                    <li v-for="(role, index) in project.role" :key="index">
+                      {{ getProjectText(role, locale) }}
                     </li>
                   </ul>
                 </div>
@@ -361,12 +363,12 @@ onMounted(async () => {
                   v-else
                   :src="imageKit.screenshot(item.src, 1600)"
                   :srcset="imageKit.srcsetScreenshot(item.src)"
-                  :alt="item.alt"
+                  :alt="getProjectText(item.alt, locale)"
                   sizes="100vw"
                   :fit="item.fit === 'contain' ? 'contain' : 'cover'"
                 />
                 <p v-if="item.caption" class="project-gallery__caption">
-                  {{ item.caption }}
+                  {{ getProjectText(item.caption, locale) }}
                 </p>
               </div>
             </div>
@@ -380,7 +382,7 @@ onMounted(async () => {
                 <ProjectScreenshot
                   :src="imageKit.screenshot(item.src, 1000)"
                   :srcset="imageKit.srcsetScreenshot(item.src, [600, 1000, 1400])"
-                  :alt="item.alt"
+                  :alt="getProjectText(item.alt, locale)"
                   sizes="(max-width: 768px) 100vw, 50vw"
                   :fit="item.fit === 'contain' ? 'contain' : 'cover'"
                 />
@@ -401,12 +403,12 @@ onMounted(async () => {
               <ProjectScreenshot
                 :src="imageKit.screenshot(item.src, 900)"
                 :srcset="imageKit.srcsetScreenshot(item.src, [500, 900, 1200])"
-                :alt="item.alt"
+                :alt="getProjectText(item.alt, locale)"
                 sizes="(max-width: 768px) 100vw, 50vw"
                 fit="cover"
               />
               <p v-if="item.caption" class="project-gallery__caption">
-                {{ item.caption }}
+                {{ getProjectText(item.caption, locale) }}
               </p>
             </div>
           </div>
@@ -437,6 +439,13 @@ onMounted(async () => {
       </div>
     </template>
 
+    <section class="project-enquiry section">
+      <div class="container project-enquiry__inner">
+        <div><h2 class="font-display">{{ projectI18n.t('contact.heading') }}</h2><p>{{ projectI18n.t('contact.body') }}</p></div>
+        <NuxtLink :to="localePath('/contact')" class="btn-primary" @click="trackSiteAction('case_contact')">{{ projectI18n.t('contact.cta') }}</NuxtLink>
+      </div>
+    </section>
+
     <section v-if="nextProject" ref="nextSection" class="project-next">
       <NuxtLink
         :to="localePath(`/work/${nextProject.slug}`)"
@@ -458,7 +467,7 @@ onMounted(async () => {
           <h2 class="project-next__title">
             {{ nextProject.title }}
           </h2>
-          <span class="label project-next__category">{{ nextProject.category }}</span>
+          <span class="label project-next__category">{{ getProjectText(nextProject.category, locale) }}</span>
         </div>
       </NuxtLink>
     </section>
@@ -466,6 +475,14 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
+.project-enquiry { border-block: 1px solid $color-border; background: $color-bg-alt;
+  &__inner { display: flex; justify-content: space-between; align-items: center; gap: $space-6; }
+  h2 { max-width: 20ch; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; font-weight: 300; }
+  p { margin-top: $space-4; max-width: 48ch; color: $color-text-muted; line-height: $leading-relaxed; }
+  .btn-primary { flex-shrink: 0; }
+  @media (max-width: 800px) { &__inner { flex-direction: column; align-items: flex-start; } }
+}
+
 .project-hero {
   position: relative;
   height: 100svh;

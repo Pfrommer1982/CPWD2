@@ -109,6 +109,7 @@ const sortedProjects = computed(() =>
   }
 
   &__title {
+    @include type-page-title;
     margin-top: $space-5;
     max-width: 12ch;
   }
@@ -142,9 +143,9 @@ const sortedProjects = computed(() =>
   }
 
   &__title {
+    @include type-section-title;
     margin-top: $space-4;
-    font-size: $text-2xl;
-    font-weight: 500;
+
     max-width: 16ch;
   }
 

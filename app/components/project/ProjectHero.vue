@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { Project } from '~/types'
+import { getProjectText } from '~/data/projects'
 
 const props = defineProps<{ project: Project }>()
+const { locale } = useI18n()
+const subtitle = computed(() => getProjectText(props.project.subtitle, locale.value))
 
 const heroRef = ref<HTMLElement | null>(null)
 const imageRef = ref<HTMLElement | null>(null)
@@ -51,7 +54,7 @@ onMounted(async () => {
         class="project-hero__title"
       />
       <p class="project-hero__subtitle" data-hero-fade>
-        {{ project.subtitle }}
+        {{ subtitle }}
       </p>
     </div>
   </section>

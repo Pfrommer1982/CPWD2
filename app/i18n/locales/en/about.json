@@ -1,8 +1,8 @@
 {
   "about": {
-    "label": "ABOUT",
+    "label": "ABOUT CHRISTOPH",
     "heading": "Built hard. Finished sharp.",
-    "body": "CPWD is a web development agency for brands that want to be taken seriously online. You bring the brief, we deliver design, code and launch.",
+    "body": "CPWD designs and builds bespoke websites and web apps. From an initial idea to a website that clearly presents your services.",
     "cta": "More about CPWD",
     "stats": {
       "aws": "AWS certifications",
@@ -10,10 +10,10 @@
       "cases": "case study live"
     },
     "hook": {
-      "label": "FIRST IMPRESSION",
-      "heading": "Your visitor decides faster than you think.",
-      "body": "Within seconds they know whether your site earns trust, or whether they move on. We deliver sites where that first impression counts.",
-      "cta": "Open the dossier",
+      "label": "OUR APPROACH",
+      "heading": "A clear process for your website.",
+      "body": "Design and development in one project. We discuss your needs, agree on scope and price, then build your website.",
+      "cta": "More about CPWD",
       "terminal": {
         "scanTag": "LIVE CHECK",
         "timerLabel": "DECISION TIME",
@@ -24,25 +24,53 @@
         "dossierTitle": "Partial access",
         "clearanceNote": "Full dossier on request",
         "scanItems": [
-          { "code": "CHK-01", "label": "Hero visible on load", "status": "pass" },
-          { "code": "CHK-02", "label": "Clear call-to-action", "status": "fail" },
-          { "code": "CHK-03", "label": "Fast load time", "status": "fail" }
+          {
+            "code": "CHK-01",
+            "label": "Hero visible on load",
+            "status": "pass"
+          },
+          {
+            "code": "CHK-02",
+            "label": "Clear call-to-action",
+            "status": "fail"
+          },
+          {
+            "code": "CHK-03",
+            "label": "Fast load time",
+            "status": "fail"
+          }
         ],
         "dossierLines": [
-          { "key": "CONVERSION", "tease": "", "level": "redacted" },
-          { "key": "TEAM", "tease": "", "level": "redacted" },
-          { "key": "DESIGN", "tease": "Custom, no templates", "level": "partial" },
-          { "key": "SPEED", "tease": "Mobile-first approach", "level": "partial" }
+          {
+            "key": "CONVERSION",
+            "tease": "",
+            "level": "redacted"
+          },
+          {
+            "key": "TEAM",
+            "tease": "",
+            "level": "redacted"
+          },
+          {
+            "key": "DESIGN",
+            "tease": "Custom, no templates",
+            "level": "partial"
+          },
+          {
+            "key": "SPEED",
+            "tease": "Mobile-first approach",
+            "level": "partial"
+          }
         ]
       }
     },
     "page": {
       "hero": {
         "label": "ABOUT CPWD",
-        "heading": "The agency behind the build",
-        "intro": "CPWD is web development from the Netherlands. Bespoke websites and web apps, from first sketch to launch. Scroll for the full dossier.",
-        "scrollHint": "Read on",
-        "classification": "INTERNAL // CPWD DOSSIER",
+        "heading": "The person behind CPWD",
+        "intro": "I’m Christoph. I design and build websites and web apps from the Netherlands. Find out how I work and what to expect.",
+        "scrollHint": "My approach",
+        "classification": "CHRISTOPH // CPWD",
         "fileId": "CPWD-001",
         "available": "● Available for new projects"
       },
@@ -54,24 +82,36 @@
         "code": "01",
         "label": "PROFILE",
         "heading": "Christoph",
-        "role": "Lead Developer // CPWD",
+        "role": "Designer & developer // CPWD",
         "feedConnecting": "Connecting",
         "feedDownloading": "Loading profile",
         "feedLive": "Online",
-        "bio": "Builds sharp websites and web apps for brands that want to stand out online. Four times AWS certified. Based in the Netherlands, working with clients at home and abroad.",
+        "bio": "I design and build websites and web apps from the Netherlands. You work directly with me, from our first conversation to launch.",
         "fields": [
-          { "key": "LOC", "value": "The Netherlands" },
-          { "key": "STATUS", "value": "Available for projects" },
-          { "key": "FOCUS", "value": "Websites · Web apps · Cloud" },
-          { "key": "COMMS", "value": "info{'@'}cpwd.nl" }
+          {
+            "key": "LOC",
+            "value": "The Netherlands"
+          },
+          {
+            "key": "STATUS",
+            "value": "Available for projects"
+          },
+          {
+            "key": "FOCUS",
+            "value": "Websites · Web apps · Cloud"
+          },
+          {
+            "key": "COMMS",
+            "value": "info{'@'}cpwd.nl"
+          }
         ],
         "github": "GitHub"
       },
       "mission": {
         "code": "02",
         "label": "APPROACH",
-        "heading": "You set the brief. We deliver.",
-        "body": "No templates, no half-finished work. We design and build *sites that look premium*, load fast and do what they should: convince visitors and drive conversion.",
+        "heading": "From your idea to a working website.",
+        "body": "I turn your story into a clear structure, a fitting design and a website that works on mobile and desktop. We agree what I will build and what it costs before I start.",
         "directives": [
           "Every page has a clear purpose",
           "Animation supports the message, not noise",
@@ -82,13 +122,13 @@
       "loadout": {
         "code": "03",
         "label": "EXPERTISE",
-        "heading": "What we work with",
-        "intro": "Modern web development, from visual concept to live website. Everything under one roof at CPWD.",
+        "heading": "What I work with",
+        "intro": "Design, development and hosting in one project. We discuss extra features where they are useful for your business.",
         "items": [
           {
             "name": "Design",
             "type": "CORE",
-            "desc": "Visual concepts, interfaces and design systems. Dark, sharp and considered."
+            "desc": "A design that fits your business and preferences, with clear navigation on mobile and desktop."
           },
           {
             "name": "Development",
@@ -110,8 +150,8 @@
       "record": {
         "code": "04",
         "label": "TRACK RECORD",
-        "heading": "Numbers that matter",
-        "intro": "Experience, certifications and published work. Measurable and transparent.",
+        "heading": "Certifications and projects",
+        "intro": "AWS certifications, open-source projects and published work.",
         "stats": {
           "aws": "AWS certifications",
           "repos": "open source projects",
@@ -121,10 +161,31 @@
       "cta": {
         "code": "05",
         "label": "NEXT STEP",
-        "heading": "Ready to lock in?",
-        "subtext": "Tell us about your project. We'll reply with a concrete proposal and timeline.",
-        "button": "Start a project"
+        "heading": "Tell me what you want to build.",
+        "subtext": "A few sentences are enough to start a conversation. There’s no commitment.",
+        "button": "Request a proposal"
       }
+    },
+    "process": {
+      "label": "HOW WE WORK TOGETHER",
+      "steps": [
+        {
+          "title": "Start with your story",
+          "body": "We discuss your services, goals and what you need."
+        },
+        {
+          "title": "Then a fixed quote",
+          "body": "Content, features and agreements are set out before work begins."
+        },
+        {
+          "title": "Launch together",
+          "body": "You review the design and website before we go live."
+        }
+      ],
+      "note": "You stay involved. At every step.",
+      "destination": "Your website, live",
+      "pause": "Pause",
+      "resume": "Resume"
     }
   }
 }

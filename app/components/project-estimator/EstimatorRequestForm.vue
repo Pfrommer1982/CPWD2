@@ -14,6 +14,7 @@ const emit = defineEmits<{
 const copy = useSectionTranslations('projectEstimator')
 const localePath = useLocalePath()
 const { locale } = useI18n()
+const { attribution } = useSiteAttribution()
 
 const form = reactive({
   name: '',
@@ -26,6 +27,12 @@ const honeypot = ref('')
 const sending = ref(false)
 const success = ref(false)
 const error = ref('')
+const started = ref(false)
+function startForm() {
+  if (started.value) return
+  started.value = true
+  trackSiteAction('estimate_start')
+}
 
 const txStatus = computed(() => {
   if (sending.value) return copy.t('request.statusSending')
@@ -67,10 +74,11 @@ function buildMessage() {
 }
 
 async function onSubmit() {
-  if (sending.value || honeypot.value) return
+  if (sending.value || success.value || honeypot.value) return
   error.value = ''
   success.value = false
   sending.value = true
+  trackSiteAction('estimate_submit')
 
   try {
     await $fetch('/api/project-estimate', {
@@ -82,6 +90,8 @@ async function onSubmit() {
         phone: form.phone,
         note: form.note,
         website: honeypot.value,
+        source: attribution.value.source,
+        campaign: attribution.value.campaign,
         locale: locale.value === 'en' ? 'en' : 'nl',
         estimate: {
           projectCode: props.estimate.projectCode,
@@ -106,6 +116,7 @@ async function onSubmit() {
   }
   catch {
     error.value = copy.t('request.error')
+    trackSiteAction('estimate_send_error')
   }
   finally {
     sending.value = false
@@ -160,7 +171,7 @@ async function onSubmit() {
         </div>
       </div>
 
-      <form class="estimate-request__form" @submit.prevent="onSubmit">
+      <form class="estimate-request__form" @submit.prevent="onSubmit" @focusin="startForm">
         <div class="estimate-request__field">
           <label for="estimate-name" class="font-mono">{{ copy.t('request.name') }}</label>
           <input

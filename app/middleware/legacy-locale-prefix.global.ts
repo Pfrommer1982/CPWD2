@@ -3,7 +3,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (!match) return
 
   const path = to.path.replace(/^\/en/, '') || '/'
-  const localeCookie = useCookie('i18n_locale')
+  const localeCookie = useCookie('cpwd_language')
   localeCookie.value = 'en'
 
   if (import.meta.client) {
@@ -11,7 +11,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   }
 
   return navigateTo(
-    { path, query: to.query, hash: to.hash },
+    { path, query: { ...to.query, lang: 'en' }, hash: to.hash },
     { redirectCode: 301, replace: true },
   )
 })

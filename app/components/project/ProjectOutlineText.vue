@@ -99,19 +99,14 @@ onUnmounted(() => {
   margin: 0;
 
   &--display {
-    font-family: $font-display;
-    font-size: clamp(1.75rem, 3vw + 0.75rem, 3.25rem);
-    font-weight: 300;
-    line-height: 1.12;
-    letter-spacing: $tracking-tight;
+    @include type-section-title;
+
     max-width: min(880px, 100%);
   }
 
   &--body {
-    font-family: $font-display;
-    font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
-    font-weight: 300;
-    line-height: 1.45;
+    @include type-lead-copy;
+
     max-width: 72ch;
   }
 

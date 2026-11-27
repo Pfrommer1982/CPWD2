@@ -18,7 +18,16 @@ function escapeHtml(value: string) {
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
-  const body = await readBody<ProjectEstimateRequestPayload & { message?: string }>(event)
+  const raw = await readBody<unknown>(event)
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid request' })
+  }
+  const body = raw as ProjectEstimateRequestPayload & { message?: string }
+  for (const value of [body.name, body.email, body.message, body.company, body.phone]) {
+    if (value != null && typeof value !== 'string') {
+      throw createError({ statusCode: 400, statusMessage: 'Invalid request fields' })
+    }
+  }
 
   if (body.website) {
     return { success: true }
@@ -30,7 +39,11 @@ export default defineEventHandler(async (event) => {
   const company = body.company?.trim() || ''
   const phone = body.phone?.trim() || ''
 
-  if (!name || !email || !message || !body.estimate?.projectCode) {
+  if (!name || !email || !message
+    || name.length > 120 || email.length > 254 || message.length > 12000
+    || company.length > 200 || phone.length > 100
+    || typeof body.estimate?.projectCode !== 'string'
+    || !/^CPWD-[A-Z0-9]{1,32}$/.test(body.estimate.projectCode)) {
     throw createError({ statusCode: 400, statusMessage: 'Required fields missing' })
   }
 
@@ -78,6 +91,7 @@ export default defineEventHandler(async (event) => {
       <p><strong>Email:</strong> ${safeEmail}</p>
       <p><strong>Bedrijf:</strong> ${safeCompany}</p>
       <p><strong>Telefoon:</strong> ${safePhone}</p>
+      <p><strong>Bron:</strong> ${escapeHtml(normalizeStatsSource(body.source) || 'direct')} · <strong>Campagne:</strong> ${escapeHtml(normalizeStatsCampaign(body.campaign) || '-')}</p>
       <p><strong>Configuratie:</strong></p>
       <p>${safeMessage}</p>
     `,
@@ -96,6 +110,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 502, statusMessage: 'Sending failed' })
   }
 
-  await recordSiteEvent('estimate').catch(() => undefined)
+  await recordSiteEvent('estimate', {
+    source: normalizeStatsSource(body.source) ?? undefined,
+    campaign: normalizeStatsCampaign(body.campaign) ?? undefined,
+  }).catch(() => undefined)
   return { success: true }
 })

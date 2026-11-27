@@ -2,6 +2,7 @@
   "project": {
     "overview": "About this project",
     "year": "YEAR",
+    "category": "CATEGORY",
     "note": "NOTE",
     "role": "ROLE",
     "technologies": "TECHNOLOGIES",
@@ -32,6 +33,17 @@
       "pause": "Pause",
       "label": "VIDEO // DEMO",
       "error": "Video could not load. Please try again."
+    },
+    "lightbox": {
+      "label": "Image viewer",
+      "close": "Close",
+      "previous": "Previous image",
+      "next": "Next image"
+    },
+    "contact": {
+      "heading": "A website for your business too?",
+      "body": "Tell me what you want to build. You don’t need a complete brief yet.",
+      "cta": "Request a proposal"
     }
   }
 }

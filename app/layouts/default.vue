@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const loaderDone = ref(false)
 const i18nHead = useLocaleHead()
 const route = useRoute()
 
@@ -11,22 +10,17 @@ useHead(() => ({
   },
 }))
 
-function onLoaderComplete() {
-  loaderDone.value = true
-}
 </script>
 
 <template>
   <div class="layout">
     <SeoSiteSchema />
-    <UiAppLoader v-if="!loaderDone" @complete="onLoaderComplete" />
     <UiAppNav />
     <main class="layout__main">
       <slot />
     </main>
     <SectionsFinaleSection v-if="showFooter" />
     <GsapScrollProgress />
-    <EffectsCommsScreenOverlay />
   </div>
 </template>
 

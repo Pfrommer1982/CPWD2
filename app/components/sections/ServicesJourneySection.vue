@@ -522,10 +522,8 @@ onMounted(async () => {
   }
 
   &__title {
-    font-size: clamp(2.25rem, 4.5vw + 0.5rem, 5rem);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: $tracking-tight;
+    @include type-section-title;
+
     margin-bottom: $space-6;
     perspective: 800px;
   }

@@ -1,3 +1,4 @@
+import { baseCompile } from '@intlify/message-compiler'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import {
@@ -11,7 +12,17 @@ type LocaleCode = (typeof I18N_LOCALES)[number]
 
 function readLocaleFile(locale: LocaleCode, file: string): unknown {
   const path = join(I18N_ROOT, locale, file)
-  return JSON.parse(readFileSync(path, 'utf8'))
+  const messages: unknown = JSON.parse(readFileSync(path, 'utf8'))
+  validateMessages(messages, `${locale}/${file}`)
+  return messages
+}
+
+function validateMessages(value: unknown, path: string) {
+  if (typeof value === 'string') {
+    baseCompile(value, { onError: error => { throw new Error(`${path}: ${error.message}`) } })
+  } else if (value && typeof value === 'object') {
+    for (const [key, nested] of Object.entries(value)) validateMessages(nested, `${path}.${key}`)
+  }
 }
 
 function diffKeys(base: Set<string>, compare: Set<string>) {

@@ -1,13 +1,15 @@
 {
   "hero": {
-    "line1": "Custom websites.",
-    "line2": "Designed to stand out.",
-    "line3": "Built to perform.",
-    "descriptor": "CPWD, web development from the Netherlands",
-    "cta": "View our work",
-    "locationBefore": "Based in",
+    "line1": "A professional",
+    "line2": "website for",
+    "line3": "your plans.",
+    "descriptor": "Custom websites",
+    "cta": "Explore our work",
+    "promise": "CPWD designs and builds websites and web apps. From a simple website to a webshop or custom platform, with a fixed quote before work begins.",
+    "problemCta": "Get in touch",
+    "locationBefore": "Personal contact from",
     "locationPlace": "the Netherlands",
-    "locationAfter": "working with clients worldwide",
+    "locationAfter": "in Dutch and English",
     "visitorHud": {
       "found": "VISITOR FOUND",
       "ip": "IP",
@@ -25,6 +27,8 @@
       "granted": "ACCESS GRANTED",
       "welcome": "WELCOME TO CPWD",
       "status": "Access granted. IP {ip}. Approximate network location {location}.{provider}{network}"
-    }
+    },
+    "priceNote": "Business website from {price}. Discuss it first, then decide.",
+    "scroll": "Scroll to explore"
   }
 }

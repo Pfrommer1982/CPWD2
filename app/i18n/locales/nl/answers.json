@@ -1,19 +1,19 @@
 {
   "answers": {
-    "label": "FEITEN",
-    "heading": "Website laten maken, in het kort.",
-    "intro": "CPWD is een webdevelopment-bureau in Nederland. We ontwerpen en bouwen maatwerk websites en webapps, van briefing tot livegang en hosting.",
+    "label": "GOED OM TE WETEN",
+    "heading": "Wat je vooraf wilt weten.",
+    "intro": "Een website laten bouwen roept vragen op. Dit kun je bij CPWD verwachten.",
     "items": {
       "what": {
         "q": "Wat doet CPWD?",
-        "a": "We maken maatwerk websites, webapps en de hosting eromheen. Geen templates. Design, development en livegang zitten in één traject.",
+        "a": "Ik ontwerp en bouw websites en webapps. We bespreken eerst wat je nodig hebt en leggen de inhoud, functies en prijs vast in een offerte.",
         "more": "Meer over de aanpak",
         "href": "/faq/wat-doet-cpwd"
       },
       "price": {
         "q": "Wat kost een website?",
-        "a": "Een one-page begint bij €{onePage}. Een portfolio bij €{portfolio}. Een bedrijfssite bij €{business}. Een webshop bij €{webshop}. Een webapp bij €{webapp}. Hosting via CPWD is €{hosting} per jaar. Extra pagina's en opties komen daar bovenop. De planner geeft een vrijblijvende indicatie. De offerte daarna is een vaste prijs.",
-        "more": "Open de planner",
+        "a": "Een one-page begint bij €{onePage}. Een portfolio bij €{portfolio}. Een bedrijfssite bij €{business}. Een webshop bij €{webshop}. Een webapp bij €{webapp}. Hosting via CPWD is €{hosting} per jaar. Extra pagina's en opties komen daar bovenop. Bekijk de vanafprijzen of vraag een vrijblijvende indicatie aan.",
+        "more": "Bekijk de prijzen",
         "href": "/project-estimator"
       },
       "time": {
@@ -23,8 +23,8 @@
         "href": "/faq/hoe-lang-duurt-website"
       },
       "where": {
-        "q": "Waar werken jullie?",
-        "a": "Vanuit Nederland, in het Nederlands en Engels, voor klanten hier en daarbuiten. Contact loopt via info{'@'}cpwd.nl.",
+        "q": "Hoe verloopt het contact?",
+        "a": "Je hebt rechtstreeks contact met CPWD. We stemmen je wensen af en houden je betrokken bij ontwerp, bouw en livegang. In het Nederlands of Engels.",
         "more": "Stuur een bericht",
         "href": "/contact"
       }

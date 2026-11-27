@@ -14,9 +14,7 @@ const navItems = [
   { to: '/services', label: 'services' },
   { to: '/about', label: 'about' },
   { to: '/faq', label: 'faq' },
-  { to: '/website-scanner', label: 'websiteScanner' },
   { to: '/project-estimator', label: 'projectEstimator' },
-  { to: '/contact', label: 'contact' },
 ]
 
 function isActive(path: string) {
@@ -67,7 +65,8 @@ watch(menuOpen, (open) => {
       </ul>
 
       <div class="nav__right">
-        <div class="nav__lang" role="group" aria-label="Taal">
+        <NuxtLink :to="localePath('/contact')" class="nav__request" @click="closeMenu(); trackSiteAction('nav_contact')">{{ nav.t('request') }}</NuxtLink>
+        <div class="nav__lang" role="group" :aria-label="nav.t('language')">
           <button
             type="button"
             class="nav__lang-btn"
@@ -94,7 +93,7 @@ watch(menuOpen, (open) => {
         <button
           class="nav__hamburger"
           :class="{ 'is-open': menuOpen }"
-          :aria-label="menuOpen ? 'Sluit menu' : 'Open menu'"
+          :aria-label="menuOpen ? nav.t('closeMenu') : nav.t('openMenu')"
           :aria-expanded="menuOpen"
           @click="menuOpen = !menuOpen"
         >
@@ -110,6 +109,7 @@ watch(menuOpen, (open) => {
         <div v-if="menuOpen" class="nav__overlay" role="dialog" aria-modal="true">
           <div class="nav__menu">
             <ul class="nav__menu-links" role="list">
+              <li><NuxtLink :to="localePath('/contact')" class="nav__menu-link nav__menu-link--active" @click="closeMenu(); trackSiteAction('nav_contact')">{{ nav.t('request') }}</NuxtLink></li>
               <li
                 v-for="(item, index) in navItems"
                 :key="item.to"
@@ -128,8 +128,8 @@ watch(menuOpen, (open) => {
             </ul>
 
             <div class="nav__menu-footer">
-              <a href="mailto:info@cpwd.nl" class="nav__menu-email link-slide">info@cpwd.nl</a>
-              <div class="nav__menu-lang" role="group" aria-label="Taal">
+              <a href="mailto:info@cpwd.nl" class="nav__menu-email link-slide" @click="trackSiteAction('email_click')">info@cpwd.nl</a>
+              <div class="nav__menu-lang" role="group" :aria-label="nav.t('language')">
                 <button
                   type="button"
                   class="nav__menu-lang-btn"
@@ -185,6 +185,7 @@ watch(menuOpen, (open) => {
   }
 
   &__inner {
+    @media (max-width: 600px) { gap: 12px; }
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -197,6 +198,8 @@ watch(menuOpen, (open) => {
     opacity: 0.95;
     transition: opacity $dur-fast $ease-gold;
 
+    @media (max-width: 400px) { max-width: 84px; overflow: hidden; :deep(.app-logo-wrap) { transform: scale(.75); transform-origin: left center; } }
+
     &:hover {
       opacity: 1;
     }
@@ -205,18 +208,25 @@ watch(menuOpen, (open) => {
   &__links {
     display: flex;
     align-items: center;
-    gap: $space-8;
+    gap: $space-5;
     list-style: none;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1100px) {
       display: none;
     }
   }
 
+  &__request {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; background: $color-gold; color: $color-bg; @include type-action-label; text-align: center;
+    &:hover { background: $color-gold-light; }
+    @media (max-width: 400px) { padding-inline: 10px; max-width: 125px; }
+  }
+
   &__right {
+    @media (max-width: 600px) { gap: 12px; }
     display: flex;
     align-items: center;
-    gap: $space-5;
+    gap: $space-4;
   }
 
   &__lang {
@@ -227,7 +237,7 @@ watch(menuOpen, (open) => {
     font-size: $text-xs;
     letter-spacing: $tracking-wider;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1100px) {
       display: none;
     }
   }
@@ -265,7 +275,7 @@ watch(menuOpen, (open) => {
     height: 18px;
     cursor: pointer;
 
-    @media (min-width: 769px) {
+    @media (min-width: 1101px) {
       display: none;
     }
 
@@ -327,7 +337,7 @@ watch(menuOpen, (open) => {
     $color-bg;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .nav__menu {

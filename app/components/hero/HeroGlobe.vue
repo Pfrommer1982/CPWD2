@@ -12,13 +12,6 @@ import {
   loadGlobeLandMask,
 } from '~/utils/globeCore'
 import {
-  drawHeroGlobeHud,
-  HERO_HUD_GRANT_AT_MS,
-  HERO_HUD_HIT_TOTAL_MS,
-  type HeroHudVisitorHit,
-  type HeroHudVisitorRecord,
-} from '~/utils/heroGlobeHud'
-import {
   createMissilePaths,
   disposeMissilePaths,
   updateMissilePath,
@@ -29,30 +22,11 @@ const props = defineProps<{
   scrollProgress?: number
 }>()
 
-const emit = defineEmits<{
-  visitorHitActive: [active: boolean]
-}>()
-
 const { canUseWebGL, animateMotion, webgl } = useGraphicsCapability()
-const hero = useSectionTranslations('hero')
-const { locale } = useI18n()
-const route = useRoute()
-
-interface VisitorContext {
-  ip: string | null
-  city: string | null
-  region: string | null
-  country: string | null
-  vpn: boolean | null
-  proxy: boolean | null
-  tor: boolean | null
-  provider: string | null
-  networkService: string | null
-}
 
 const wrapRef = ref<HTMLElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
-const hudRef = ref<HTMLCanvasElement | null>(null)
+const hasMounted = ref(false)
 
 const GLOBE_RADIUS = 2.28
 const IDLE_ROT_Y = -1.05
@@ -63,24 +37,6 @@ const CAMERA_FOV_START = 34
 const CAMERA_FOV_END = 42
 const SCALE_START = 0.92
 const SCALE_END = 0.72
-const HUD_INTRO_MS = 1300
-
-let hudIntroStart = 0
-let hudIntroStarted = false
-let hudIntroReduced = false
-let hudCanReplayIntro = false
-let hudRunning = false
-let hudRaf = 0
-let visitorRequestController: AbortController | null = null
-let visitorHitScheduled = false
-let reducedHitTimer = 0
-let reducedHudTimeMs = 0
-let mobileVisitorHitActive = false
-
-const visitorContext = ref<VisitorContext | null>(null)
-const visitorHit = ref<HeroHudVisitorHit | null>(null)
-const visitorStatus = ref('')
-
 let raf = 0
 let running = false
 let disposeThree: (() => void) | null = null
@@ -307,17 +263,6 @@ function createSatellite(THREE: typeof import('three')) {
   return group
 }
 
-function resizeHudCanvas(w: number, h: number) {
-  const hud = hudRef.value
-  if (!hud) return
-
-  const dpr = Math.min(window.devicePixelRatio, 2)
-  hud.width = Math.floor(w * dpr)
-  hud.height = Math.floor(h * dpr)
-  hud.style.width = `${w}px`
-  hud.style.height = `${h}px`
-}
-
 function resizeCanvas() {
   const wrap = wrapRef.value
   if (!wrap) return
@@ -326,7 +271,6 @@ function resizeCanvas() {
   const h = wrap.clientHeight
   if (w < 1 || h < 1) return
 
-  resizeHudCanvas(w, h)
 
   const canvas = canvasRef.value
   if (!canvas || !camera || !renderer) return
@@ -556,214 +500,6 @@ async function initThree() {
   }
 }
 
-function hudIntroProgress(time: number) {
-  if (hudIntroReduced) return 1
-  if (!hudIntroStarted) return 0
-  return Math.min(1, (time - hudIntroStart) / HUD_INTRO_MS)
-}
-
-function beginHudIntro() {
-  hudIntroStart = performance.now()
-  hudIntroStarted = true
-}
-
-function resetHudIntro() {
-  hudIntroStarted = false
-}
-
-function tickHudIntroScroll() {
-  if (hudIntroReduced) return
-
-  if (smoothProgress > 0.12) {
-    hudCanReplayIntro = true
-    resetHudIntro()
-    return
-  }
-
-  if (hudCanReplayIntro && smoothProgress < 0.04) {
-    beginHudIntro()
-    hudCanReplayIntro = false
-  }
-}
-
-function countryName(code: string | null) {
-  if (!code) return null
-
-  try {
-    return new Intl.DisplayNames(
-      [locale.value === 'en' ? 'en' : 'nl'],
-      { type: 'region' },
-    ).of(code) || code
-  } catch {
-    return code
-  }
-}
-
-function createVisitorRecord(context: VisitorContext): HeroHudVisitorRecord | null {
-  if (!context.ip) return null
-
-  const parts = [context.city, context.region, countryName(context.country)]
-    .filter((part): part is string => Boolean(part))
-    .filter((part, index, values) => (
-      values.findIndex(value => value.toLocaleLowerCase() === part.toLocaleLowerCase()) === index
-    ))
-
-  if (!parts.length) return null
-
-  return {
-    ip: context.ip,
-    location: parts.join(', '),
-    vpn: context.vpn === true,
-    proxy: context.proxy === true,
-    tor: context.tor === true,
-    provider: context.provider,
-    networkService: context.networkService,
-    labels: {
-      found: hero.t('visitorHud.found'),
-      ip: hero.t('visitorHud.ip'),
-      location: hero.t('visitorHud.location'),
-      provider: hero.t('visitorHud.provider'),
-      vpn: hero.t('visitorHud.vpn'),
-      proxy: hero.t('visitorHud.proxy'),
-      tor: hero.t('visitorHud.tor'),
-      vpnExit: hero.t('visitorHud.vpnExit'),
-      masked: hero.t('visitorHud.masked'),
-      accessCheck: hero.t('visitorHud.accessCheck'),
-      accessStatus: hero.t('visitorHud.accessStatus'),
-      searching: hero.t('visitorHud.searching'),
-      matched: hero.t('visitorHud.matched'),
-      granted: hero.t('visitorHud.granted'),
-      welcome: hero.t('visitorHud.welcome'),
-    },
-  }
-}
-
-function resolveHudPreviewMode(value: unknown): 'vpn' | 'direct' | null {
-  const mode = Array.isArray(value) ? value[0] : value
-  return mode === 'vpn' || mode === 'direct' ? mode : null
-}
-
-function previewVisitorContext(): VisitorContext | null {
-  if (!import.meta.dev || !import.meta.client) return null
-
-  const mode = resolveHudPreviewMode(route.query.hudPreview)
-
-  if (!mode) return null
-
-  return {
-    ip: mode === 'vpn' ? '203.0.113.42' : '198.51.100.24',
-    city: 'Amsterdam',
-    region: 'Noord-Holland',
-    country: 'NL',
-    vpn: mode === 'vpn',
-    proxy: false,
-    tor: false,
-    provider: mode === 'vpn' ? 'CPWD Preview Relay' : 'ExampleNet Fiber',
-    networkService: mode === 'vpn' ? 'CPWD Preview Relay' : null,
-  }
-}
-
-async function loadVisitorContext() {
-  const preview = previewVisitorContext()
-  if (preview) {
-    visitorContext.value = preview
-    return
-  }
-
-  visitorRequestController = new AbortController()
-
-  try {
-    visitorContext.value = await $fetch<VisitorContext>('/api/visitor-context', {
-      signal: visitorRequestController.signal,
-    })
-  } catch {
-    visitorContext.value = null
-  }
-}
-
-function scheduleVisitorHit(
-  time: number,
-  intro: number,
-  _viewportWidth: number,
-  staticHit = false,
-) {
-  if (visitorHitScheduled || intro < 1) return
-
-  const context = visitorContext.value
-  if (!context) return
-
-  const record = createVisitorRecord(context)
-  if (!record) return
-
-  visitorHitScheduled = true
-  visitorHit.value = {
-    startTimeMs: staticHit ? time : time + 250,
-    record,
-    static: staticHit,
-  }
-}
-
-function announceVisitorHit(time: number) {
-  const hit = visitorHit.value
-  if (!hit || visitorStatus.value) return
-
-  const announceAt = hit.startTimeMs + (hit.static ? 0 : HERO_HUD_GRANT_AT_MS)
-  if (time < announceAt) return
-
-  const signals = [
-    hit.record.vpn ? hit.record.labels.vpnExit : '',
-    hit.record.proxy ? hit.record.labels.proxy : '',
-    hit.record.tor ? hit.record.labels.tor : '',
-  ].filter(Boolean)
-  const network = signals.length
-    ? ` ${signals.join(', ')}: ${hit.record.labels.masked}.`
-    : ''
-  const provider = hit.record.provider
-    ? ` ${hit.record.labels.provider} ${hit.record.provider}.`
-    : ''
-
-  visitorStatus.value = hero.t('visitorHud.status', {
-    ip: hit.record.ip,
-    location: hit.record.location,
-    provider,
-    network,
-  })
-}
-
-function drawHudOverlay(time: number) {
-  const hud = hudRef.value
-  const wrap = wrapRef.value
-  if (!hud || !wrap) return
-
-  const w = wrap.clientWidth
-  const h = wrap.clientHeight
-  if (w < 1 || h < 1) return
-
-  const dpr = Math.min(window.devicePixelRatio, 2)
-  const ctx = hud.getContext('2d')
-  if (!ctx) return
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  ctx.clearRect(0, 0, w, h)
-  const intro = hudIntroProgress(time)
-  scheduleVisitorHit(time, intro, w, hudIntroReduced)
-  announceVisitorHit(time)
-
-  const hit = visitorHit.value
-  const nextMobileVisitorHitActive = w < 520
-    && Boolean(hit)
-    && (hit?.static === true || (
-      time >= (hit?.startTimeMs ?? Number.POSITIVE_INFINITY)
-      && time < (hit?.startTimeMs ?? 0) + HERO_HUD_HIT_TOTAL_MS
-    ))
-  if (nextMobileVisitorHitActive !== mobileVisitorHitActive) {
-    mobileVisitorHitActive = nextMobileVisitorHitActive
-    emit('visitorHitActive', mobileVisitorHitActive)
-  }
-
-  drawHeroGlobeHud(ctx, w, h, time, smoothProgress, intro, visitorHit.value)
-}
-
 function renderFrame(time: number) {
   const target = smoothstep(props.scrollProgress ?? 0)
   smoothProgress = lerp(smoothProgress, target, 0.06)
@@ -887,23 +623,6 @@ function renderFrame(time: number) {
   if (running) raf = requestAnimationFrame(renderFrame)
 }
 
-function hudFrame(time: number) {
-  tickHudIntroScroll()
-  drawHudOverlay(time)
-  if (hudRunning) hudRaf = requestAnimationFrame(hudFrame)
-}
-
-function startHudLoop() {
-  if (hudRunning || !import.meta.client) return
-  hudRunning = true
-  hudRaf = requestAnimationFrame(hudFrame)
-}
-
-function stopHudLoop() {
-  hudRunning = false
-  cancelAnimationFrame(hudRaf)
-}
-
 function start() {
   if (running || !import.meta.client) return
   running = true
@@ -918,61 +637,14 @@ function stop() {
 async function boot() {
   if (!import.meta.client) return
   await nextTick()
-  if (!wrapRef.value) return
-
-  hudIntroReduced = !animateMotion.value
-  if (!webgl.value) return
-
-  if (!hudRef.value || (!hudIntroReduced && !canvasRef.value)) {
-    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
-  }
-  if (!hudRef.value) return
-
-  resizeObserver = new ResizeObserver(() => {
-    resizeCanvas()
-    if (hudIntroReduced && reducedHudTimeMs) {
-      drawHudOverlay(reducedHudTimeMs)
-    }
-  })
+  if (!wrapRef.value || !webgl.value || !canUseWebGL.value) return
+  resizeObserver = new ResizeObserver(resizeCanvas)
   resizeObserver.observe(wrapRef.value)
-
-  if (hudIntroReduced) {
-    reducedHudTimeMs = performance.now()
-    beginHudIntro()
-    resizeCanvas()
-    drawHudOverlay(reducedHudTimeMs)
-
-    void loadVisitorContext().then(() => {
-      drawHudOverlay(reducedHudTimeMs)
-      if (!visitorHit.value) return
-
-      reducedHitTimer = window.setTimeout(() => {
-        visitorHit.value = null
-        drawHudOverlay(reducedHudTimeMs)
-      }, 3000)
-    })
-    return
-  }
-
-  void loadVisitorContext()
-  if (!canvasRef.value) return
-
-  startHudLoop()
-
   await initThree()
   if (!scene) return
-
-  hudCanReplayIntro = false
-
   renderFrame(performance.now())
-
-  start()
-  window.setTimeout(() => {
-    if (!hudIntroStarted) beginHudIntro()
-  }, 3200)
+  if (animateMotion.value) start()
 }
-
-defineExpose({ beginHudIntro })
 
 watch(() => props.scrollProgress, () => {
   if (!running && scene) {
@@ -980,48 +652,14 @@ watch(() => props.scrollProgress, () => {
   }
 })
 
-if (import.meta.dev) {
-  watch(
-    () => resolveHudPreviewMode(route.query.hudPreview),
-    (mode, previousMode) => {
-      if (!import.meta.client || !mode || !previousMode || mode === previousMode) return
-
-      const preview = previewVisitorContext()
-      if (!preview) return
-
-      window.clearTimeout(reducedHitTimer)
-      visitorContext.value = preview
-      visitorHitScheduled = false
-      visitorHit.value = null
-      visitorStatus.value = ''
-
-      if (!hudIntroReduced) return
-
-      const time = reducedHudTimeMs || performance.now()
-      scheduleVisitorHit(time, 1, wrapRef.value?.clientWidth ?? 0, true)
-      drawHudOverlay(time)
-
-      if (visitorHit.value) {
-        reducedHitTimer = window.setTimeout(() => {
-          visitorHit.value = null
-          drawHudOverlay(time)
-        }, 3000)
-      }
-    },
-  )
-}
-
 onMounted(() => {
+  hasMounted.value = true
   boot()
 })
 
 onUnmounted(() => {
-  if (mobileVisitorHitActive) emit('visitorHitActive', false)
   stop()
-  stopHudLoop()
   resizeObserver?.disconnect()
-  window.clearTimeout(reducedHitTimer)
-  visitorRequestController?.abort()
   disposeThree?.()
 })
 </script>
@@ -1030,7 +668,7 @@ onUnmounted(() => {
   <div>
     <div ref="wrapRef" class="hero-globe" aria-hidden="true">
       <div
-        v-if="!canUseWebGL"
+        v-if="!hasMounted || !canUseWebGL"
         class="graphics-fallback-globe hero-globe__fallback"
         aria-hidden="true"
       >
@@ -1040,12 +678,8 @@ onUnmounted(() => {
       </div>
       <ClientOnly>
         <canvas v-if="canUseWebGL" ref="canvasRef" class="hero-globe__canvas" />
-        <canvas v-if="webgl" ref="hudRef" class="hero-globe__hud" />
       </ClientOnly>
     </div>
-    <p v-if="visitorStatus" class="hero-globe__status" role="status">
-      {{ visitorStatus }}
-    </p>
   </div>
 </template>
 
@@ -1063,16 +697,5 @@ onUnmounted(() => {
     height: 100%;
   }
 
-  &__hud {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  &__status {
-    @include visually-hidden;
-  }
 }
 </style>

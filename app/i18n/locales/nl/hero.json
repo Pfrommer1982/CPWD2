@@ -1,13 +1,15 @@
 {
   "hero": {
-    "line1": "Websites op maat.",
-    "line2": "Scherp ontworpen.",
-    "line3": "Sterk gebouwd.",
-    "descriptor": "CPWD, webdevelopment uit Nederland",
+    "line1": "Een professionele",
+    "line2": "website voor",
+    "line3": "jouw plannen.",
+    "descriptor": "Websites op maat",
     "cta": "Bekijk ons werk",
-    "locationBefore": "Gebaseerd in",
+    "promise": "CPWD ontwerpt en bouwt websites en webapps. Van een eenvoudige website tot een webshop of maatwerkplatform, met vooraf een vaste offerte.",
+    "problemCta": "Neem contact op",
+    "locationBefore": "Persoonlijk contact vanuit",
     "locationPlace": "Nederland",
-    "locationAfter": "actief voor klanten wereldwijd",
+    "locationAfter": "in het Nederlands en Engels",
     "visitorHud": {
       "found": "BEZOEKER GEVONDEN",
       "ip": "IP",
@@ -25,6 +27,8 @@
       "granted": "ACCESS GRANTED",
       "welcome": "WELKOM BIJ CPWD",
       "status": "Toegang verleend. IP {ip}. Geschatte netwerklocatie {location}.{provider}{network}"
-    }
+    },
+    "priceNote": "Bedrijfswebsite vanaf {price}. Eerst afstemmen, daarna beslissen.",
+    "scroll": "Scroll verder"
   }
 }

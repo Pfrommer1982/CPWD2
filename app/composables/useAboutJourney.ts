@@ -28,14 +28,17 @@ export function useAboutJourney({
   layout,
   ready,
 }: AboutJourneyOptions) {
+  const { locale } = useI18n()
+  let revision = 0
   let ctx: ReturnType<typeof import('gsap').gsap.context> | null = null
 
   function teardown() {
+    revision++
     ctx?.revert()
     ctx = null
   }
 
-  async function setupDesktop() {
+  async function setupDesktop(version: number) {
     const { init } = useGsap()
     const gsap = await init()
     if (!gsap || !root.value) return
@@ -44,6 +47,7 @@ export function useAboutJourney({
     const { init: initLenis } = useLenis()
     await initLenis()
 
+    if (version !== revision) return
     ctx = gsap.context(() => {
       if (hero.value) {
         ScrollTrigger.create({
@@ -68,7 +72,7 @@ export function useAboutJourney({
               start: 'top top',
               scrub: true,
               ...(finale.value
-                ? { endTrigger: finale.value, end: 'top top' }
+                ? { endTrigger: finale.value, end: 'bottom bottom' }
                 : { end: 'bottom bottom' }),
             },
           },
@@ -80,9 +84,8 @@ export function useAboutJourney({
           trigger: finale.value,
           start: 'top 60%',
           onEnter: () => { activeChapter.value = chapters.value.length },
-          onEnterBack: () => {
-            activeChapter.value = Math.max(chapters.value.length - 1, 0)
-          },
+          onEnterBack: () => { activeChapter.value = chapters.value.length },
+          onLeaveBack: () => { activeChapter.value = Math.max(chapters.value.length - 1, 0) },
         })
       }
 
@@ -180,29 +183,8 @@ export function useAboutJourney({
 
       })
 
-      if (finale.value) {
-        ScrollTrigger.create({
-          trigger: finale.value,
-          start: 'top 88%',
-          end: 'top top',
-          snap: {
-            snapTo: 1,
-            duration: { min: 0.35, max: 0.75 },
-            delay: 0.05,
-            ease: 'power2.inOut',
-          },
-        })
-
-        ScrollTrigger.create({
-          trigger: finale.value,
-          start: 'top top',
-          end: '+=70%',
-          pin: true,
-          pinSpacing: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        })
-      }
+      // The final slide stays in normal flow. Pinning and snapping here could
+      // push its end past the scroll range, especially on shorter viewports.
 
       ScrollTrigger.refresh()
     }, root.value)
@@ -210,14 +192,16 @@ export function useAboutJourney({
     await useLenis().refresh()
   }
 
-  async function setupMobile() {
+  async function setupMobile(version: number) {
     const { init } = useGsap()
     const gsap = await init()
     if (!gsap || !root.value) return
 
+    const { ScrollTrigger } = await import('gsap/ScrollTrigger')
     const { init: initLenis } = useLenis()
     await initLenis()
 
+    if (version !== revision) return
     ctx = gsap.context(() => {
       chapters.value.forEach((chapter, index) => {
         if (!chapter) return
@@ -276,6 +260,7 @@ export function useAboutJourney({
 
   async function mount(mode: 'desktop' | 'mobile') {
     teardown()
+    const version = revision
     activeChapter.value = -1
 
     const { animateMotion } = useGraphicsCapability()
@@ -284,13 +269,14 @@ export function useAboutJourney({
       return
     }
 
-    if (mode === 'desktop') await setupDesktop()
-    else await setupMobile()
+    if (mode === 'desktop') await setupDesktop(version)
+    else await setupMobile(version)
   }
 
-  watch([layout, ready], async ([mode, isReady]) => {
+  watch([layout, ready, locale], async ([mode, isReady]) => {
     if (!import.meta.client || !isReady || !root.value) return
     if (chapters.value.filter(Boolean).length === 0) return
+    await nextTick()
     await mount(mode)
   })
 

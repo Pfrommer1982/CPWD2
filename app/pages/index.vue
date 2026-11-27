@@ -12,11 +12,10 @@ useSeo(computed(() => ({
 <template>
   <div class="home">
     <SectionsHeroSection />
-    <SectionsMarqueeSection />
     <SectionsWorkSection />
+    <SectionsHomeConversionSection />
     <SectionsAboutSection />
     <SectionsServicesSection />
     <SectionsHomeAnswersSection />
-    <SectionsMotionSection />
   </div>
 </template>

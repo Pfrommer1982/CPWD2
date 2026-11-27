@@ -44,3 +44,50 @@
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid $color-border;
 }
+
+// Shared editorial hierarchy. Components use these roles instead of local type scales.
+@mixin type-page-title {
+  font-family: $font-display;
+  font-size: clamp(3rem, 7vw + 1rem, 7rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: $tracking-tight;
+}
+
+@mixin type-section-title {
+  font-family: $font-display;
+  font-size: clamp(1.75rem, 3vw + 0.75rem, 3.25rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: $tracking-tight;
+}
+
+@mixin type-card-title {
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: 400;
+  line-height: $leading-snug;
+  letter-spacing: $tracking-normal;
+}
+
+@mixin type-body-copy {
+  font-family: $font-body;
+  font-size: $text-base;
+  font-weight: 300;
+  line-height: $leading-relaxed;
+  letter-spacing: $tracking-normal;
+}
+
+@mixin type-lead-copy {
+  @include type-body-copy;
+  font-size: $text-lg;
+}
+
+@mixin type-action-label {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 400;
+  letter-spacing: $tracking-widest;
+  line-height: 1.4;
+  text-transform: uppercase;
+}

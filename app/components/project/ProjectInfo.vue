@@ -1,25 +1,28 @@
 <script setup lang="ts">
 import type { Project } from '~/types'
+import { getProjectText } from '~/data/projects'
 
-defineProps<{ project: Project }>()
+const props = defineProps<{ project: Project }>()
+const { locale } = useI18n()
 const projectI18n = useSectionTranslations('project')
+const category = computed(() => getProjectText(props.project.category, locale.value))
 </script>
 
 <template>
   <div class="project-info">
     <div class="project-info__item">
-      <span class="project-info__label font-mono">Category</span>
-      <span>{{ project.category }}</span>
+      <span class="project-info__label font-mono">{{ projectI18n.t('category') }}</span>
+      <span>{{ category }}</span>
     </div>
     <div class="project-info__divider" />
     <div class="project-info__item">
-      <span class="project-info__label font-mono">Year</span>
+      <span class="project-info__label font-mono">{{ projectI18n.t('year') }}</span>
       <span>{{ project.year }}</span>
     </div>
     <div class="project-info__divider" />
     <div class="project-info__item">
       <span class="project-info__label font-mono">{{ projectI18n.t('role') }}</span>
-      <span>{{ project.role.join(', ') }}</span>
+      <span>{{ project.role.map(role => getProjectText(role, locale)).join(', ') }}</span>
     </div>
     <div class="project-info__divider" />
     <div class="project-info__item project-info__item--tags">

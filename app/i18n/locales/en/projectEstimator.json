@@ -1,91 +1,253 @@
 {
   "projectEstimator": {
-    "eyebrow": "Website planner",
-    "title": "What does your website need?",
-    "lead": "Answer a few simple questions about your business. You’ll get a clear recommendation and price indication—no technical knowledge required.",
-    "progress": { "question": "Question {current} of {total}", "complete": "Proposal ready" },
-    "overview": { "eyebrow": "Your answers", "title": "Your proposal is taking shape", "ready": "Your website plan", "open": "Still to answer", "edit": "Edit", "editStep": "Edit this answer" },
+    "eyebrow": "Investment",
+    "title": "Website pricing",
+    "lead": "Clear starting prices for bespoke websites. Choose what fits; you’ll always receive a fixed quote before work begins.",
+    "pricing": {
+      "eyebrow": "Starting prices",
+      "title": "A clear starting point.",
+      "description": "The final price depends on the content and features you need. These are starting prices for a ready-to-use foundation.",
+      "from": "from",
+      "options": {
+        "onePage": {
+          "title": "One-page website",
+          "description": "A compact page for your offer, story and contact details."
+        },
+        "business": {
+          "title": "Business website",
+          "description": "A professional foundation with room for your services, story and projects."
+        },
+        "webshop": {
+          "title": "Webshop",
+          "description": "A clear online store to present and sell products."
+        },
+        "portfolio": {
+          "title": "Portfolio website",
+          "description": "A visual website that puts your work and projects first."
+        },
+        "webapp": {
+          "title": "Web app or platform",
+          "description": "Custom functionality. We discuss the final scope and price with you first."
+        }
+      },
+      "note": "Hosting with CPWD is optional, from {hosting} per year. Extra pages, content help and features can change the price. You always receive a fixed quote first.",
+      "contact": "Discuss your website",
+      "calculate": "Get my estimate",
+      "estimateEyebrow": "Personal estimate",
+      "estimateTitle": "Want to know what your site might cost?",
+      "estimateDescription": "Answer a few questions for a no-obligation estimate. The price appears right away; you do not need to leave your details."
+    },
+    "progress": {
+      "question": "Question {current} of {total}",
+      "complete": "Proposal ready"
+    },
+    "overview": {
+      "eyebrow": "Your answers",
+      "title": "Your proposal is taking shape",
+      "ready": "Your website plan",
+      "open": "Still to answer",
+      "edit": "Edit",
+      "editStep": "Edit this answer"
+    },
     "questions": {
       "goal": {
-        "title": "What should your website achieve?", "hint": "Choose everything that applies.",
+        "title": "What should your website achieve?",
+        "hint": "Choose everything that applies.",
         "options": {
-          "leads": { "label": "Get more inquiries or customers", "body": "Explain your offer and guide visitors towards contact or a quote." },
-          "show-work": { "label": "Show my work or projects", "body": "Let your results, craft and previous projects do the convincing." },
-          "sell": { "label": "Sell products online", "body": "Visitors can browse products, order and pay." },
-          "tool": { "label": "Offer an online service, space or tool", "body": "A digital environment where people sign in or complete tasks." },
-          "unsure": { "label": "I’m not sure yet", "body": "No problem. We’ll start with a safe, flexible foundation." }
+          "leads": {
+            "label": "Get more inquiries or customers",
+            "body": "Explain your offer and guide visitors towards contact or a quote."
+          },
+          "show-work": {
+            "label": "Show my work or projects",
+            "body": "Let your results, craft and previous projects do the convincing."
+          },
+          "sell": {
+            "label": "Sell products online",
+            "body": "Visitors can browse products, order and pay."
+          },
+          "tool": {
+            "label": "Offer an online service, space or tool",
+            "body": "A digital environment where people sign in or complete tasks."
+          },
+          "unsure": {
+            "label": "I’m not sure yet",
+            "body": "No problem. We’ll start with a safe, flexible foundation."
+          }
         }
       },
       "action": {
-        "title": "What should visitors mainly be able to do?", "hint": "Choose everything that applies. Call and WhatsApp buttons are normal website content, with no extra module charge.",
+        "title": "What should visitors mainly be able to do?",
+        "hint": "Choose everything that applies. Call and WhatsApp buttons are normal website content, with no extra module charge.",
         "options": {
-          "contact": { "label": "Get in touch or request a quote", "body": "Through a clear form delivered straight to you." },
-          "call": { "label": "Call or use WhatsApp", "body": "With direct buttons in the right places." },
-          "booking": { "label": "Book an appointment or reservation", "body": "Visitors choose a suitable time themselves." },
-          "buy": { "label": "Buy and pay for something", "body": "With a secure order and payment step." },
-          "login": { "label": "Sign in to a personal area", "body": "For personal data, services or content." },
-          "information": { "label": "Mainly view information", "body": "Browse calmly with clear explanations and navigation." }
+          "contact": {
+            "label": "Get in touch or request a quote",
+            "body": "Through a clear form delivered straight to you."
+          },
+          "call": {
+            "label": "Call or use WhatsApp",
+            "body": "With direct buttons in the right places."
+          },
+          "booking": {
+            "label": "Book an appointment or reservation",
+            "body": "Visitors choose a suitable time themselves."
+          },
+          "buy": {
+            "label": "Buy and pay for something",
+            "body": "With a secure order and payment step."
+          },
+          "login": {
+            "label": "Sign in to a personal area",
+            "body": "For personal data, services or content."
+          },
+          "information": {
+            "label": "Mainly view information",
+            "body": "Browse calmly with clear explanations and navigation."
+          }
         }
       },
       "scope": {
-        "title": "How much do you want to show?", "hint": "Think of Home, About, Services, Projects and Contact.",
+        "title": "How much do you want to show?",
+        "hint": "Think of Home, About, Services, Projects and Contact.",
         "options": {
-          "minimal": { "label": "Only the key information", "body": "Probably one strong, easy-to-scan page." },
-          "few": { "label": "A few clear pages", "body": "A compact site with room for your story and offer." },
-          "many": { "label": "Lots of services, projects or information", "body": "A larger structure that stays easy to navigate." },
-          "unsure": { "label": "I’m not sure yet", "body": "We’ll recommend a practical foundation that can grow." }
+          "minimal": {
+            "label": "Only the key information",
+            "body": "Probably one strong, easy-to-scan page."
+          },
+          "few": {
+            "label": "A few clear pages",
+            "body": "A compact site with room for your story and offer."
+          },
+          "many": {
+            "label": "Lots of services, projects or information",
+            "body": "A larger structure that stays easy to navigate."
+          },
+          "unsure": {
+            "label": "I’m not sure yet",
+            "body": "We’ll recommend a practical foundation that can grow."
+          }
         }
       },
       "updates": {
-        "title": "Will you update the website yourself?", "hint": "We translate your answer into the simplest suitable editing setup.",
+        "title": "Will you update the website yourself?",
+        "hint": "We translate your answer into the simplest suitable editing setup.",
         "options": {
-          "never": { "label": "No, hardly ever", "body": "The website can stay deliberately simple and low-maintenance." },
-          "occasional": { "label": "Occasionally update copy, photos or projects", "body": "You get a simple place to edit those parts yourself." },
-          "regular": { "label": "Regularly add news, projects or offers", "body": "We include an editing area and a structure for updates." },
-          "unsure": { "label": "I’m not sure yet", "body": "We’ll keep the recommended solution flexible." }
+          "never": {
+            "label": "No, hardly ever",
+            "body": "The website can stay deliberately simple and low-maintenance."
+          },
+          "occasional": {
+            "label": "Occasionally update copy, photos or projects",
+            "body": "You get a simple place to edit those parts yourself."
+          },
+          "regular": {
+            "label": "Regularly add news, projects or offers",
+            "body": "We include an editing area and a structure for updates."
+          },
+          "unsure": {
+            "label": "I’m not sure yet",
+            "body": "We’ll keep the recommended solution flexible."
+          }
         }
       },
       "capabilities": {
-        "title": "Does any of this matter to you?", "hint": "This is optional. You can choose more than one.",
+        "title": "Does any of this matter to you?",
+        "hint": "This is optional. You can choose more than one.",
         "options": {
-          "languages": { "label": "Multiple languages", "body": "Visitors can use the site in different languages." },
-          "booking": { "label": "Appointments or reservations", "body": "People choose a date or time themselves." },
-          "newsletter": { "label": "Newsletter signup", "body": "New signups go to your newsletter tool." },
-          "login": { "label": "Customer or member login", "body": "A protected personal area." },
-          "integration": { "label": "Connect accounting, stock or another system", "body": "Data is exchanged with an external service." },
-          "statistics": { "label": "Visitor statistics", "body": "See how many people visit and what they view." },
-          "ai": { "label": "Smart AI help or search", "body": "For example, better search or automatic answers." },
-          "none": { "label": "None of these / not sure", "body": "We’ll keep the proposal focused and simple." }
+          "languages": {
+            "label": "Multiple languages",
+            "body": "Visitors can use the site in different languages."
+          },
+          "booking": {
+            "label": "Appointments or reservations",
+            "body": "People choose a date or time themselves."
+          },
+          "newsletter": {
+            "label": "Newsletter signup",
+            "body": "New signups go to your newsletter tool."
+          },
+          "login": {
+            "label": "Customer or member login",
+            "body": "A protected personal area."
+          },
+          "integration": {
+            "label": "Connect accounting, stock or another system",
+            "body": "Data is exchanged with an external service."
+          },
+          "statistics": {
+            "label": "Visitor statistics",
+            "body": "See how many people visit and what they view."
+          },
+          "ai": {
+            "label": "Smart AI help or search",
+            "body": "For example, better search or automatic answers."
+          },
+          "none": {
+            "label": "None of these / not sure",
+            "body": "We’ll keep the proposal focused and simple."
+          }
         }
       },
       "content": {
-        "title": "What copy and images do you already have?", "hint": "An honest estimate helps avoid surprises later.",
+        "title": "What copy and images do you already have?",
+        "hint": "An honest estimate helps avoid surprises later.",
         "options": {
-          "ready": { "label": "Copy and images are ready", "body": "You supply the material; we place it in the website." },
-          "polish": { "label": "I have material, but want help improving it", "body": "We lightly sharpen your existing content." },
-          "full": { "label": "I want help with all the content", "body": "We help draft the initial content for key pages." }
+          "ready": {
+            "label": "Copy and images are ready",
+            "body": "You supply the material; we place it in the website."
+          },
+          "polish": {
+            "label": "I have material, but want help improving it",
+            "body": "We lightly sharpen your existing content."
+          },
+          "full": {
+            "label": "I want help with all the content",
+            "body": "We help draft the initial content for key pages."
+          }
         }
       },
-      "styleCare": { "title": "How should the website feel?", "hint": "Also choose who takes care of the technology and hosting after launch." },
+      "styleCare": {
+        "title": "How should the website feel?",
+        "hint": "We start with a calm look and assume you provide hosting. Change either if needed."
+      },
       "visual": {
         "title": "Look and feel",
         "options": {
-          "calm": { "label": "Calm and professional", "body": "Clear, trustworthy and pleasant to use." },
-          "custom": { "label": "Unique to my brand", "body": "More custom work in form, composition and motion." },
-          "showcase": { "label": "Bold and interactive", "body": "A distinctive presentation with richer interactions." }
+          "calm": {
+            "label": "Calm and professional",
+            "body": "Clear, trustworthy and pleasant to use."
+          },
+          "custom": {
+            "label": "Unique to my brand",
+            "body": "More custom work in form, composition and motion."
+          },
+          "showcase": {
+            "label": "Bold and interactive",
+            "body": "A distinctive presentation with richer interactions."
+          }
         }
       },
       "care": {
         "title": "Technology and care",
         "options": {
-          "cpwd": { "label": "CPWD handles technology, updates and hosting", "body": "An optional yearly care plan, separate from the project price." },
-          "self": { "label": "I already have this covered", "body": "You provide the hosting environment or access." },
-          "advice": { "label": "Advise me", "body": "We recommend CPWD care as the safe option; you decide later." }
+          "cpwd": {
+            "label": "CPWD handles technology, updates and hosting",
+            "body": "An optional yearly care plan, separate from the project price."
+          },
+          "self": {
+            "label": "I already have this covered",
+            "body": "You provide the hosting environment or access."
+          },
+          "advice": {
+            "label": "Advise me",
+            "body": "We recommend CPWD care as the safe option; you decide later."
+          }
         }
       }
     },
     "recommendation": {
-      "eyebrow": "Our recommendation", "lead": "Based on what you told us about your business, visitors and content.",
+      "eyebrow": "Our recommendation",
+      "lead": "Based on what you told us about your business, visitors and content.",
       "types": {
         "one-page": "A strong one-page website with one clear route",
         "business": "A professional business website that helps customers choose",
@@ -131,14 +293,40 @@
         "responsive": "A fast website for mobile, tablet and desktop",
         "foundation": "Technical foundation, accessibility and search-friendly structure",
         "pages": "A structure of around {pages} pages",
-        "design": { "clean": "A calm, professional look", "custom": "A unique design for your brand", "showcase": "A bold interactive design" },
-        "content": { "polish": "Editorial help with your existing content", "full": "Help with all foundational content" },
+        "design": {
+          "clean": "A calm, professional look",
+          "custom": "A unique design for your brand",
+          "showcase": "A bold interactive design"
+        },
+        "content": {
+          "polish": "Editorial help with your existing content",
+          "full": "Help with all foundational content"
+        },
         "features": {
-          "contact-form": "A clear contact or quote form", "cms": "Edit copy, photos or projects yourself", "blog": "A place for news and regular updates", "multilingual": "Support for multiple languages", "maps": "A map or clear location", "newsletter": "Newsletter signup connected to your tool", "social": "Links to your social channels", "analytics": "Insight into visitor statistics", "advanced-animations": "Richer motion and interaction", "api": "A smart connection to an external system", "accounts": "Secure sign-in for customers or members", "dashboard": "A personal user or admin area", "ai": "AI help or smart search", "payments": "Secure ordering and online payment", "booking": "Plan appointments or reservations online"
+          "contact-form": "A clear contact or quote form",
+          "cms": "Edit copy, photos or projects yourself",
+          "blog": "A place for news and regular updates",
+          "multilingual": "Support for multiple languages",
+          "maps": "A map or clear location",
+          "newsletter": "Newsletter signup connected to your tool",
+          "social": "Links to your social channels",
+          "analytics": "Insight into visitor statistics",
+          "advanced-animations": "Richer motion and interaction",
+          "api": "A smart connection to an external system",
+          "accounts": "Secure sign-in for customers or members",
+          "dashboard": "A personal user or admin area",
+          "ai": "AI help or smart search",
+          "payments": "Secure ordering and online payment",
+          "booking": "Plan appointments or reservations online"
         }
       },
-      "once": "one-off", "careTitle": "Technology, updates and hosting by CPWD", "careAdvice": "This is our safe recommendation; it remains an optional yearly choice.",
-      "intakeLabel": "Discuss first?", "intakeYes": "Yes, a short intake is needed", "intakeNo": "No, ready to make concrete", "details": "Project code and price details"
+      "once": "one-off",
+      "careTitle": "Technology, updates and hosting by CPWD",
+      "careAdvice": "This is our safe recommendation; it remains an optional yearly choice.",
+      "intakeLabel": "Discuss first?",
+      "intakeYes": "Yes, a short intake is needed",
+      "intakeNo": "No, ready to make concrete",
+      "details": "Project code and price details"
     },
     "decrypt": {
       "decrypting": "DECRYPTING",
@@ -235,33 +423,93 @@
     "features": {
       "title": "Which modules do you want to add?",
       "multiHint": "Select every module you need. Multiple selections allowed.",
-      "contact-form": { "label": "Contact form", "body": "A clear form for inquiries and messages." },
-      "cms": { "label": "CMS", "body": "Manage selected copy or page sections yourself." },
-      "blog": { "label": "Blog / news", "body": "A news or blog section for updates." },
-      "multilingual": { "label": "Multilingual", "body": "Technical support for multiple languages. Translation work itself is not included." },
-      "maps": { "label": "Google Maps / location", "body": "A map or location block on the site." },
-      "newsletter": { "label": "Newsletter signup", "body": "Signup block connected to your newsletter tool." },
-      "social": { "label": "Social media integration", "body": "Profiles and share actions cleanly connected." },
-      "analytics": { "label": "Basic analytics", "body": "Visitor measurement without unnecessary complexity." },
-      "advanced-animations": { "label": "Advanced animations", "body": "Richer motion for presentation and brand feel." },
-      "api": { "label": "API integration", "body": "Connection to an external service. Complexity varies by case." },
-      "accounts": { "label": "User accounts / login", "body": "Sign-in and protected areas." },
-      "dashboard": { "label": "Personal dashboard", "body": "A dedicated space for users or admins." },
-      "ai": { "label": "AI functionality", "body": "Integration with existing AI services. External API costs not included." },
-      "payments": { "label": "Online payments", "body": "Checkout/payment flow. Provider, subscription and transaction fees not included." },
-      "booking": { "label": "Booking or reservation system", "body": "Appointments or reservations. External subscription costs not included." },
+      "contact-form": {
+        "label": "Contact form",
+        "body": "A clear form for inquiries and messages."
+      },
+      "cms": {
+        "label": "CMS",
+        "body": "Manage selected copy or page sections yourself."
+      },
+      "blog": {
+        "label": "Blog / news",
+        "body": "A news or blog section for updates."
+      },
+      "multilingual": {
+        "label": "Multilingual",
+        "body": "Technical support for multiple languages. Translation work itself is not included."
+      },
+      "maps": {
+        "label": "Google Maps / location",
+        "body": "A map or location block on the site."
+      },
+      "newsletter": {
+        "label": "Newsletter signup",
+        "body": "Signup block connected to your newsletter tool."
+      },
+      "social": {
+        "label": "Social media integration",
+        "body": "Profiles and share actions cleanly connected."
+      },
+      "analytics": {
+        "label": "Basic analytics",
+        "body": "Visitor measurement without unnecessary complexity."
+      },
+      "advanced-animations": {
+        "label": "Advanced animations",
+        "body": "Richer motion for presentation and brand feel."
+      },
+      "api": {
+        "label": "API integration",
+        "body": "Connection to an external service. Complexity varies by case."
+      },
+      "accounts": {
+        "label": "User accounts / login",
+        "body": "Sign-in and protected areas."
+      },
+      "dashboard": {
+        "label": "Personal dashboard",
+        "body": "A dedicated space for users or admins."
+      },
+      "ai": {
+        "label": "AI functionality",
+        "body": "Integration with existing AI services. External API costs not included."
+      },
+      "payments": {
+        "label": "Online payments",
+        "body": "Checkout/payment flow. Provider, subscription and transaction fees not included."
+      },
+      "booking": {
+        "label": "Booking or reservation system",
+        "body": "Appointments or reservations. External subscription costs not included."
+      },
       "from": "from"
     },
     "content": {
       "title": "How about content?",
-      "self": { "label": "I will supply texts and images", "body": "You provide the content, I build the site." },
-      "polish": { "label": "Help improve my existing copy", "body": "Light editorial sharpening of what you already have." },
-      "full": { "label": "Help with the full website content", "body": "Initial content setup for core pages. Larger copywriting scopes are discussed separately." }
+      "self": {
+        "label": "I will supply texts and images",
+        "body": "You provide the content, CPWD builds the site."
+      },
+      "polish": {
+        "label": "Help improve my existing copy",
+        "body": "Light editorial sharpening of what you already have."
+      },
+      "full": {
+        "label": "Help with the full website content",
+        "body": "Initial content setup for core pages. Larger copywriting scopes are discussed separately."
+      }
     },
     "hosting": {
       "title": "Hosting",
-      "self": { "label": "I will arrange hosting myself", "body": "You provide the environment or DNS access." },
-      "cpwd": { "label": "Hosting via CPWD", "body": "Optional yearly plan, separate from the one-off project price." },
+      "self": {
+        "label": "I will arrange hosting myself",
+        "body": "You provide the environment or DNS access."
+      },
+      "cpwd": {
+        "label": "Hosting via CPWD",
+        "body": "Optional yearly plan, separate from the one-off project price."
+      },
       "perYear": "/ year"
     },
     "calc": {
@@ -392,15 +640,15 @@
       }
     },
     "request": {
-      "title": "Request project",
-      "label": "Transmit",
-      "terminalPrompt": "ESTIMATE // REQUEST CHANNEL",
-      "statusReady": "CHANNEL READY",
-      "statusSending": "TRANSMITTING",
-      "statusSent": "PACKET SENT",
-      "statusError": "TRANSMIT FAILED",
+      "title": "Request a proposal",
+      "label": "Your enquiry",
+      "terminalPrompt": "PERSONAL PROPOSAL",
+      "statusReady": "Ready for your enquiry",
+      "statusSending": "Sending your enquiry",
+      "statusSent": "Enquiry sent",
+      "statusError": "Could not send",
       "close": "Close",
-      "lead": "Send your configuration. We include the project code and choices automatically.",
+      "lead": "Your project code and choices are included. You will receive a proposal or a few focused questions.",
       "name": "Name",
       "email": "Email",
       "company": "Company (optional)",
@@ -408,9 +656,9 @@
       "note": "Short note",
       "submit": "Send request",
       "sending": "Sending...",
-      "success": "Request sent. We will reply as soon as possible.",
+      "success": "Thank you for your enquiry. We reply within 24 hours on working days.",
       "error": "Sending failed. Try again or email info{'@'}cpwd.nl.",
-      "privacy": "By sending you agree to the",
+      "privacy": "We use your details to reply. Read the",
       "privacyLink": "privacy policy"
     },
     "mobileBar": {

@@ -291,7 +291,7 @@ onUnmounted(() => {
           <button
             type="button"
             class="project-video-modal__backdrop"
-            aria-label="Close"
+            :aria-label="projectI18n.t('video.close')"
             @click="closeExpanded"
           />
 

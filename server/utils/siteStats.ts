@@ -12,23 +12,53 @@ const RETAIN_DAYS = 90
 const SERIES_DAYS = 14
 const MAX_PAGES = 40
 const MAX_COUNTRIES = 30
+const MAX_SOURCES = 30
+const MAX_CAMPAIGNS = 40
+const MAX_ACTIONS = 40
+const MAX_ACTION_PAGES = 60
+const SITE_ACTIONS = new Set([
+  'hero_problem_route',
+  'hero_view_work',
+  'homepage_contact',
+  'homepage_guide',
+  'hero_contact',
+  'local_contact',
+  'pricing_contact',
+  'case_contact',
+  'nav_contact',
+  'email_click',
+  'contact_start',
+  'contact_submit',
+  'contact_captcha_error',
+  'contact_send_error',
+  'estimate_start',
+  'estimate_submit',
+  'estimate_send_error',
+])
 
-export type SiteEvent = 'pageview' | 'contact' | 'estimate' | 'scan'
+export type SiteEvent = 'pageview' | 'contact' | 'estimate'
 export type StatsStore = 'blob' | 'file' | 'memory'
 
 interface DayBucket {
   pageviews: number
   contacts: number
   estimates: number
-  scans: number
 }
 
 interface SiteStatsData {
-  version: 1
+  version: 2
   totals: DayBucket
   days: Record<string, DayBucket>
   pages: Record<string, number>
   countries: Record<string, number>
+  sources: Record<string, number>
+  campaigns: Record<string, number>
+  actions: Record<string, number>
+  actionPages: Record<string, number>
+  actionSources: Record<string, number>
+  actionCampaigns: Record<string, number>
+  leadSources: Record<string, number>
+  leadCampaigns: Record<string, number>
 }
 
 export interface SiteStatsSnapshot {
@@ -39,6 +69,14 @@ export interface SiteStatsSnapshot {
   series: Array<DayBucket & { date: string }>
   pages: Array<{ path: string, count: number }>
   countries: Array<{ code: string, count: number }>
+  sources: Array<{ key: string, count: number }>
+  campaigns: Array<{ key: string, count: number }>
+  actions: Array<{ key: string, count: number }>
+  actionPages: Array<{ key: string, count: number }>
+  actionSources: Array<{ key: string, count: number }>
+  actionCampaigns: Array<{ key: string, count: number }>
+  leadSources: Array<{ key: string, count: number }>
+  leadCampaigns: Array<{ key: string, count: number }>
 }
 
 const memory: { data: SiteStatsData | null, forced: boolean } = {
@@ -78,11 +116,25 @@ function blobOptions<T extends Record<string, unknown>>(options: T): T & { token
 }
 
 function emptyBucket(): DayBucket {
-  return { pageviews: 0, contacts: 0, estimates: 0, scans: 0 }
+  return { pageviews: 0, contacts: 0, estimates: 0 }
 }
 
 function emptyStats(): SiteStatsData {
-  return { version: 1, totals: emptyBucket(), days: {}, pages: {}, countries: {} }
+  return {
+    version: 2,
+    totals: emptyBucket(),
+    days: {},
+    pages: {},
+    countries: {},
+    sources: {},
+    campaigns: {},
+    actions: {},
+    actionPages: {},
+    actionSources: {},
+    actionCampaigns: {},
+    leadSources: {},
+    leadCampaigns: {},
+  }
 }
 
 function dayKey(date = new Date()): string {
@@ -110,7 +162,6 @@ function asBucket(value: unknown): DayBucket {
     pageviews: positive(source.pageviews),
     contacts: positive(source.contacts),
     estimates: positive(source.estimates),
-    scans: positive(source.scans),
   }
 }
 
@@ -130,11 +181,19 @@ function parseStats(raw: string): SiteStatsData {
       }
     }
     return {
-      version: 1,
+      version: 2,
       totals: asBucket(parsed.totals),
       days,
       pages: countMap(parsed.pages, 160),
       countries: countMap(parsed.countries, 2),
+      sources: safeCountMap(parsed.sources, 80, MAX_SOURCES, normalizeStatsSource),
+      campaigns: safeCountMap(parsed.campaigns, 48, MAX_CAMPAIGNS, normalizeStatsCampaign),
+      actions: safeCountMap(parsed.actions, 48, MAX_ACTIONS, normalizeStatsAction),
+      actionPages: safeCountMap(parsed.actionPages, 180, MAX_ACTION_PAGES, normalizeActionPageKey),
+      actionSources: safeCountMap(parsed.actionSources, 140, MAX_ACTION_PAGES, normalizeActionSourceKey),
+      actionCampaigns: safeCountMap(parsed.actionCampaigns, 120, MAX_ACTION_PAGES, normalizeActionCampaignKey),
+      leadSources: safeCountMap(parsed.leadSources, 80, MAX_SOURCES, normalizeStatsSource),
+      leadCampaigns: safeCountMap(parsed.leadCampaigns, 48, MAX_CAMPAIGNS, normalizeStatsCampaign),
     }
   } catch {
     return emptyStats()
@@ -152,6 +211,23 @@ function countMap(value: unknown, maxKey: number): Record<string, number> {
   return out
 }
 
+function safeCountMap(
+  value: unknown,
+  maxKey: number,
+  limit: number,
+  normalize?: (value: unknown) => string | null,
+): Record<string, number> {
+  if (!value || typeof value !== 'object') return {}
+  const out: Record<string, number> = {}
+  for (const [rawKey, count] of Object.entries(value)) {
+    const key = normalize ? normalize(rawKey) : rawKey
+    if (!key || key.length > maxKey) continue
+    const next = positive(count)
+    if (next > 0) out[key] = next
+  }
+  return topCounts(out, limit)
+}
+
 function prune(data: SiteStatsData) {
   const oldest = shiftDay(RETAIN_DAYS - 1)
   for (const key of Object.keys(data.days)) {
@@ -159,6 +235,14 @@ function prune(data: SiteStatsData) {
   }
   data.pages = topCounts(data.pages, MAX_PAGES)
   data.countries = topCounts(data.countries, MAX_COUNTRIES)
+  data.sources = topCounts(data.sources, MAX_SOURCES)
+  data.campaigns = topCounts(data.campaigns, MAX_CAMPAIGNS)
+  data.actions = topCounts(data.actions, MAX_ACTIONS)
+  data.actionPages = topCounts(data.actionPages, MAX_ACTION_PAGES)
+  data.actionSources = topCounts(data.actionSources, MAX_ACTION_PAGES)
+  data.actionCampaigns = topCounts(data.actionCampaigns, MAX_ACTION_PAGES)
+  data.leadSources = topCounts(data.leadSources, MAX_SOURCES)
+  data.leadCampaigns = topCounts(data.leadCampaigns, MAX_CAMPAIGNS)
 }
 
 function topCounts(map: Record<string, number>, limit: number): Record<string, number> {
@@ -245,7 +329,21 @@ export function snapshot(data: SiteStatsData, store: StatsStore): SiteStatsSnaps
     countries: Object.entries(data.countries)
       .sort((a, b) => b[1] - a[1])
       .map(([code, count]) => ({ code, count })),
+    sources: toRows(data.sources),
+    campaigns: toRows(data.campaigns),
+    actions: toRows(data.actions),
+    actionPages: toRows(data.actionPages),
+    actionSources: toRows(data.actionSources),
+    actionCampaigns: toRows(data.actionCampaigns),
+    leadSources: toRows(data.leadSources),
+    leadCampaigns: toRows(data.leadCampaigns),
   }
+}
+
+function toRows(map: Record<string, number>) {
+  return Object.entries(map)
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, count]) => ({ key, count }))
 }
 
 export async function readSiteStats(): Promise<SiteStatsSnapshot> {
@@ -255,7 +353,13 @@ export async function readSiteStats(): Promise<SiteStatsSnapshot> {
 
 export function recordSiteEvent(
   event: SiteEvent,
-  meta: { path?: string, country?: string } = {},
+  meta: {
+    path?: string
+    country?: string
+    source?: string
+    campaign?: string
+    entry?: boolean
+  } = {},
 ) {
   return enqueue(async () => {
     const { data, store } = await readStats()
@@ -265,9 +369,7 @@ export function recordSiteEvent(
       ? 'pageviews'
       : event === 'contact'
         ? 'contacts'
-        : event === 'estimate'
-          ? 'estimates'
-          : 'scans'
+        : 'estimates'
 
     bucket[field] += 1
     data.totals[field] += 1
@@ -279,7 +381,48 @@ export function recordSiteEvent(
     if (event === 'pageview' && meta.country) {
       data.countries[meta.country] = (data.countries[meta.country] ?? 0) + 1
     }
+    if (event === 'pageview' && meta.entry && meta.source) {
+      const source = normalizeStatsSource(meta.source)
+      const campaign = normalizeStatsCampaign(meta.campaign)
+      if (source) data.sources[source] = (data.sources[source] ?? 0) + 1
+      if (campaign) data.campaigns[campaign] = (data.campaigns[campaign] ?? 0) + 1
+    }
+    if (event === 'contact' || event === 'estimate') {
+      const source = normalizeStatsSource(meta.source)
+      const campaign = normalizeStatsCampaign(meta.campaign)
+      if (source) data.leadSources[source] = (data.leadSources[source] ?? 0) + 1
+      if (campaign) data.leadCampaigns[campaign] = (data.leadCampaigns[campaign] ?? 0) + 1
+    }
 
+    await writeStats(data, store)
+  })
+}
+
+export function recordSiteAction(
+  actionInput: unknown,
+  pathInput: unknown,
+  sourceInput?: unknown,
+  campaignInput?: unknown,
+) {
+  const action = normalizeStatsAction(actionInput)
+  const path = normalizeStatsPath(pathInput)
+  const source = normalizeStatsSource(sourceInput)
+  const campaign = normalizeStatsCampaign(campaignInput)
+  if (!action || !path) return Promise.resolve()
+
+  return enqueue(async () => {
+    const { data, store } = await readStats()
+    data.actions[action] = (data.actions[action] ?? 0) + 1
+    const pageKey = action + ' | ' + path
+    data.actionPages[pageKey] = (data.actionPages[pageKey] ?? 0) + 1
+    if (source) {
+      const sourceKey = action + ' | ' + source
+      data.actionSources[sourceKey] = (data.actionSources[sourceKey] ?? 0) + 1
+    }
+    if (campaign) {
+      const campaignKey = action + ' | ' + campaign
+      data.actionCampaigns[campaignKey] = (data.actionCampaigns[campaignKey] ?? 0) + 1
+    }
     await writeStats(data, store)
   })
 }
@@ -298,6 +441,54 @@ export function normalizeCountry(input: string | undefined): string | null {
   const code = input?.trim().toUpperCase()
   if (!code || !/^[A-Z]{2}$/.test(code) || code === 'XX') return null
   return code
+}
+
+export function normalizeStatsSource(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const value = input.trim().toLowerCase()
+  if (!value || value.length > 80 || !/^[a-z0-9][a-z0-9._-]*[a-z0-9]$|^[a-z0-9]$/.test(value)) return null
+  return value
+}
+
+export function normalizeStatsCampaign(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const value = input.trim().toLowerCase()
+  if (!value || value.length > 48 || !/^[a-z0-9][a-z0-9._-]*[a-z0-9]$|^[a-z0-9]$/.test(value)) return null
+  return value
+}
+
+export function normalizeStatsAction(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const value = input.trim().toLowerCase()
+  if (!value || value.length > 48 || !/^[a-z0-9][a-z0-9_-]*[a-z0-9]$|^[a-z0-9]$/.test(value)) return null
+  return SITE_ACTIONS.has(value) ? value : null
+}
+
+function normalizeActionPageKey(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const separator = input.indexOf(' | ')
+  if (separator < 0) return null
+  const action = normalizeStatsAction(input.slice(0, separator))
+  const path = normalizeStatsPath(input.slice(separator + 3))
+  return action && path ? action + ' | ' + path : null
+}
+
+function normalizeActionSourceKey(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const separator = input.indexOf(' | ')
+  if (separator < 0) return null
+  const action = normalizeStatsAction(input.slice(0, separator))
+  const source = normalizeStatsSource(input.slice(separator + 3))
+  return action && source ? action + ' | ' + source : null
+}
+
+function normalizeActionCampaignKey(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const separator = input.indexOf(' | ')
+  if (separator < 0) return null
+  const action = normalizeStatsAction(input.slice(0, separator))
+  const campaign = normalizeStatsCampaign(input.slice(separator + 3))
+  return action && campaign ? action + ' | ' + campaign : null
 }
 
 export function isLikelyBot(userAgent: string | undefined): boolean {

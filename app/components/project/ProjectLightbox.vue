@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const projectI18n = useSectionTranslations('project')
 const props = defineProps<{
   images: { src: string; alt: string; url: string }[]
   initialIndex?: number
@@ -63,7 +64,7 @@ onUnmounted(() => {
       tabindex="-1"
       role="dialog"
       aria-modal="true"
-      aria-label="Afbeelding viewer"
+      :aria-label="projectI18n.t('lightbox.label')"
     >
       <div class="lightbox__backdrop" @click="emit('close')" />
 
@@ -77,7 +78,7 @@ onUnmounted(() => {
         <button
           type="button"
           class="lightbox__close"
-          aria-label="Sluiten"
+          :aria-label="projectI18n.t('lightbox.close')"
           data-cursor="hover"
           @click="emit('close')"
         >
@@ -117,22 +118,22 @@ onUnmounted(() => {
           v-if="images.length > 1"
           type="button"
           class="lightbox__zone lightbox__zone--prev"
-          aria-label="Vorige afbeelding"
+          :aria-label="projectI18n.t('lightbox.previous')"
           data-cursor="hover"
           @click.stop="prev"
         >
-          <span class="lightbox__zone-label label">Prev</span>
+          <span class="lightbox__zone-label label">{{ projectI18n.t('lightbox.previous') }}</span>
         </button>
 
         <button
           v-if="images.length > 1"
           type="button"
           class="lightbox__zone lightbox__zone--next"
-          aria-label="Volgende afbeelding"
+          :aria-label="projectI18n.t('lightbox.next')"
           data-cursor="hover"
           @click.stop="next"
         >
-          <span class="lightbox__zone-label label">Next</span>
+          <span class="lightbox__zone-label label">{{ projectI18n.t('lightbox.next') }}</span>
         </button>
       </div>
     </div>

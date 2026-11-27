@@ -17,4 +17,6 @@ useHead({
 })
 </script>
 
-<template />
+<template>
+  <span hidden aria-hidden="true" />
+</template>

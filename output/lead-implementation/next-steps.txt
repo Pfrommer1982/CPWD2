@@ -1,0 +1,34 @@
+CPWD - uitgevoerde conversieaanpassingen en benodigde input
+27 november 2026
+
+UITGEVOERD IN DE LOKALE CODEBASE
+- Homepage: duidelijk website-aanbod, CPWD als afzender, actuele vanafprijs uit de centrale prijsdata en directe aanvraagknop.
+- Opbouw: relevant werk, concreet aanbod, korte werkwijze, diensten en koopvragen. Educatieve conversieroute, marquee en losse motionsectie uit de homepage.
+- Navigatie/footer/cases: duidelijke aanvraagroute. Prijslijst geeft het gekozen websitepakket door aan contact. Calculator blijft optioneel.
+- Contact: oorspronkelijke terminalopmaak en verzendanimatie hersteld op verzoek; validatie en Turnstile behouden; blijvende bevestiging; invoer behouden bij fout; bescherming tegen dubbelklikken.
+- Meting: CTA's, formulierstarts, verzendpogingen en foutsoorten; mailprovideracceptatie via serverevents; herkomst en campagne ook in de interne aanvraagmail.
+- Vertrouwen: onbevestigde testimonials verwijderd; niet-bevestigde opdrachtgevervraag afgezwakt; NL/EN persoonlijke tekst.
+- Geen verplichte laadintro of bezoekerinspectie/IP/VPN-HUD meer; bijbehorende API verwijderd en privacytekst bijgewerkt.
+- Hydrationfout in de JSON-LD-component hersteld; componentloze GSAP-initialisatie geeft geen ongeldige lifecycle-registratie meer.
+- Geautomatiseerde integratietests met gemockte mail- en CAPTCHA-providers. Geen echte e-mails verstuurd door deze tests.
+
+NOG MET JOU AFSTEMMEN
+1. Projectbewijs: wat is Accurate Black en CareerPulse precies: eigen product, betaald/onbetaald werk of samenwerking? Welke bijdrage is van jou? Dan kunnen we cases eerlijk en overtuigend labelen.
+2. Aanbod: wil je vooral zelfstandige dienstverleners bedienen, of een andere eerste doelgroep? Een specifieke sector kiezen we op basis van jouw voorkeur en relevante gesprekken.
+3. Pakketinhoud: wat zit daadwerkelijk in de vanafprijs? Aantal pagina's, contactformulier, contenthulp, revisierondes, support/onderhoud, eigendom en btw-status. Prijzen zijn niet gewijzigd.
+4. Persoonlijk vertrouwen: echte portretfoto, korte achtergrond, controleerbare certificeringen en bedrijfsgegevens die je wilt publiceren. Bestaande certificeringscijfers op Over nog controleren.
+5. Opvolging: kun je de bestaande belofte van antwoord binnen 24 uur op werkdagen nakomen? Hoe wil je een eerste gesprek doen: mail, telefoon of video?
+6. Productiecontrole: één herkenbare testaanvraag naar je eigen inbox en controle van aflevering/spam, domein en Turnstile-configuratie. Dit is nog geen live-leveringsgarantie.
+7. Bereik: Search Console-cijfers en echte aanvraaggeschiedenis bekijken; daarna één concrete doelgroep-pagina en een gerichte acquisitieproef kiezen. Geen outreach of advertenties gestart.
+
+GRENZEN VAN DE HUIDIGE METING
+De tellingen zijn geaggregeerde paginaweergaven/acties, geen unieke bezoekers of bezoekersconversie. Een geaccepteerde mail is geen gekwalificeerde lead of gewonnen opdracht. Houd een klein leadlog bij met bron, passend ja/nee, gesprek, voorstel en opdracht. Voor harde campagnerapportage is later betrouwbaardere atomische opslag nodig: de huidige bestand/blob-opslag kan bij meerdere serverinstanties updates verliezen.
+
+PUBLICATIE
+De wijzigingen zijn lokaal geïmplementeerd. Geen commit, push of deployment uitgevoerd.
+
+CONTROLES
+14 gerichte integratietests geslaagd, typecheck en i18n-validatie geslaagd, productiebuild geslaagd. Onafhankelijke browserreview (beschikbaar model): PASS op desktop/mobiel; homepage, contact, prijzen en case gecontroleerd. Productiebezorging niet getest.
+
+CORRECTIE OP VERZOEK
+Persoonlijke introducties uit verkoopteksten verwijderd (naam blijft op Over). Typografische rollen centraal gedeeld voor paginatitels, sectiekoppen, tussenkoppen, intro, lopende tekst en actieknoppen. Laatste Over-slide staat weer vrij in de documentstroom, zonder pin/snap die de eindpositie kon afsnijden.

@@ -651,11 +651,11 @@ onMounted(async () => {
   }
 
   &--finale {
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 150svh;
     display: flex;
-    align-items: center;
-    overflow: hidden;
+    align-items: flex-start;
+    overflow: visible;
+    padding-block: clamp(112px, 14vh, 160px) $space-12;
   }
 
   &__sticky {
@@ -717,10 +717,12 @@ onMounted(async () => {
     }
 
     &--finale {
+      position: sticky;
+      top: 112px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: min(100vh, 100dvh);
+      min-height: 0;
     }
   }
 
@@ -743,14 +745,12 @@ onMounted(async () => {
   }
 
   &__title {
-    font-size: clamp(2rem, 4vw + 0.5rem, 3.75rem);
-    font-weight: 300;
-    line-height: 1.05;
-    letter-spacing: $tracking-tight;
+    @include type-section-title;
+
     margin-block: $space-5;
 
     &--finale {
-      font-size: clamp(2.25rem, 5vw + 0.5rem, 4.5rem);
+      @include type-section-title;
     }
   }
 
@@ -988,5 +988,9 @@ onMounted(async () => {
     text-transform: uppercase;
     color: $color-text-faint;
   }
+}
+@media (max-height: 650px) {
+  .about-chapter--finale { min-height: auto; padding-bottom: max(160px, 35svh); }
+  .about-chapter__inner--finale { position: relative; top: auto; }
 }
 </style>

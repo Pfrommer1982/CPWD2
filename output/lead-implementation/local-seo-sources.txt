@@ -1,0 +1,22 @@
+CPWD - lokale SEO en taalkeuze
+27 november 2026
+
+Uitgangspunt bevestigd door eigenaar: Berghem; focus uitgebreid op verzoek naar circa 25 km omgeving, projecten elders blijven welkom.
+Regiopagina: /website-laten-maken-berghem, in NL en EN. Bescheiden, zichtbare footerlink; geen verborgen tekst of plaatsnaamkopieën.
+Geselecteerde omliggende woonplaatsen: Oss, Heesch, Herpen, Ravenstein, Haren, Macharen en Megen.
+PDOK/BAG woonplaatscentra gecontroleerd met https://api.pdok.nl/bzk/locatieserver/search/v3_1/free
+Hemelsbreed vanaf het BAG-woonplaatscentrum van Berghem: Oss 3,7 km; Heesch 6,9; Herpen 3,4; Ravenstein 5,8; Haren 3,7; Macharen 4,4; Megen 5,5. Dit zijn geen rijafstanden en geen precieze afstanden vanaf een privé-adres. Uden is circa 11,9 km en is nu toegevoegd. Ook gecontroleerd binnen 25 km: Veghel 17,9; Wijchen 12,4; Nijmegen 19,2; Den Bosch 20,3; Grave 10,6; Cuijk 20,8; Tiel 17,3; Druten 13,6; Rosmalen 14,3; Schaijk 5,4; Nistelrode 7,5; Geffen 7,8; Nuland 10,5; Lith 10,9.
+PDOK: https://www.pdok.nl/pdok-locatieserver
+
+Google beleid over doorway abuse, verborgen links en keyword stuffing:
+https://developers.google.com/search/docs/essentials/spam-policies
+
+Google over landafhankelijke taal en vaste taal-URLs:
+https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages
+
+Taal: NL/BE -> nl; andere of onbekende landen -> en. Alleen de landcode uit de hostingheaders wordt gebruikt. Geen externe IP-opzoekdienst. Handmatige keuze via cpwd_language heeft voorrang; expliciete ?lang=nl/en URLs zijn ook voor crawlers stabiel. Canonical, hreflang en sitemap gebruiken deze taal-URLs.
+Vercel landheader: https://vercel.com/docs/headers/request-headers
+SSR HTML wordt niet gedeeld gecachet over bezoekers met verschillende landen/voorkeuren.
+
+Controles: echte SSR-responses voor NL, BE, DE, US, onbekend, handmatige cookie en beide expliciete taal-URLs; vertalingen en sitemap gecontroleerd. Unit/integratietests via npm run test:leads.
+Nog niet gepubliceerd; zoekresultaten en meer leads zijn geen reeds gemeten uitkomst.

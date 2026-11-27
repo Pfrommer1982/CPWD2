@@ -33,7 +33,6 @@ export default defineNuxtConfig({
   routeRules: {
     '/home': { redirect: { to: '/', statusCode: 301 } },
     '/work/career-pulse': { redirect: { to: '/work/careerpulse', statusCode: 301 } },
-    '/website-check': { redirect: { to: '/website-scanner', statusCode: 301 } },
     '/stats': {
       headers: {
         'cache-control': 'private, no-store',
@@ -89,15 +88,10 @@ export default defineNuxtConfig({
     locales: createI18nLocaleConfig(),
     strategy: 'no_prefix',
     vueI18n: './i18n.config.ts',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_locale',
-      fallbackLocale: 'nl',
-    },
+    detectBrowserLanguage: false,
   },
 
   runtimeConfig: {
-    ipapiIsApiKey: process.env.IPAPI_IS_API_KEY || '',
     imagekitPrivateKey: process.env.IMAGEKIT_PRIVATE_KEY,
     imagekitPublicKey: process.env.IMAGEKIT_PUBLIC_KEY,
     resendApiKey: process.env.RESEND_API_KEY,
@@ -105,10 +99,13 @@ export default defineNuxtConfig({
     blobReadWriteToken: process.env.BLOB_READ_WRITE_TOKEN || '',
     contactToEmail: process.env.CONTACT_TO_EMAIL || 'info@cpwd.nl',
     contactFromEmail: process.env.CONTACT_FROM_EMAIL || 'CPWD Contact <noreply@cpwd.nl>',
-    googlePagespeedApiKey: process.env.GOOGLE_PAGESPEED_API_KEY || '',
+    contactTurnstileSecretKey: process.env.TURNSTILE_SECRET_KEY
+      || (process.env.NODE_ENV !== 'production' ? '1x0000000000000000000000000000000AA' : ''),
     public: {
       imagekitUrlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT,
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.cpwd.nl',
+      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY
+        || (process.env.NODE_ENV !== 'production' ? '1x00000000000000000000AA' : ''),
       googleSiteVerification: process.env.NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
     },
   },

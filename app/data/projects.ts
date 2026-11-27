@@ -1,23 +1,23 @@
 export interface ProjectGalleryItem {
   src: string
-  alt: string
+  alt: ProjectLocaleText
   layout: 'full' | 'half-left' | 'half-right' | 'duo'
   type?: 'image' | 'video'
   fit?: 'cover' | 'contain'
-  caption?: string
+  caption?: ProjectLocaleText
 }
 
 export interface ProjectImageGroup {
   id: string
   title: { nl: string; en: string }
   body: { nl: string; en: string }
-  images: { src: string; alt: string }[]
+  images: { src: string; alt: ProjectLocaleText }[]
 }
 
 export interface ProjectShowcase {
   tagline: { nl: string[]; en: string[] }
   intro: { nl: string; en: string }
-  devices: { src: string; alt: string }[]
+  devices: { src: string; alt: ProjectLocaleText }[]
   custom: {
     title: { nl: string; en: string }
     body: { nl: string; en: string }
@@ -38,6 +38,19 @@ export interface ProjectStat {
   label: string | { nl: string; en: string }
 }
 
+export type ProjectLocaleText = string | { nl: string; en: string }
+
+export function getProjectText(value: ProjectLocaleText, locale: string): string {
+  if (typeof value === 'string') return value
+  if (!value || typeof value !== 'object') return ''
+
+  const preferred = locale.toLowerCase().startsWith('nl') ? 'nl' : 'en'
+  const fallback = preferred === 'nl' ? 'en' : 'nl'
+  const preferredText = value[preferred]?.trim()
+  const fallbackText = value[fallback]?.trim()
+  return preferredText || fallbackText || ''
+}
+
 export function getStatLabel(stat: ProjectStat, locale: string): string {
   if (typeof stat.label === 'string') return stat.label
   return locale === 'nl' ? stat.label.nl : stat.label.en
@@ -46,10 +59,10 @@ export function getStatLabel(stat: ProjectStat, locale: string): string {
 export interface Project {
   slug: string
   title: string
-  subtitle: string
-  category: string
+  subtitle: ProjectLocaleText
+  category: ProjectLocaleText
   year: number
-  role: string[]
+  role: ProjectLocaleText[]
   technologies: string[]
   thumbnail: string
   heroImage: string
@@ -97,10 +110,16 @@ export const projects: Project[] = [
   {
     slug: 'accurate-black',
     title: 'Accurate Black',
-    subtitle: 'Een premium webplatform dat de sound van een techno-label vertaalt naar een meeslepende online ervaring',
-    category: 'Web Design & Development',
+    subtitle: {
+      nl: 'Een premium webplatform dat de sound van een techno-label vertaalt naar een meeslepende online ervaring',
+      en: 'A premium web platform that translates a techno label’s sound into an immersive online experience',
+    },
+    category: {
+      nl: 'Platform voor een muzieklabel',
+      en: 'Music label platform',
+    },
     year: 2025,
-    role: ['Art direction', 'Development', 'CMS', 'Motion design'],
+    role: [{ nl: 'Art direction', en: 'Art direction' }, { nl: 'Ontwikkeling', en: 'Development' }, 'CMS', { nl: 'Motion design', en: 'Motion design' }],
     technologies: ['Nuxt', 'Vue 3', 'SCSS', 'Firebase', 'ImageKit', 'GSAP'],
     thumbnail: `${ACC}/AccurateBlack-hero-image.png`,
     heroImage: `${ACC}/AccurateBlack-hero-image.png`,
@@ -114,8 +133,8 @@ export const projects: Project[] = [
         en: 'Sharpened again',
       },
       body: {
-        nl: 'Het internet staat nooit stil. De Accurate Black-site begon grafisch weer te verouderen, en de klant vroeg om een frisse, moderne versie. Op verzoek tillen we het platform opnieuw naar het nu, en dat doen we zo vaak als het merk erom vraagt.',
-        en: 'The internet never stands still. The Accurate Black site was becoming graphically outdated again, and the client asked for a fresh, modern version. On request we bring the platform back up to date, and we can do it again whenever the brand needs it.',
+        nl: 'De vernieuwde Accurate Black-site verkent een frisse, moderne visuele richting voor het muziekplatform. Bekijk hieronder de nieuwe versie en de eerdere uitwerking.',
+        en: 'The refreshed Accurate Black site explores a modern visual direction for the music platform. Explore the new version and the earlier implementation below.',
       },
     },
     featureVideo: {
@@ -144,12 +163,12 @@ export const projects: Project[] = [
         en: ['DEEP. DARK.', 'AUTHENTIC. PROFOUND.', 'Where sound meets design.'],
       },
       intro: {
-        nl: 'Accurate Black vroeg om meer dan een website, om een digitaal podium dat de intensiteit van hun techno-sound vertaalt naar pixels. CPWD ontwikkelde een donker, premium platform waar artiesten, releases en merkidentiteit samensmelten tot één meeslepende ervaring, op elk scherm.',
-        en: 'Accurate Black needed more than a website, they needed a digital stage that matches the intensity of their techno sound. We developed a dark, premium platform where artists, releases and brand identity merge into one immersive experience on every screen.',
+        nl: 'Het Accurate Black-platform vertaalt de intensiteit van techno naar een digitaal podium. CPWD ontwikkelde een donker, premium platform waar artiesten, releases en merkidentiteit samensmelten tot één meeslepende ervaring, op elk scherm.',
+        en: 'The Accurate Black platform translates the intensity of techno into a digital stage. We developed a dark, premium platform where artists, releases and brand identity merge into one immersive experience on every screen.',
       },
       devices: [
-        { src: `${ACC}/screenshot iphone acc.png`, alt: 'Accurate Black, mobiele homepage' },
-        { src: `${ACC}/phone_mockup_3 ACC.png`, alt: 'Accurate Black, responsive device mockup' },
+        { src: `${ACC}/screenshot iphone acc.png`, alt: { nl: 'Accurate Black, mobiele homepage', en: 'Accurate Black, mobile homepage' } },
+        { src: `${ACC}/phone_mockup_3 ACC.png`, alt: { nl: 'Accurate Black, responsive device mockup', en: 'Accurate Black, responsive device mockup' } },
       ],
       custom: {
         title: { nl: 'Details die het verschil maken', en: 'Details that make the difference' },
@@ -172,10 +191,10 @@ export const projects: Project[] = [
             en: 'Every artist gets their own story. Bio, social links, discography and embedded players, all in one place, designed to pull fans deeper into the label from the first click.',
           },
           images: [
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.23.00.png`, alt: 'Artiestenoverzicht' },
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.17.58.png`, alt: 'Artiestprofiel met bio en player' },
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.16.37.png`, alt: 'Homepage met release-grid' },
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.17.08.png`, alt: 'Releasedetailpagina' },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.23.00.png`, alt: { nl: 'Artiestenoverzicht', en: 'Artist overview' } },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.17.58.png`, alt: { nl: 'Artiestprofiel met bio en player', en: 'Artist profile with bio and player' } },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.16.37.png`, alt: { nl: 'Homepage met release-grid', en: 'Homepage with release grid' } },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.17.08.png`, alt: { nl: 'Releasedetailpagina', en: 'Release detail page' } },
           ],
         },
         {
@@ -186,20 +205,20 @@ export const projects: Project[] = [
             en: 'New tracks, new visuals, without the friction. With a custom CMS on Firebase Firestore and ImageKit, Accurate Black publishes releases fast, consistently and with real visual impact.',
           },
           images: [
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.18.46.png`, alt: 'Releasepagina met artwork' },
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.19.03.png`, alt: 'Spotify-embed en trackinfo' },
-            { src: `${ACC}/Screenshot 2025-02-11 at 15.20.02.png`, alt: 'Links naar streamingplatforms' },
-            { src: `${ACC}/table.png`, alt: 'Charts & release-overzicht' },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.18.46.png`, alt: { nl: 'Releasepagina met artwork', en: 'Release page with artwork' } },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.19.03.png`, alt: { nl: 'Spotify-embed en trackinfo', en: 'Spotify embed and track information' } },
+            { src: `${ACC}/Screenshot 2025-02-11 at 15.20.02.png`, alt: { nl: 'Links naar streamingplatforms', en: 'Links to streaming platforms' } },
+            { src: `${ACC}/table.png`, alt: { nl: 'Charts & release-overzicht', en: 'Charts & release overview' } },
           ],
         },
       ],
       stack: ['Nuxt', 'Vue 3', 'SCSS', 'Firebase', 'ImageKit', 'Vercel', 'GSAP'],
     },
     gallery: [
-      { src: `${ACC}/Screenshot 2025-02-12 at 15.54.03.png`, alt: 'Detailpagina', layout: 'full', fit: 'contain' },
-      { src: `${ACC}/Screenshot 2025-02-11 at 15.33.04.png`, alt: 'Footer & contact', layout: 'full', fit: 'contain' },
-      { src: `${ACC}/Screenshot 2025-02-11 at 15.17.22.png`, alt: 'Artiestenpagina', layout: 'full', fit: 'contain' },
-      { src: `${ACC}/Screenshot 2025-02-11 at 15.23.44.png`, alt: 'Navigatie', layout: 'full', fit: 'contain' },
+      { src: `${ACC}/Screenshot 2025-02-12 at 15.54.03.png`, alt: { nl: 'Detailpagina', en: 'Detail page' }, layout: 'full', fit: 'contain' },
+      { src: `${ACC}/Screenshot 2025-02-11 at 15.33.04.png`, alt: { nl: 'Footer & contact', en: 'Footer & contact' }, layout: 'full', fit: 'contain' },
+      { src: `${ACC}/Screenshot 2025-02-11 at 15.17.22.png`, alt: { nl: 'Artiestenpagina', en: 'Artist page' }, layout: 'full', fit: 'contain' },
+      { src: `${ACC}/Screenshot 2025-02-11 at 15.23.44.png`, alt: { nl: 'Navigatie', en: 'Navigation' }, layout: 'full', fit: 'contain' },
     ],
     liveUrl: 'https://accurateblack.nl',
     featured: true,
@@ -208,10 +227,16 @@ export const projects: Project[] = [
   {
     slug: 'careerpulse',
     title: 'CareerPulse',
-    subtitle: 'Gratis CV-maker, motivatiebrieven en vacatures in één platform',
-    category: 'Web Design & Development',
+    subtitle: {
+      nl: 'Gratis CV-maker, motivatiebrieven en vacatures in één platform',
+      en: 'A free CV builder, cover letter tools and job listings in one platform',
+    },
+    category: {
+      nl: 'Carrièreplatform',
+      en: 'Career platform',
+    },
     year: 2026,
-    role: ['Product design', 'Development', 'AI integration', 'UX'],
+    role: [{ nl: 'Productontwerp', en: 'Product design' }, { nl: 'Ontwikkeling', en: 'Development' }, { nl: 'AI-integratie', en: 'AI integration' }, 'UX'],
     technologies: ['Nuxt', 'Vue 3', 'TypeScript', 'AI', 'ImageKit'],
     thumbnail: `${CP}/Screenshot 2026-09-22 at 14.32.37.png`,
     heroImage: `${CP}/Screenshot 2026-09-22 at 14.32.37.png`,
@@ -239,8 +264,8 @@ export const projects: Project[] = [
         en: 'CareerPulse is fully free: no credit card, no forced account, and a real PDF download. You get 20 professionally styled templates you can fully customize, with more added over time. CPWD built the CV wizard, live studio, cover letter generator, jobs page and admin stats into one sharp flow.',
       },
       devices: [
-        { src: `${CP}/Screenshot 2026-09-22 at 14.32.37.png`, alt: 'CareerPulse, homepage hero' },
-        { src: `${CP}/Screenshot 2026-09-22 at 14.34.38.png`, alt: 'CareerPulse, live CV studio' },
+        { src: `${CP}/Screenshot 2026-09-22 at 14.32.37.png`, alt: { nl: 'CareerPulse, homepage hero', en: 'CareerPulse, homepage hero' } },
+        { src: `${CP}/Screenshot 2026-09-22 at 14.34.38.png`, alt: { nl: 'CareerPulse, live CV studio', en: 'CareerPulse, live CV studio' } },
       ],
       custom: {
         title: { nl: 'Twintig templates, volledig jouw look', en: 'Twenty templates, fully your look' },
@@ -258,8 +283,8 @@ export const projects: Project[] = [
             en: 'From wizard to live preview. Upload your old CV or start blank, fill in your details and instantly see how 20 customizable templates look. Download straight as PDF, with no payment step.',
           },
           images: [
-            { src: `${CP}/Screenshot 2026-09-22 at 14.33.08.png`, alt: 'CareerPulse CV-wizard' },
-            { src: `${CP}/Screenshot 2026-09-22 at 14.34.38.png`, alt: 'CareerPulse live CV studio' },
+            { src: `${CP}/Screenshot 2026-09-22 at 14.33.08.png`, alt: { nl: 'CareerPulse CV-wizard', en: 'CareerPulse CV wizard' } },
+            { src: `${CP}/Screenshot 2026-09-22 at 14.34.38.png`, alt: { nl: 'CareerPulse live CV studio', en: 'CareerPulse live CV studio' } },
           ],
         },
         {
@@ -270,8 +295,8 @@ export const projects: Project[] = [
             en: 'Write an AI cover letter in your own voice, tailored to the vacancy. Browse current roles, tailor your CV, then open the original listing to apply.',
           },
           images: [
-            { src: `${CP}/Screenshot 2026-09-22 at 14.35.39.png`, alt: 'CareerPulse motivatiebrief-generator' },
-            { src: `${CP}/Screenshot 2026-09-22 at 14.35.10.png`, alt: 'CareerPulse vacaturepagina' },
+            { src: `${CP}/Screenshot 2026-09-22 at 14.35.39.png`, alt: { nl: 'CareerPulse motivatiebrief-generator', en: 'CareerPulse cover letter generator' } },
+            { src: `${CP}/Screenshot 2026-09-22 at 14.35.10.png`, alt: { nl: 'CareerPulse vacaturepagina', en: 'CareerPulse job listings page' } },
           ],
         },
         {
@@ -282,19 +307,19 @@ export const projects: Project[] = [
             en: 'For admins: a stats page to see how the platform is performing. Usage, downloads and growth in one view, so CareerPulse can keep improving.',
           },
           images: [
-            { src: `${CP}/Screenshot 2026-09-22 at 14.37.28.png`, alt: 'CareerPulse stats-pagina voor beheerders' },
+            { src: `${CP}/Screenshot 2026-09-22 at 14.37.28.png`, alt: { nl: 'CareerPulse stats-pagina voor beheerders', en: 'CareerPulse admin statistics page' } },
           ],
         },
       ],
       stack: ['Nuxt', 'Vue 3', 'TypeScript', 'AI', 'ImageKit', 'Vercel'],
     },
     gallery: [
-      { src: `${CP}/Screenshot 2026-09-22 at 14.32.37.png`, alt: 'Homepage', layout: 'full', fit: 'contain' },
-      { src: `${CP}/Screenshot 2026-09-22 at 14.33.08.png`, alt: 'CV-wizard', layout: 'full', fit: 'contain' },
-      { src: `${CP}/Screenshot 2026-09-22 at 14.34.38.png`, alt: 'CV-studio', layout: 'full', fit: 'contain' },
-      { src: `${CP}/Screenshot 2026-09-22 at 14.35.10.png`, alt: 'Vacaturepagina', layout: 'full', fit: 'contain' },
-      { src: `${CP}/Screenshot 2026-09-22 at 14.35.39.png`, alt: 'Motivatiebrief-generator', layout: 'full', fit: 'contain' },
-      { src: `${CP}/Screenshot 2026-09-22 at 14.37.28.png`, alt: 'Stats-pagina', layout: 'full', fit: 'contain' },
+      { src: `${CP}/Screenshot 2026-09-22 at 14.32.37.png`, alt: { nl: 'Homepage', en: 'Homepage' }, layout: 'full', fit: 'contain' },
+      { src: `${CP}/Screenshot 2026-09-22 at 14.33.08.png`, alt: { nl: 'CV-wizard', en: 'CV wizard' }, layout: 'full', fit: 'contain' },
+      { src: `${CP}/Screenshot 2026-09-22 at 14.34.38.png`, alt: { nl: 'CV-studio', en: 'CV studio' }, layout: 'full', fit: 'contain' },
+      { src: `${CP}/Screenshot 2026-09-22 at 14.35.10.png`, alt: { nl: 'Vacaturepagina', en: 'Job listings page' }, layout: 'full', fit: 'contain' },
+      { src: `${CP}/Screenshot 2026-09-22 at 14.35.39.png`, alt: { nl: 'Motivatiebrief-generator', en: 'Cover letter generator' }, layout: 'full', fit: 'contain' },
+      { src: `${CP}/Screenshot 2026-09-22 at 14.37.28.png`, alt: { nl: 'Stats-pagina', en: 'Statistics page' }, layout: 'full', fit: 'contain' },
     ],
     liveUrl: 'https://careerpulse.nl',
     featured: true,

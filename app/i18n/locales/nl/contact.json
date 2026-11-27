@@ -1,8 +1,8 @@
 {
   "contact": {
     "label": "CONTACT",
-    "heading": "Ready to lock in?",
-    "subtext": "Vertel ons over je project. Persoonlijk antwoord, geen callcenter, geen omwegen.",
+    "heading": "Waar kunnen we je mee helpen?",
+    "subtext": "Een vraag, een idee of een nieuw project? Stuur gerust een bericht.",
     "email": "info{'@'}cpwd.nl",
     "cta": "Neem contact op",
     "form": {
@@ -12,13 +12,20 @@
       "submit": "Verstuur bericht",
       "loading": "Versturen...",
       "success": "Bericht verzonden!",
-      "error": "Er ging iets mis. Probeer het opnieuw."
+      "error": "Er ging iets mis. Je invoer is bewaard. Probeer opnieuw of mail ons rechtstreeks.",
+      "captchaUnavailable": "De spamcontrole is niet beschikbaar. Vernieuw de pagina of mail ons rechtstreeks.",
+      "heading": "Stuur je bericht",
+      "messageHint": "Waar gaat je vraag of bericht over?",
+      "successLabel": "BERICHT VERSTUURD",
+      "successDetail": "We reageren binnen 24 uur op werkdagen.",
+      "selectedPackage": "Je interesse: {name}",
+      "captchaPending": "Rond de spamcontrole af. Daarna wordt je aanvraag verstuurd."
     },
     "page": {
       "hero": {
         "label": "CONTACT",
-        "heading": "Open het kanaal",
-        "intro": "Nieuw website- of webapp-project? Stuur je briefing. CPWD reageert persoonlijk en binnen 24 uur op werkdagen.",
+        "heading": "Waar kunnen we je mee helpen?",
+        "intro": "Een vraag over een website, een idee voor een project of iets anders? Stuur gerust een bericht.",
         "scrollHint": "Naar het formulier",
         "classification": "VEILIG KANAAL // OPEN",
         "fileId": "CONTACT-CPWD",
@@ -45,12 +52,36 @@
         "heading": "Meerdere manieren om ons te bereiken",
         "body": "Formulier, e-mail of LinkedIn. Kies wat voor jou het makkelijkst is. Elk kanaal komt direct bij CPWD terecht.",
         "nodes": [
-          { "code": "FRM", "name": "Contactformulier", "status": "ACTIEF" },
-          { "code": "EML", "name": "E-mail", "status": "ACTIEF" },
-          { "code": "LNK", "name": "LinkedIn", "status": "ACTIEF" },
-          { "code": "GHT", "name": "GitHub", "status": "ACTIEF" },
-          { "code": "TEL", "name": "Telefoon", "status": "OP AANVRAAG" },
-          { "code": "MTG", "name": "Video call", "status": "OP AANVRAAG" }
+          {
+            "code": "FRM",
+            "name": "Contactformulier",
+            "status": "ACTIEF"
+          },
+          {
+            "code": "EML",
+            "name": "E-mail",
+            "status": "ACTIEF"
+          },
+          {
+            "code": "LNK",
+            "name": "LinkedIn",
+            "status": "ACTIEF"
+          },
+          {
+            "code": "GHT",
+            "name": "GitHub",
+            "status": "ACTIEF"
+          },
+          {
+            "code": "TEL",
+            "name": "Telefoon",
+            "status": "OP AANVRAAG"
+          },
+          {
+            "code": "MTG",
+            "name": "Video call",
+            "status": "OP AANVRAAG"
+          }
         ]
       },
       "secure": {
@@ -69,7 +100,7 @@
         "code": "04",
         "label": "FORMULIER",
         "heading": "Stuur je bericht",
-        "subtext": "Vul het formulier in. Je bericht gaat direct naar ons, geen tussenstations.",
+        "subtext": "Vul het formulier in of mail ons rechtstreeks. Ook voor een losse vraag ben je welkom.",
         "statusIdle": "KLAAR OM TE VERSTUREN",
         "statusLoading": "BERICHT WORDT VERZONDEN...",
         "statusSuccess": "ONTVANGEN // WE NEEMEN CONTACT OP",
@@ -113,11 +144,22 @@
         "availableStatus": "Beschikbaar",
         "availableDetail": "voor nieuwe projecten"
       },
+      "form": {
+        "privacy": "Je gegevens gebruiken we om te reageren. De spamcontrole loopt via Cloudflare Turnstile."
+      },
       "hud": {
         "scope": "CONTACT // CPWD",
         "routes": "KANALEN",
         "signal": "STATUS"
       }
+    },
+    "viewWork": "Bekijk ons werk",
+    "privacyLink": "Privacybeleid",
+    "termsLink": "Voorwaarden",
+    "legalLabel": "Over CPWD",
+    "next": {
+      "heading": "Wat gebeurt er na je bericht?",
+      "body": "We lezen je bericht en reageren per e-mail. Heb je een project in gedachten, dan bespreken we daarna wat je nodig hebt."
     }
   }
 }

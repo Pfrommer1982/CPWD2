@@ -4,6 +4,7 @@ export type {
   ProjectImageGroup,
   ProjectShowcase,
   ProjectStat,
+  ProjectLocaleText,
 } from '~/data/projects'
 
 export {
@@ -13,4 +14,5 @@ export {
   getAllSlugs,
   getFeaturedProjects,
   getStatLabel,
+  getProjectText,
 } from '~/data/projects'

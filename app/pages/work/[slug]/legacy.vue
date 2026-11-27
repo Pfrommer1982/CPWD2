@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { getProjectBySlug, getNextProject } from '~/data/projects'
+import { getProjectBySlug, getNextProject, getProjectText } from '~/data/projects'
 
 definePageMeta({ layout: 'project' })
 
 const projectI18n = useSectionTranslations('project')
+const { locale } = useI18n()
 const nav = useSectionTranslations('nav')
 const localePath = useLocalePath()
 const route = useRoute()
@@ -22,9 +23,11 @@ const legacyHero = project.legacyHeroImage ?? project.heroImage
 /** Showcase reads `project.heroImage` - point it at the legacy asset. */
 const legacyProject = { ...project, heroImage: legacyHero }
 
-useSeo({
+const projectSubtitle = computed(() => getProjectText(project.subtitle, locale.value))
+
+useSeo(computed(() => ({
   title: `${project.title} - Legacy`,
-  description: project.subtitle,
+  description: projectSubtitle.value,
   image: imageKit.hero(legacyHero),
   imageAlt: project.title,
   type: 'article',
@@ -35,7 +38,7 @@ useSeo({
     { name: project.title, path: `/work/${project.slug}` },
     { name: projectI18n.t('legacy.badge'), path: `/work/${project.slug}/legacy` },
   ],
-})
+})))
 
 const pageRef = ref<HTMLElement>()
 const nextSection = ref<HTMLElement>()
@@ -97,6 +100,13 @@ onMounted(async () => {
       :showcase="showcase"
     />
 
+    <section class="project-enquiry section">
+      <div class="container project-enquiry__inner">
+        <div><h2 class="font-display">{{ projectI18n.t('contact.heading') }}</h2><p>{{ projectI18n.t('contact.body') }}</p></div>
+        <NuxtLink :to="localePath('/contact')" class="btn-primary" @click="trackSiteAction('case_contact')">{{ projectI18n.t('contact.cta') }}</NuxtLink>
+      </div>
+    </section>
+
     <section v-if="nextProject" ref="nextSection" class="project-next">
       <NuxtLink
         :to="localePath(`/work/${nextProject.slug}`)"
@@ -118,7 +128,7 @@ onMounted(async () => {
           <h2 class="project-next__title">
             {{ nextProject.title }}
           </h2>
-          <span class="label project-next__category">{{ nextProject.category }}</span>
+          <span class="label project-next__category">{{ getProjectText(nextProject.category, locale) }}</span>
         </div>
       </NuxtLink>
     </section>
@@ -126,6 +136,14 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
+.project-enquiry { border-block: 1px solid $color-border; background: $color-bg-alt;
+  &__inner { display: flex; justify-content: space-between; align-items: center; gap: $space-6; }
+  h2 { max-width: 20ch; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; font-weight: 300; }
+  p { margin-top: $space-4; max-width: 48ch; color: $color-text-muted; line-height: $leading-relaxed; }
+  .btn-primary { flex-shrink: 0; }
+  @media (max-width: 800px) { &__inner { flex-direction: column; align-items: flex-start; } }
+}
+
 .legacy-banner {
   position: sticky;
   top: 0;

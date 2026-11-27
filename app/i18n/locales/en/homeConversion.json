@@ -1,0 +1,46 @@
+{
+  "homeConversion": {
+    "label": "YOUR WEBSITE, FROM IDEA TO LAUNCH",
+    "heading": "Turn your story into a clear website.",
+    "intro": "You do not need a technical brief. Tell us what you do. We help you with a clear structure, a fitting design and a working website.",
+    "levers": {
+      "offer": {
+        "title": "The right information in the right place",
+        "body": "A clear structure for your information, products, work and contact details."
+      },
+      "proof": {
+        "title": "A design that fits your business",
+        "body": "Give your story and work room to stand out, on mobile and desktop."
+      },
+      "next": {
+        "title": "Know what to expect",
+        "body": "We agree the content, features and price before building. You receive a fixed quote."
+      }
+    },
+    "contactCta": "Discuss your plans",
+    "guideCta": "Explore starting prices",
+    "diagram": {
+      "label": "Website structure",
+      "instruction": "Choose a part to explore the composition.",
+      "structure": "Information → design",
+      "website": "Your website.",
+      "contact": "Contact",
+      "content": "Content",
+      "features": "Features",
+      "price": "Price",
+      "responsive": "Desktop + mobile",
+      "layers": {
+        "offer": "A clear structure.",
+        "proof": "One design, every screen.",
+        "next": "Clear agreements upfront."
+      },
+      "controls": {
+        "offer": "Structure",
+        "proof": "Design",
+        "next": "Agreement"
+      },
+      "pause": "Pause",
+      "resume": "Resume"
+    }
+  }
+}

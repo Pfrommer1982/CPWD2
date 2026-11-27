@@ -1,0 +1,80 @@
+{
+  "localWebsite": {
+    "label": "WEBSITES FROM BERGHEM",
+    "heading": "Website development in Berghem",
+    "seoTitle": "Website development in Berghem and nearby towns",
+    "seoDescription": "Need a website, webshop or web app from Berghem? CPWD works across the Oss, Uden, Nijmegen and Den Bosch area, and remotely. Explore the work and starting prices.",
+    "intro": "CPWD builds websites, webshops and web apps from Berghem, the Netherlands. For businesses, associations and anyone with an online project. Tell us what you want to build and we will discuss the options.",
+    "contact": "Discuss your website",
+    "areaLabel": "BERGHEM AND NEARBY TOWNS · ABOUT {radius} KM",
+    "areaHeading": "From Berghem, across the region",
+    "areaBody": "CPWD works from Berghem, with a local focus on a radius of approximately {radius} km. Some towns in this area are listed below. Get in touch directly to ask a question or discuss your website.",
+    "remote": "Based further away? You are welcome too. We can discuss your project by email and agree on other ways to work together.",
+    "offerLabel": "WHAT WOULD YOU LIKE TO BUILD?",
+    "offerHeading": "A website that fits your plans",
+    "from": "From {price}",
+    "discuss": "Discuss this website",
+    "prices": "Explore all prices",
+    "priceNote": "These are starting prices. Content, extra pages and features are agreed in advance. A contact form is an additional {form} option. CPWD hosting is optional, from {hosting} per year. You receive a fixed quote first.",
+    "options": {
+      "one-page": {
+        "title": "One-page website",
+        "body": "A compact website with your key information on a single page. For example, for an initiative, a service or a first online presence."
+      },
+      "business": {
+        "title": "Business website",
+        "body": "More room for your business, services and work. The base price includes three pages; additional content and features are agreed in advance."
+      },
+      "webshop": {
+        "title": "Webshop",
+        "body": "An online store to present and sell products. Product numbers, payment options and management needs determine the final scope."
+      }
+    },
+    "processLabel": "FROM FIRST MESSAGE TO LAUNCH",
+    "processHeading": "How the project works",
+    "steps": {
+      "brief": {
+        "title": "Tell us what you need",
+        "body": "Describe your idea or share your current website. You do not need a technical brief."
+      },
+      "quote": {
+        "title": "Clear agreements first",
+        "body": "We discuss content, features and planning. You receive a fixed quote before work begins."
+      },
+      "build": {
+        "title": "Design, build and review",
+        "body": "You review the design and website before launch. Together we check the content and agreed features."
+      }
+    },
+    "workLabel": "WORK TO EXPLORE",
+    "workHeading": "See what has been built",
+    "viewProject": "Explore the project",
+    "questionsHeading": "Questions about your website",
+    "questions": {
+      "start": {
+        "q": "Do I need to know what my website should look like?",
+        "a": "No. A short description of what you want to show or make possible is enough to start. We work out the structure and design afterwards."
+      },
+      "existing": {
+        "q": "Can you work on an existing website?",
+        "a": "Yes. Share the link and describe what you want to change. We will discuss whether updates make sense or a new website is a better fit."
+      },
+      "distance": {
+        "q": "Does CPWD only work in Berghem and Oss?",
+        "a": "No. CPWD works from Berghem, but you do not need to live or work nearby. Remote projects are welcome too."
+      }
+    },
+    "heroLine": "Website development in",
+    "heroNote": "Direct contact. A fixed quote before work begins.",
+    "registerLabel": "Some towns in the service area",
+    "processNote": "No technical plan required. We make the steps clear and keep you involved in the design and build.",
+    "allWork": "Explore all work",
+    "questionsLabel": "GOOD TO KNOW",
+    "diagram": {
+      "label": "Berghem and nearby towns",
+      "radius": "About {radius} km · remote too",
+      "pause": "Pause animation",
+      "resume": "Resume animation"
+    }
+  }
+}

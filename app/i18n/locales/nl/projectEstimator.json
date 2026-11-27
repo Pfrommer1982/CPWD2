@@ -1,8 +1,42 @@
 {
   "projectEstimator": {
-    "eyebrow": "Website planner",
-    "title": "Wat heeft jouw website nodig?",
-    "lead": "Beantwoord een paar eenvoudige vragen over je bedrijf. Je krijgt direct een helder voorstel met prijsindicatie—zonder dat je technische kennis nodig hebt.",
+    "eyebrow": "Investering",
+    "title": "Prijzen voor jouw website",
+    "lead": "Heldere vanafprijzen voor maatwerk websites. Kies wat bij je past; je krijgt altijd vooraf een vaste offerte.",
+    "pricing": {
+      "eyebrow": "Vanafprijzen",
+      "title": "Een helder vertrekpunt.",
+      "description": "De prijs hangt af van de inhoud en functies die je nodig hebt. Dit zijn de vanafprijzen voor een gebruiksklare basis.",
+      "from": "vanaf",
+      "options": {
+        "onePage": {
+          "title": "One-page website",
+          "description": "Een compacte pagina voor je aanbod, verhaal en contact."
+        },
+        "business": {
+          "title": "Bedrijfswebsite",
+          "description": "Een professionele basis met ruimte voor je diensten, verhaal en projecten."
+        },
+        "webshop": {
+          "title": "Webshop",
+          "description": "Een heldere online winkel om producten te presenteren en te verkopen."
+        },
+        "portfolio": {
+          "title": "Portfolio website",
+          "description": "Een visuele website waarin je werk en projecten centraal staan."
+        },
+        "webapp": {
+          "title": "Webapp of platform",
+          "description": "Maatwerkfunctionaliteit. De definitieve scope en prijs bespreken we vooraf."
+        }
+      },
+      "note": "Hosting via CPWD is optioneel vanaf {hosting} per jaar. Extra pagina's, contenthulp en functies kunnen de prijs verhogen. Je ontvangt altijd eerst een vaste offerte.",
+      "contact": "Bespreek jouw website",
+      "calculate": "Bereken mijn indicatie",
+      "estimateEyebrow": "Prijs op maat",
+      "estimateTitle": "Wil je weten wat jouw site kost?",
+      "estimateDescription": "Beantwoord een paar vragen voor een vrijblijvende indicatie. Je ziet de prijs direct; je hoeft geen gegevens achter te laten."
+    },
     "progress": {
       "question": "Vraag {current} van {total}",
       "complete": "Voorstel gereed"
@@ -20,83 +54,194 @@
         "title": "Wat moet je website vooral opleveren?",
         "hint": "Kies alles wat van toepassing is.",
         "options": {
-          "leads": { "label": "Meer aanvragen of klanten krijgen", "body": "Maak je aanbod duidelijk en leid bezoekers naar contact of een offerte." },
-          "show-work": { "label": "Mijn werk of projecten laten zien", "body": "Laat resultaten, vakmanschap en eerdere projecten overtuigend spreken." },
-          "sell": { "label": "Producten online verkopen", "body": "Bezoekers kunnen producten bekijken, bestellen en betalen." },
-          "tool": { "label": "Een online dienst, omgeving of tool aanbieden", "body": "Een digitale omgeving waarin mensen inloggen of iets uitvoeren." },
-          "unsure": { "label": "Ik weet het nog niet", "body": "Geen probleem. We starten met een veilige, flexibele basis." }
+          "leads": {
+            "label": "Meer aanvragen of klanten krijgen",
+            "body": "Maak je aanbod duidelijk en leid bezoekers naar contact of een offerte."
+          },
+          "show-work": {
+            "label": "Mijn werk of projecten laten zien",
+            "body": "Laat resultaten, vakmanschap en eerdere projecten overtuigend spreken."
+          },
+          "sell": {
+            "label": "Producten online verkopen",
+            "body": "Bezoekers kunnen producten bekijken, bestellen en betalen."
+          },
+          "tool": {
+            "label": "Een online dienst, omgeving of tool aanbieden",
+            "body": "Een digitale omgeving waarin mensen inloggen of iets uitvoeren."
+          },
+          "unsure": {
+            "label": "Ik weet het nog niet",
+            "body": "Geen probleem. We starten met een veilige, flexibele basis."
+          }
         }
       },
       "action": {
         "title": "Wat moeten bezoekers vooral kunnen doen?",
         "hint": "Kies alles wat van toepassing is. Een bel- of WhatsApp-knop is gewone website-inhoud en kost geen extra module.",
         "options": {
-          "contact": { "label": "Contact opnemen of een offerte aanvragen", "body": "Via een duidelijk formulier dat bij jou binnenkomt." },
-          "call": { "label": "Bellen of WhatsAppen", "body": "Met directe knoppen op de juiste plekken." },
-          "booking": { "label": "Een afspraak of reservering maken", "body": "Bezoekers kiezen zelf een geschikt moment." },
-          "buy": { "label": "Iets kopen en betalen", "body": "Met een veilige bestel- en betaalstap." },
-          "login": { "label": "Inloggen in een eigen omgeving", "body": "Voor persoonlijke gegevens, diensten of content." },
-          "information": { "label": "Vooral informatie bekijken", "body": "Rustig oriënteren met heldere uitleg en navigatie." }
+          "contact": {
+            "label": "Contact opnemen of een offerte aanvragen",
+            "body": "Via een duidelijk formulier dat bij jou binnenkomt."
+          },
+          "call": {
+            "label": "Bellen of WhatsAppen",
+            "body": "Met directe knoppen op de juiste plekken."
+          },
+          "booking": {
+            "label": "Een afspraak of reservering maken",
+            "body": "Bezoekers kiezen zelf een geschikt moment."
+          },
+          "buy": {
+            "label": "Iets kopen en betalen",
+            "body": "Met een veilige bestel- en betaalstap."
+          },
+          "login": {
+            "label": "Inloggen in een eigen omgeving",
+            "body": "Voor persoonlijke gegevens, diensten of content."
+          },
+          "information": {
+            "label": "Vooral informatie bekijken",
+            "body": "Rustig oriënteren met heldere uitleg en navigatie."
+          }
         }
       },
       "scope": {
         "title": "Hoeveel wil je ongeveer laten zien?",
         "hint": "Denk bijvoorbeeld aan Home, Over ons, Diensten, Projecten en Contact.",
         "options": {
-          "minimal": { "label": "Alleen de belangrijkste informatie", "body": "Waarschijnlijk één sterke, overzichtelijke pagina." },
-          "few": { "label": "Een paar duidelijke pagina's", "body": "Een compacte site met ruimte voor je verhaal en aanbod." },
-          "many": { "label": "Veel diensten, projecten of informatie", "body": "Een ruimere structuur waarin bezoekers snel hun weg vinden." },
-          "unsure": { "label": "Dat weet ik nog niet", "body": "We adviseren een praktische basis die later kan meegroeien." }
+          "minimal": {
+            "label": "Alleen de belangrijkste informatie",
+            "body": "Waarschijnlijk één sterke, overzichtelijke pagina."
+          },
+          "few": {
+            "label": "Een paar duidelijke pagina's",
+            "body": "Een compacte site met ruimte voor je verhaal en aanbod."
+          },
+          "many": {
+            "label": "Veel diensten, projecten of informatie",
+            "body": "Een ruimere structuur waarin bezoekers snel hun weg vinden."
+          },
+          "unsure": {
+            "label": "Dat weet ik nog niet",
+            "body": "We adviseren een praktische basis die later kan meegroeien."
+          }
         }
       },
       "updates": {
         "title": "Wil je de website later zelf bijwerken?",
         "hint": "We vertalen je antwoord naar de eenvoudigste beheeroplossing die past.",
         "options": {
-          "never": { "label": "Nee, bijna nooit", "body": "De website kan bewust eenvoudig en onderhoudsarm blijven." },
-          "occasional": { "label": "Af en toe teksten, foto's of projecten", "body": "Je krijgt een eenvoudige plek om die onderdelen zelf aan te passen." },
-          "regular": { "label": "Regelmatig nieuws, projecten of aanbod", "body": "We voorzien een beheeromgeving en een structuur voor updates." },
-          "unsure": { "label": "Weet ik nog niet", "body": "We houden de aanbevolen oplossing flexibel." }
+          "never": {
+            "label": "Nee, bijna nooit",
+            "body": "De website kan bewust eenvoudig en onderhoudsarm blijven."
+          },
+          "occasional": {
+            "label": "Af en toe teksten, foto's of projecten",
+            "body": "Je krijgt een eenvoudige plek om die onderdelen zelf aan te passen."
+          },
+          "regular": {
+            "label": "Regelmatig nieuws, projecten of aanbod",
+            "body": "We voorzien een beheeromgeving en een structuur voor updates."
+          },
+          "unsure": {
+            "label": "Weet ik nog niet",
+            "body": "We houden de aanbevolen oplossing flexibel."
+          }
         }
       },
       "capabilities": {
         "title": "Is één van deze dingen belangrijk?",
         "hint": "Dit is optioneel. Je kunt meerdere antwoorden kiezen.",
         "options": {
-          "languages": { "label": "Meerdere talen", "body": "Bezoekers kunnen de site in verschillende talen gebruiken." },
-          "booking": { "label": "Afspraken of reserveringen", "body": "Mensen kiezen zelf een datum of tijd." },
-          "newsletter": { "label": "Aanmelden voor een nieuwsbrief", "body": "Nieuwe inschrijvingen gaan naar je nieuwsbrieftool." },
-          "login": { "label": "Klant- of ledenlogin", "body": "Een afgeschermde persoonlijke omgeving." },
-          "integration": { "label": "Koppeling met boekhouding, voorraad of ander systeem", "body": "Gegevens worden uitgewisseld met een externe dienst." },
-          "statistics": { "label": "Bezoekersstatistieken", "body": "Zie hoeveel mensen komen en wat ze bekijken." },
-          "ai": { "label": "Slimme AI-hulp of zoekfunctie", "body": "Bijvoorbeeld beter zoeken of automatisch antwoorden." },
-          "none": { "label": "Geen van deze / weet ik niet", "body": "We houden het voorstel overzichtelijk en eenvoudig." }
+          "languages": {
+            "label": "Meerdere talen",
+            "body": "Bezoekers kunnen de site in verschillende talen gebruiken."
+          },
+          "booking": {
+            "label": "Afspraken of reserveringen",
+            "body": "Mensen kiezen zelf een datum of tijd."
+          },
+          "newsletter": {
+            "label": "Aanmelden voor een nieuwsbrief",
+            "body": "Nieuwe inschrijvingen gaan naar je nieuwsbrieftool."
+          },
+          "login": {
+            "label": "Klant- of ledenlogin",
+            "body": "Een afgeschermde persoonlijke omgeving."
+          },
+          "integration": {
+            "label": "Koppeling met boekhouding, voorraad of ander systeem",
+            "body": "Gegevens worden uitgewisseld met een externe dienst."
+          },
+          "statistics": {
+            "label": "Bezoekersstatistieken",
+            "body": "Zie hoeveel mensen komen en wat ze bekijken."
+          },
+          "ai": {
+            "label": "Slimme AI-hulp of zoekfunctie",
+            "body": "Bijvoorbeeld beter zoeken of automatisch antwoorden."
+          },
+          "none": {
+            "label": "Geen van deze / weet ik niet",
+            "body": "We houden het voorstel overzichtelijk en eenvoudig."
+          }
         }
       },
       "content": {
         "title": "Wat heb je al aan teksten en foto's?",
         "hint": "Eerlijk inschatten helpt om verrassingen later te voorkomen.",
         "options": {
-          "ready": { "label": "Teksten en foto's zijn klaar", "body": "Jij levert het materiaal aan; wij verwerken het in de website." },
-          "polish": { "label": "Ik heb materiaal, maar wil hulp het beter te maken", "body": "We scherpen je bestaande inhoud licht aan." },
-          "full": { "label": "Ik wil hulp met de volledige inhoud", "body": "We helpen met de eerste inhoud voor de belangrijkste pagina's." }
+          "ready": {
+            "label": "Teksten en foto's zijn klaar",
+            "body": "Jij levert het materiaal aan; wij verwerken het in de website."
+          },
+          "polish": {
+            "label": "Ik heb materiaal, maar wil hulp het beter te maken",
+            "body": "We scherpen je bestaande inhoud licht aan."
+          },
+          "full": {
+            "label": "Ik wil hulp met de volledige inhoud",
+            "body": "We helpen met de eerste inhoud voor de belangrijkste pagina's."
+          }
         }
       },
-      "styleCare": { "title": "Hoe mag de website voelen?", "hint": "Kies ook wie de techniek en hosting na oplevering regelt." },
+      "styleCare": {
+        "title": "Hoe mag de website voelen?",
+        "hint": "We gaan uit van een rustige uitstraling en eigen hosting. Pas dit aan als je iets anders wilt."
+      },
       "visual": {
         "title": "Uitstraling",
         "options": {
-          "calm": { "label": "Rustig en professioneel", "body": "Helder, betrouwbaar en prettig in gebruik." },
-          "custom": { "label": "Uniek voor mijn merk", "body": "Meer maatwerk in vorm, compositie en beweging." },
-          "showcase": { "label": "Opvallend en interactief", "body": "Een uitgesproken presentatie met rijkere interacties." }
+          "calm": {
+            "label": "Rustig en professioneel",
+            "body": "Helder, betrouwbaar en prettig in gebruik."
+          },
+          "custom": {
+            "label": "Uniek voor mijn merk",
+            "body": "Meer maatwerk in vorm, compositie en beweging."
+          },
+          "showcase": {
+            "label": "Opvallend en interactief",
+            "body": "Een uitgesproken presentatie met rijkere interacties."
+          }
         }
       },
       "care": {
         "title": "Techniek en beheer",
         "options": {
-          "cpwd": { "label": "CPWD regelt techniek, updates en hosting", "body": "Een optioneel jaarlijks zorgpakket naast de projectprijs." },
-          "self": { "label": "Ik heb dit al geregeld", "body": "Je levert zelf de hostingomgeving of toegang aan." },
-          "advice": { "label": "Adviseer mij", "body": "We adviseren CPWD-zorg als veilige optie; je beslist later." }
+          "cpwd": {
+            "label": "CPWD regelt techniek, updates en hosting",
+            "body": "Een optioneel jaarlijks zorgpakket naast de projectprijs."
+          },
+          "self": {
+            "label": "Ik heb dit al geregeld",
+            "body": "Je levert zelf de hostingomgeving of toegang aan."
+          },
+          "advice": {
+            "label": "Adviseer mij",
+            "body": "We adviseren CPWD-zorg als veilige optie; je beslist later."
+          }
         }
       }
     },
@@ -148,8 +293,15 @@
         "responsive": "Een snelle website voor mobiel, tablet en desktop",
         "foundation": "Technische basis, toegankelijkheid en zoekmachinevriendelijke opbouw",
         "pages": "Een structuur van ongeveer {pages} pagina's",
-        "design": { "clean": "Een rustige professionele uitstraling", "custom": "Een uniek ontwerp voor jouw merk", "showcase": "Een opvallend interactief ontwerp" },
-        "content": { "polish": "Redactionele hulp bij je bestaande inhoud", "full": "Hulp bij de volledige basisinhoud" },
+        "design": {
+          "clean": "Een rustige professionele uitstraling",
+          "custom": "Een uniek ontwerp voor jouw merk",
+          "showcase": "Een opvallend interactief ontwerp"
+        },
+        "content": {
+          "polish": "Redactionele hulp bij je bestaande inhoud",
+          "full": "Hulp bij de volledige basisinhoud"
+        },
         "features": {
           "contact-form": "Een duidelijk contact- of offerteformulier",
           "cms": "Zelf teksten, foto's of projecten aanpassen",
@@ -271,33 +423,93 @@
     "features": {
       "title": "Welke modules wil je toevoegen?",
       "multiHint": "Selecteer alle modules die je nodig hebt. Meerdere keuzes mogelijk.",
-      "contact-form": { "label": "Contactformulier", "body": "Een helder formulier voor aanvragen en berichten." },
-      "cms": { "label": "CMS", "body": "Beheer zelf teksten of pagina-onderdelen zonder developer." },
-      "blog": { "label": "Blog / nieuws", "body": "Een nieuws- of blogsectie voor updates." },
-      "multilingual": { "label": "Meertalig", "body": "Technische ondersteuning voor meerdere talen. Vertaalwerk zelf is niet inbegrepen." },
-      "maps": { "label": "Google Maps / locatie", "body": "Kaart of locatieblok op de site." },
-      "newsletter": { "label": "Nieuwsbriefinschrijving", "body": "Aanmeldblok gekoppeld aan je nieuwsbrieftool." },
-      "social": { "label": "Social media-integratie", "body": "Profielen en deelacties netjes gekoppeld." },
-      "analytics": { "label": "Basis analytics", "body": "Meetbezoek zonder onnodige complexiteit." },
-      "advanced-animations": { "label": "Geavanceerde animaties", "body": "Rijkere motion voor presentatie en merkbeleving." },
-      "api": { "label": "API-koppeling", "body": "Koppeling met een externe dienst. Complexiteit verschilt per case." },
-      "accounts": { "label": "Gebruikersaccounts / login", "body": "Inloggen en beschermde onderdelen." },
-      "dashboard": { "label": "Persoonlijk dashboard", "body": "Een eigen omgeving voor gebruikers of beheerders." },
-      "ai": { "label": "AI-functionaliteit", "body": "Integratie met bestaande AI-services. Externe API-kosten niet inbegrepen." },
-      "payments": { "label": "Online betalingen", "body": "Checkout/betaalflow. Provider-, abonnements- en transactiekosten niet inbegrepen." },
-      "booking": { "label": "Boekings- of reserveringssysteem", "body": "Afspraken of reserveringen. Externe abonnementskosten niet inbegrepen." },
+      "contact-form": {
+        "label": "Contactformulier",
+        "body": "Een helder formulier voor aanvragen en berichten."
+      },
+      "cms": {
+        "label": "CMS",
+        "body": "Beheer zelf teksten of pagina-onderdelen zonder developer."
+      },
+      "blog": {
+        "label": "Blog / nieuws",
+        "body": "Een nieuws- of blogsectie voor updates."
+      },
+      "multilingual": {
+        "label": "Meertalig",
+        "body": "Technische ondersteuning voor meerdere talen. Vertaalwerk zelf is niet inbegrepen."
+      },
+      "maps": {
+        "label": "Google Maps / locatie",
+        "body": "Kaart of locatieblok op de site."
+      },
+      "newsletter": {
+        "label": "Nieuwsbriefinschrijving",
+        "body": "Aanmeldblok gekoppeld aan je nieuwsbrieftool."
+      },
+      "social": {
+        "label": "Social media-integratie",
+        "body": "Profielen en deelacties netjes gekoppeld."
+      },
+      "analytics": {
+        "label": "Basis analytics",
+        "body": "Meetbezoek zonder onnodige complexiteit."
+      },
+      "advanced-animations": {
+        "label": "Geavanceerde animaties",
+        "body": "Rijkere motion voor presentatie en merkbeleving."
+      },
+      "api": {
+        "label": "API-koppeling",
+        "body": "Koppeling met een externe dienst. Complexiteit verschilt per case."
+      },
+      "accounts": {
+        "label": "Gebruikersaccounts / login",
+        "body": "Inloggen en beschermde onderdelen."
+      },
+      "dashboard": {
+        "label": "Persoonlijk dashboard",
+        "body": "Een eigen omgeving voor gebruikers of beheerders."
+      },
+      "ai": {
+        "label": "AI-functionaliteit",
+        "body": "Integratie met bestaande AI-services. Externe API-kosten niet inbegrepen."
+      },
+      "payments": {
+        "label": "Online betalingen",
+        "body": "Checkout/betaalflow. Provider-, abonnements- en transactiekosten niet inbegrepen."
+      },
+      "booking": {
+        "label": "Boekings- of reserveringssysteem",
+        "body": "Afspraken of reserveringen. Externe abonnementskosten niet inbegrepen."
+      },
       "from": "vanaf"
     },
     "content": {
       "title": "Hoe zit het met de content?",
-      "self": { "label": "Ik lever teksten en afbeeldingen aan", "body": "Jij levert de content, ik bouw de site." },
-      "polish": { "label": "Help mijn bestaande teksten verbeteren", "body": "Lichte redactionele aanscherping van wat je al hebt." },
-      "full": { "label": "Hulp bij de volledige websitecontent", "body": "Eerste contentopzet voor de kernpagina's. Grote copytrajecten bespreken we apart." }
+      "self": {
+        "label": "Ik lever teksten en afbeeldingen aan",
+        "body": "Jij levert de content, CPWD bouwt de site."
+      },
+      "polish": {
+        "label": "Help mijn bestaande teksten verbeteren",
+        "body": "Lichte redactionele aanscherping van wat je al hebt."
+      },
+      "full": {
+        "label": "Hulp bij de volledige websitecontent",
+        "body": "Eerste contentopzet voor de kernpagina's. Grote copytrajecten bespreken we apart."
+      }
     },
     "hosting": {
       "title": "Hosting",
-      "self": { "label": "Ik regel hosting zelf", "body": "Jij levert de omgeving of DNS-toegang." },
-      "cpwd": { "label": "Hosting via CPWD", "body": "Optioneel jaarabonnement, los van de eenmalige projectprijs." },
+      "self": {
+        "label": "Ik regel hosting zelf",
+        "body": "Jij levert de omgeving of DNS-toegang."
+      },
+      "cpwd": {
+        "label": "Hosting via CPWD",
+        "body": "Optioneel jaarabonnement, los van de eenmalige projectprijs."
+      },
       "perYear": "/ jaar"
     },
     "calc": {
@@ -428,15 +640,15 @@
       }
     },
     "request": {
-      "title": "Project aanvragen",
-      "label": "Transmit",
-      "terminalPrompt": "ESTIMATE // REQUEST CHANNEL",
-      "statusReady": "CHANNEL READY",
-      "statusSending": "TRANSMITTING",
-      "statusSent": "PACKET SENT",
-      "statusError": "TRANSMIT FAILED",
+      "title": "Vraag een voorstel aan",
+      "label": "Jouw aanvraag",
+      "terminalPrompt": "PERSOONLIJK VOORSTEL",
+      "statusReady": "Klaar voor je aanvraag",
+      "statusSending": "Aanvraag wordt verstuurd",
+      "statusSent": "Aanvraag verstuurd",
+      "statusError": "Versturen niet gelukt",
       "close": "Sluiten",
-      "lead": "Stuur je configuratie door. We nemen de projectcode en keuzes automatisch mee.",
+      "lead": "De projectcode en je keuzes worden meegestuurd. Je ontvangt een voorstel of een paar gerichte vragen.",
       "name": "Naam",
       "email": "E-mail",
       "company": "Bedrijf (optioneel)",
@@ -444,9 +656,9 @@
       "note": "Korte toelichting",
       "submit": "Verstuur aanvraag",
       "sending": "Versturen…",
-      "success": "Aanvraag verstuurd. Wij reageren zo snel mogelijk.",
+      "success": "Bedankt voor je aanvraag. We reageren binnen 24 uur op werkdagen.",
       "error": "Versturen mislukt. Probeer het opnieuw of mail info{'@'}cpwd.nl.",
-      "privacy": "Door te versturen ga je akkoord met het",
+      "privacy": "We gebruiken je gegevens om te reageren. Lees het",
       "privacyLink": "privacybeleid"
     },
     "mobileBar": {

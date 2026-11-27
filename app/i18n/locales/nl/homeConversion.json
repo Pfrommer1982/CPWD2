@@ -1,0 +1,46 @@
+{
+  "homeConversion": {
+    "label": "JOUW WEBSITE, VAN PLAN TOT LIVE",
+    "heading": "Van jouw verhaal naar een heldere website.",
+    "intro": "Je hoeft geen technisch plan aan te leveren. Vertel wat je doet. We helpen je met een logische indeling, een passend ontwerp en een werkende website.",
+    "levers": {
+      "offer": {
+        "title": "De juiste informatie op de juiste plek",
+        "body": "Een logische indeling voor je informatie, producten, werk en contactgegevens."
+      },
+      "proof": {
+        "title": "Een ontwerp dat bij je past",
+        "body": "Jouw verhaal en werk krijgen de ruimte. Het ontwerp werkt op mobiel en desktop."
+      },
+      "next": {
+        "title": "Vooraf weten waar je aan toe bent",
+        "body": "We spreken inhoud, functies en prijs af voordat de bouw begint. Je ontvangt een vaste offerte."
+      }
+    },
+    "contactCta": "Bespreek je plannen",
+    "guideCta": "Bekijk de vanafprijzen",
+    "diagram": {
+      "label": "Websiteopbouw",
+      "instruction": "Kies een onderdeel en bekijk de opbouw.",
+      "structure": "Informatie → ontwerp",
+      "website": "Jouw website.",
+      "contact": "Contact",
+      "content": "Inhoud",
+      "features": "Functies",
+      "price": "Prijs",
+      "responsive": "Desktop + mobiel",
+      "layers": {
+        "offer": "Een heldere indeling.",
+        "proof": "Eén ontwerp, elk scherm.",
+        "next": "Duidelijke afspraken vooraf."
+      },
+      "controls": {
+        "offer": "Indeling",
+        "proof": "Ontwerp",
+        "next": "Afspraken"
+      },
+      "pause": "Pauzeren",
+      "resume": "Hervatten"
+    }
+  }
+}

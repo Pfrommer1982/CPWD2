@@ -91,9 +91,12 @@ export function useGsap() {
     }
   }
 
-  onUnmounted(() => {
-    ctx.value?.revert()
-  })
+  // Plugins also use init() for the shared GSAP instance without a component scope.
+  if (getCurrentInstance()) {
+    onUnmounted(() => {
+      ctx.value?.revert()
+    })
+  }
 
   return {
     init,

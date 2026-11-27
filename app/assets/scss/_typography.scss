@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 @font-face {
   font-family: 'Layn';
@@ -27,21 +28,19 @@ body {
 }
 
 .display,
-h1,
+h1 {
+  @include type-page-title;
+  color: $color-text;
+}
+
 h2 {
-  font-family: $font-display;
-  font-weight: 600;
-  line-height: $leading-tight;
-  letter-spacing: 0.04em;
+  @include type-section-title;
   color: $color-text;
 }
 
 h3,
 h4 {
-  font-family: $font-body;
-  font-weight: 500;
-  line-height: $leading-snug;
-  letter-spacing: 0.02em;
+  @include type-card-title;
 }
 
 .label {
@@ -86,11 +85,7 @@ h4 {
 }
 
 .page-hero-title {
-  font-family: $font-display;
-  font-size: clamp(3rem, 7vw + 1rem, 7rem);
-  font-weight: 300;
-  line-height: 0.92;
-  letter-spacing: $tracking-tight;
+  @include type-page-title;
   perspective: 900px;
 }
 

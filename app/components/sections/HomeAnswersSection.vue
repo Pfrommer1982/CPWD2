@@ -97,20 +97,17 @@ const schema = computed(() => ({
   border-top: 1px solid $color-border;
 
   &__heading {
+    @include type-section-title;
     max-width: 22ch;
-    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+
   }
 
   &__intro {
+    @include type-lead-copy;
     max-width: 42rem;
     margin-top: $space-6;
     color: $color-text-muted;
-    font-size: 1.05rem;
-    line-height: 1.6;
+
   }
 
   &__list {
@@ -139,9 +136,10 @@ const schema = computed(() => ({
   }
 
   &__a {
+    @include type-body-copy;
     max-width: 46rem;
     color: $color-text;
-    line-height: 1.6;
+
   }
 
   &__more {

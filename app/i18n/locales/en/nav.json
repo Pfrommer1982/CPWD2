@@ -4,8 +4,11 @@
     "about": "About",
     "services": "Services",
     "faq": "Knowledge base",
-    "websiteScanner": "Website scanner",
-    "projectEstimator": "Website planner",
-    "contact": "Contact"
+    "projectEstimator": "Pricing",
+    "contact": "Contact",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "request": "Contact"
   }
 }

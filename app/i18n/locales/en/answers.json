@@ -1,19 +1,19 @@
 {
   "answers": {
-    "label": "FACTS",
-    "heading": "A custom website, stated plainly.",
-    "intro": "CPWD is a web development studio in the Netherlands. We design and build bespoke websites and web apps, from brief to launch and hosting.",
+    "label": "GOOD TO KNOW",
+    "heading": "What to know before we start.",
+    "intro": "Building a website raises questions. Here is what you can expect at CPWD.",
     "items": {
       "what": {
         "q": "What does CPWD do?",
-        "a": "We build bespoke websites, web apps and the hosting around them. No templates. Design, development and launch sit in one engagement.",
+        "a": "CPWD designs and builds websites and web apps. We discuss what you need first and set out the content, features and price in a quote.",
         "more": "More about the approach",
         "href": "/faq/wat-doet-cpwd"
       },
       "price": {
         "q": "What does a website cost?",
-        "a": "A one-page site starts at €{onePage}. A portfolio at €{portfolio}. A business site at €{business}. A webshop at €{webshop}. A web app at €{webapp}. Hosting with CPWD is €{hosting} per year. Extra pages and options sit on top. The planner gives a no-obligation indication. The quote after that is a fixed price.",
-        "more": "Open the planner",
+        "a": "A one-page site starts at €{onePage}. A portfolio at €{portfolio}. A business site at €{business}. A webshop at €{webshop}. A web app at €{webapp}. Hosting with CPWD is €{hosting} per year. Extra pages and options sit on top. See the starting prices or request a no-obligation estimate.",
+        "more": "View pricing",
         "href": "/project-estimator"
       },
       "time": {
@@ -23,8 +23,8 @@
         "href": "/faq/hoe-lang-duurt-website"
       },
       "where": {
-        "q": "Where do you work?",
-        "a": "From the Netherlands, in Dutch and English, for clients here and abroad. Contact runs through info{'@'}cpwd.nl.",
+        "q": "How will we work together?",
+        "a": "You work directly with CPWD. We discuss your needs and involve you in design, development and launch. In Dutch or English.",
         "more": "Send a message",
         "href": "/contact"
       }

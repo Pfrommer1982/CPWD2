@@ -13,7 +13,6 @@ interface DayBucket {
   pageviews: number
   contacts: number
   estimates: number
-  scans: number
 }
 
 interface StatsSnapshot {
@@ -24,6 +23,14 @@ interface StatsSnapshot {
   series: Array<DayBucket & { date: string }>
   pages: Array<{ path: string, count: number }>
   countries: Array<{ code: string, count: number }>
+  sources: Array<{ key: string, count: number }>
+  campaigns: Array<{ key: string, count: number }>
+  actions: Array<{ key: string, count: number }>
+  actionPages: Array<{ key: string, count: number }>
+  actionSources: Array<{ key: string, count: number }>
+  actionCampaigns: Array<{ key: string, count: number }>
+  leadSources: Array<{ key: string, count: number }>
+  leadCampaigns: Array<{ key: string, count: number }>
 }
 
 const { locale } = useI18n()
@@ -39,7 +46,7 @@ const copy = computed(() => locale.value === 'en'
   ? {
       eyebrow: 'Private',
       title: 'CPWD stats',
-      lead: 'Anonymous totals only. No IP addresses, names or message content.',
+      lead: 'Aggregate counts only. No stored IP addresses, visitor IDs, names or message content.',
       password: 'Password',
       open: 'Open',
       wrong: 'That password is not right.',
@@ -49,19 +56,27 @@ const copy = computed(() => locale.value === 'en'
       logout: 'Lock',
       today: 'Today',
       views: 'Page views',
-      contacts: 'Contact',
-      estimates: 'Planner',
-      scans: 'Scans',
+      contacts: 'Contact form submissions',
+      estimates: 'Planner requests',
       days: 'Last 14 days',
       pages: 'Pages',
       countries: 'Countries',
+      sources: 'Entry sources',
+      campaigns: 'Entry campaigns',
+      actions: 'Actions and form steps',
+      actionPages: 'Actions by page',
+      actionSources: 'Actions by source',
+      actionCampaigns: 'Actions by campaign',
+      leadSources: 'Form submissions by source',
+      leadCampaigns: 'Form submissions by campaign',
+      leadNote: 'Counts show page views and actions, not unique visitors or a visitor conversion rate. A request accepted by the mail provider is not confirmed delivery or a qualified lead. Check your inbox and record suitable enquiries separately.',
       empty: 'Nothing counted yet. Totals start once people use the site.',
       memory: 'These numbers live in this server process only. Connect a Vercel Blob store so they survive a deploy.',
     }
   : {
       eyebrow: 'Afgeschermd',
       title: 'CPWD stats',
-      lead: 'Alleen anonieme totalen. Geen IP-adressen, namen of berichtinhoud.',
+      lead: 'Alleen geaggregeerde totalen. Geen opgeslagen IP-adressen, bezoekers-ID’s, namen of berichtinhoud.',
       password: 'Wachtwoord',
       open: 'Open',
       wrong: 'Dat wachtwoord klopt niet.',
@@ -71,12 +86,20 @@ const copy = computed(() => locale.value === 'en'
       logout: 'Vergrendel',
       today: 'Vandaag',
       views: 'Paginaweergaven',
-      contacts: 'Contact',
-      estimates: 'Planner',
-      scans: 'Scans',
+      contacts: 'Contactformulier',
+      estimates: 'Planner-aanvragen',
       days: 'Laatste 14 dagen',
       pages: "Pagina's",
       countries: 'Landen',
+      sources: 'Herkomst',
+      campaigns: 'Campagnes',
+      actions: 'Acties en formulierstappen',
+      actionPages: 'Acties per pagina',
+      actionSources: 'Acties per bron',
+      actionCampaigns: 'Acties per campagne',
+      leadSources: 'Verzonden formulieren per bron',
+      leadCampaigns: 'Verzonden formulieren per campagne',
+      leadNote: 'Dit zijn paginaweergaven en acties, geen unieke bezoekers of bezoekersconversie. Acceptatie door de mailprovider bewijst geen aflevering of geschikte lead. Controleer je inbox en houd passende aanvragen apart bij.',
       empty: 'Nog niets geteld. De totalen lopen op zodra de site gebruikt wordt.',
       memory: 'Deze cijfers blijven alleen in dit serverproces staan. Koppel een Vercel Blob store, anders zijn ze na een deploy weg.',
     })
@@ -207,6 +230,7 @@ onMounted(async () => {
 
       <template v-else-if="stats">
         <p v-if="!stats.persistent" class="stats-page__warn">{{ copy.memory }}</p>
+        <p class="stats-page__lead">{{ copy.leadNote }}</p>
 
         <section class="stats-grid">
           <article class="stats-card">
@@ -224,11 +248,6 @@ onMounted(async () => {
             <strong>{{ formatCount(stats.totals.estimates) }}</strong>
             <small>{{ copy.today }} {{ formatCount(stats.today.estimates) }}</small>
           </article>
-          <article class="stats-card">
-            <span class="label">{{ copy.scans }}</span>
-            <strong>{{ formatCount(stats.totals.scans) }}</strong>
-            <small>{{ copy.today }} {{ formatCount(stats.today.scans) }}</small>
-          </article>
         </section>
 
         <section class="stats-block">
@@ -244,6 +263,98 @@ onMounted(async () => {
             </div>
           </div>
         </section>
+
+        <div class="stats-split">
+          <section class="stats-block">
+            <h2 class="label">{{ copy.sources }}</h2>
+            <p v-if="!stats.sources.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.sources" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+          <section class="stats-block">
+            <h2 class="label">{{ copy.campaigns }}</h2>
+            <p v-if="!stats.campaigns.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.campaigns" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="stats-split">
+          <section class="stats-block">
+            <h2 class="label">{{ copy.actions }}</h2>
+            <p v-if="!stats.actions.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.actions" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+          <section class="stats-block">
+            <h2 class="label">{{ copy.actionPages }}</h2>
+            <p v-if="!stats.actionPages.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.actionPages" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="stats-split">
+          <section class="stats-block">
+            <h2 class="label">{{ copy.actionSources }}</h2>
+            <p v-if="!stats.actionSources.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.actionSources" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+          <section class="stats-block">
+            <h2 class="label">{{ copy.actionCampaigns }}</h2>
+            <p v-if="!stats.actionCampaigns.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.actionCampaigns" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="stats-split">
+          <section class="stats-block">
+            <h2 class="label">{{ copy.leadSources }}</h2>
+            <p v-if="!stats.leadSources.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.leadSources" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+          <section class="stats-block">
+            <h2 class="label">{{ copy.leadCampaigns }}</h2>
+            <p v-if="!stats.leadCampaigns.length" class="stats-page__status">{{ copy.empty }}</p>
+            <ol v-else class="stats-list">
+              <li v-for="item in stats.leadCampaigns" :key="item.key">
+                <span>{{ item.key }}</span>
+                <strong class="font-mono">{{ formatCount(item.count) }}</strong>
+              </li>
+            </ol>
+          </section>
+        </div>
 
         <div class="stats-split">
           <section class="stats-block">
@@ -387,7 +498,7 @@ onMounted(async () => {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: $space-3;
   margin-top: $space-8;
 
@@ -491,6 +602,11 @@ onMounted(async () => {
     padding: $space-3 0;
     border-top: 1px solid $color-border;
     color: $color-text;
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
   }
 
   strong {

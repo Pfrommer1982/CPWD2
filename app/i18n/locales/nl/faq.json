@@ -2,7 +2,7 @@
   "faq": {
     "label": "KENNISBANK",
     "heading": "Antwoorden op je vragen",
-    "intro": "Alles wat je wilt weten over samenwerken met CPWD: onze aanpak, prijzen, techniek en wat er na livegang gebeurt. Staat je vraag er niet bij? Neem gerust contact op.",
+    "intro": "Antwoorden over mijn aanpak, prijzen, techniek en wat er na livegang gebeurt. Staat je vraag er niet bij? Neem gerust contact op.",
     "searchPlaceholder": "Zoek een vraag...",
     "searchLabel": "Zoek in de kennisbank",
     "clearSearch": "Zoekopdracht wissen",
@@ -16,7 +16,7 @@
     "cta": {
       "label": "NOG VRAGEN",
       "heading": "Staat je vraag er niet tussen?",
-      "body": "Vertel ons over je project of stel je vraag rechtstreeks. Je krijgt een persoonlijk antwoord binnen 24 uur op werkdagen.",
+      "body": "Vertel me over je project of stel je vraag rechtstreeks. Je krijgt een persoonlijk antwoord.",
       "button": "Neem contact op"
     }
   }

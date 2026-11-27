@@ -1,4 +1,5 @@
 import { toValue, type MaybeRefOrGetter } from 'vue'
+import { localizedPagePath, type SiteLocale } from '~~/shared/utils/siteLocale'
 import { CPWD_SITE_NAME, COMMS_HEX } from '~/constants/brand'
 
 export interface BreadcrumbItem {
@@ -17,7 +18,7 @@ export interface SeoOptions {
   breadcrumbs?: BreadcrumbItem[]
 }
 
-function buildBreadcrumbSchema(siteUrl: string, items: BreadcrumbItem[]) {
+function buildBreadcrumbSchema(siteUrl: string, items: BreadcrumbItem[], locale: SiteLocale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -25,7 +26,7 @@ function buildBreadcrumbSchema(siteUrl: string, items: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: `${siteUrl}${item.path}`,
+      item: `${siteUrl}${localizedPagePath(item.path, locale)}`,
     })),
   }
 }
@@ -43,7 +44,9 @@ export function useSeo(options: MaybeRefOrGetter<SeoOptions>) {
       ? opts.title
       : `${opts.title} | ${brand}`
 
-    const canonical = `${siteUrl}${opts.canonicalPath ?? route.path}`
+    const lang: SiteLocale = locale.value === 'nl' ? 'nl' : 'en'
+    const pagePath = opts.canonicalPath ?? route.path
+    const canonical = `${siteUrl}${localizedPagePath(pagePath, lang)}`
 
     const image = opts.image
       ? (opts.image.startsWith('http') ? opts.image : `${siteUrl}${opts.image}`)
@@ -58,7 +61,7 @@ export function useSeo(options: MaybeRefOrGetter<SeoOptions>) {
       ? [{
           type: 'application/ld+json',
           key: 'json-ld-breadcrumb',
-          innerHTML: JSON.stringify(buildBreadcrumbSchema(siteUrl, opts.breadcrumbs)),
+          innerHTML: JSON.stringify(buildBreadcrumbSchema(siteUrl, opts.breadcrumbs, lang)),
         }]
       : []
 
@@ -67,6 +70,9 @@ export function useSeo(options: MaybeRefOrGetter<SeoOptions>) {
       htmlAttrs: { lang: locale.value },
       link: [
         { rel: 'canonical', href: canonical },
+        { rel: 'alternate', hreflang: 'nl', href: `${siteUrl}${localizedPagePath(pagePath, 'nl')}` },
+        { rel: 'alternate', hreflang: 'en', href: `${siteUrl}${localizedPagePath(pagePath, 'en')}` },
+        { rel: 'alternate', hreflang: 'x-default', href: `${siteUrl}${pagePath}` },
         { rel: 'alternate', type: 'text/plain', href: `${siteUrl}/llms.txt`, title: 'LLMs.txt' },
       ],
       meta: [

@@ -1,8 +1,8 @@
 {
   "contact": {
     "label": "CONTACT",
-    "heading": "Ready to lock in?",
-    "subtext": "Tell us about your project. Personal reply, no call centre, no detours.",
+    "heading": "How can we help?",
+    "subtext": "A question, an idea or a new project? Feel free to send a message.",
     "email": "info{'@'}cpwd.nl",
     "cta": "Get in touch",
     "form": {
@@ -12,13 +12,20 @@
       "submit": "Send message",
       "loading": "Sending...",
       "success": "Message sent!",
-      "error": "Something went wrong. Please try again."
+      "error": "Your message could not be sent. Your details are still here. Try again or email us directly.",
+      "captchaUnavailable": "The spam check is unavailable. Refresh the page or email us directly.",
+      "heading": "Send your message",
+      "messageHint": "What is your question or message about?",
+      "successLabel": "MESSAGE SENT",
+      "successDetail": "We reply within 24 hours on working days.",
+      "selectedPackage": "You are interested in: {name}",
+      "captchaPending": "Complete the spam check. Your enquiry will then be sent."
     },
     "page": {
       "hero": {
         "label": "CONTACT",
-        "heading": "Open the channel",
-        "intro": "New website or web app project? Send your brief. CPWD replies personally within 24 hours on business days.",
+        "heading": "How can we help?",
+        "intro": "A question about a website, an idea for a project or something else? Feel free to send a message.",
         "scrollHint": "Go to the form",
         "classification": "SECURE CHANNEL // OPEN",
         "fileId": "CONTACT-CPWD",
@@ -45,12 +52,36 @@
         "heading": "Several ways to reach us",
         "body": "Form, email or LinkedIn. Choose what's easiest for you. Every channel goes straight to CPWD.",
         "nodes": [
-          { "code": "FRM", "name": "Contact form", "status": "ACTIVE" },
-          { "code": "EML", "name": "Email", "status": "ACTIVE" },
-          { "code": "LNK", "name": "LinkedIn", "status": "ACTIVE" },
-          { "code": "GHT", "name": "GitHub", "status": "ACTIVE" },
-          { "code": "TEL", "name": "Phone", "status": "ON REQUEST" },
-          { "code": "MTG", "name": "Video call", "status": "ON REQUEST" }
+          {
+            "code": "FRM",
+            "name": "Contact form",
+            "status": "ACTIVE"
+          },
+          {
+            "code": "EML",
+            "name": "Email",
+            "status": "ACTIVE"
+          },
+          {
+            "code": "LNK",
+            "name": "LinkedIn",
+            "status": "ACTIVE"
+          },
+          {
+            "code": "GHT",
+            "name": "GitHub",
+            "status": "ACTIVE"
+          },
+          {
+            "code": "TEL",
+            "name": "Phone",
+            "status": "ON REQUEST"
+          },
+          {
+            "code": "MTG",
+            "name": "Video call",
+            "status": "ON REQUEST"
+          }
         ]
       },
       "secure": {
@@ -69,7 +100,7 @@
         "code": "04",
         "label": "FORM",
         "heading": "Send your message",
-        "subtext": "Fill in the form. Your message goes straight to us, no middle stations.",
+        "subtext": "Use the form or email us directly. You are welcome to ask a question without requesting a proposal.",
         "statusIdle": "READY TO SEND",
         "statusLoading": "SENDING MESSAGE...",
         "statusSuccess": "RECEIVED // WE'LL BE IN TOUCH",
@@ -113,11 +144,22 @@
         "availableStatus": "Available",
         "availableDetail": "for new projects"
       },
+      "form": {
+        "privacy": "We use your details to reply. Cloudflare Turnstile handles the spam check."
+      },
       "hud": {
         "scope": "CONTACT // CPWD",
         "routes": "CHANNELS",
         "signal": "STATUS"
       }
+    },
+    "viewWork": "Explore our work",
+    "privacyLink": "Privacy policy",
+    "termsLink": "Terms",
+    "legalLabel": "About CPWD",
+    "next": {
+      "heading": "What happens after your message?",
+      "body": "We read your message and reply by email. If you have a project in mind, we can then discuss what you need."
     }
   }
 }

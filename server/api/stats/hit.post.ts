@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
   const body = typeof raw === 'string'
     ? parseHitBody(raw)
     : raw && typeof raw === 'object'
-      ? raw as { path?: string }
+      ? raw as { path?: string, source?: unknown, campaign?: unknown, entry?: unknown }
       : null
   const path = normalizeStatsPath(body?.path)
   if (!path) return { ok: true }
@@ -24,13 +24,29 @@ export default defineEventHandler(async (event) => {
     || getRequestHeader(event, 'cf-ipcountry'),
   )
 
-  await recordSiteEvent('pageview', { path, country: country ?? undefined })
+  await recordSiteEvent('pageview', {
+    path,
+    country: country ?? undefined,
+    source: normalizeStatsSource(body?.source) ?? undefined,
+    campaign: normalizeStatsCampaign(body?.campaign) ?? undefined,
+    entry: body?.entry === true,
+  })
   return { ok: true }
 })
 
-function parseHitBody(raw: string): { path?: string } | null {
+function parseHitBody(raw: string): {
+  path?: string
+  source?: unknown
+  campaign?: unknown
+  entry?: unknown
+} | null {
   try {
-    const parsed = JSON.parse(raw) as { path?: string }
+    const parsed = JSON.parse(raw) as {
+      path?: string
+      source?: unknown
+      campaign?: unknown
+      entry?: unknown
+    }
     return parsed && typeof parsed === 'object' ? parsed : null
   } catch {
     return null

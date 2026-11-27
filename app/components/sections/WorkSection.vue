@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { getFeaturedProjects } from '~/data/projects'
+import { getFeaturedProjects, getProjectText } from '~/data/projects'
+import type { Project } from '~/data/projects'
 
 const { locale } = useI18n()
 const work = useSectionTranslations('work')
@@ -11,6 +12,14 @@ const gridRef = ref<HTMLElement | null>(null)
 
 function badgeLabel(badge: { nl: string; en: string }) {
   return locale.value === 'nl' ? badge.nl : badge.en
+}
+
+function projectCategory(project: Project) {
+  return getProjectText(project.category, locale.value)
+}
+
+function projectSubtitle(project: Project) {
+  return getProjectText(project.subtitle, locale.value)
 }
 
 let animationCtx: ReturnType<typeof import('gsap').gsap.context> | null = null
@@ -84,7 +93,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="work-section section">
+  <section id="recent-work" class="work-section section">
     <div class="work-section__header container">
       <p class="section-label">
         {{ work.t('label') }}
@@ -95,6 +104,9 @@ onUnmounted(() => {
         size="display"
         class="work-section__heading"
       />
+      <p class="work-section__intro">
+        {{ work.t('intro') }}
+      </p>
     </div>
 
     <div ref="gridRef" class="work-section__reel container container--wide">
@@ -118,7 +130,7 @@ onUnmounted(() => {
             </div>
 
             <div class="work-case__meta font-mono">
-              <span>{{ project.category }}</span>
+              <span>{{ projectCategory(project) }}</span>
               <span>{{ project.year }}</span>
             </div>
 
@@ -127,7 +139,7 @@ onUnmounted(() => {
             </h3>
 
             <p class="work-case__subtitle">
-              {{ project.subtitle }}
+              {{ projectSubtitle(project) }}
             </p>
 
             <span class="work-case__cta font-mono">
@@ -172,6 +184,14 @@ onUnmounted(() => {
 
   &__heading {
     max-width: 14ch;
+  }
+
+  &__intro {
+    @include type-lead-copy;
+    max-width: 56ch;
+    margin-top: $space-5;
+    color: $color-text-muted;
+
   }
 
   &__reel {

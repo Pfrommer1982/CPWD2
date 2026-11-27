@@ -2,6 +2,7 @@
   "project": {
     "overview": "Over dit project",
     "year": "JAAR",
+    "category": "CATEGORIE",
     "note": "NOTITIE",
     "role": "ROL",
     "technologies": "TECHNOLOGIEËN",
@@ -32,6 +33,17 @@
       "pause": "Pauze",
       "label": "VIDEO // DEMO",
       "error": "Video kon niet laden. Probeer opnieuw."
+    },
+    "lightbox": {
+      "label": "Afbeeldingen bekijken",
+      "close": "Sluiten",
+      "previous": "Vorige afbeelding",
+      "next": "Volgende afbeelding"
+    },
+    "contact": {
+      "heading": "Ook een website voor jouw diensten?",
+      "body": "Vertel me wat je wilt laten bouwen. Je hoeft nog geen complete briefing te hebben.",
+      "cta": "Vraag een voorstel aan"
     }
   }
 }

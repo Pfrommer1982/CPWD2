@@ -1,3 +1,4 @@
+import { localizedPagePath } from '../../shared/utils/siteLocale'
 import { statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { projects } from '../../app/data/projects'
@@ -54,6 +55,10 @@ export default defineEventHandler((event) => {
 
   const staticPages: SitemapUrl[] = [
     {
+      path: '/website-laten-maken-berghem', priority: '0.85', changefreq: 'monthly',
+      lastmod: getLastModified('app/pages/website-laten-maken-berghem.vue'),
+    },
+    {
       path: '/',
       priority: '1.0',
       changefreq: 'weekly',
@@ -92,12 +97,6 @@ export default defineEventHandler((event) => {
       priority: '0.8',
       changefreq: 'monthly',
       lastmod: getLastModified('app/data/knowledge.ts', 'app/pages/faq/index.vue'),
-    },
-    {
-      path: '/website-scanner',
-      priority: '0.85',
-      changefreq: 'monthly',
-      lastmod: getLastModified('app/pages/website-scanner.vue', 'server/api/site-audit.post.ts'),
     },
     {
       path: '/project-estimator',
@@ -149,7 +148,7 @@ export default defineEventHandler((event) => {
     lastmod: page.lastmod || nowIso,
   }))
 
-  const urlsXml = allPages.map((page) => {
+  const urlsXml = allPages.flatMap(page => (['nl', 'en'] as const).map(locale => ({ ...page, locale }))).map((page) => {
     const imageXml = (page.images ?? []).map((image) => `
     <image:image>
       <image:loc>${escapeXml(image.loc)}</image:loc>${image.title ? `
@@ -157,7 +156,9 @@ export default defineEventHandler((event) => {
     </image:image>`).join('')
 
     return `  <url>
-    <loc>${escapeXml(`${siteUrl}${page.path}`)}</loc>
+    <loc>${escapeXml(`${siteUrl}${localizedPagePath(page.path, page.locale)}`)}</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="${escapeXml(`${siteUrl}${localizedPagePath(page.path, 'nl')}`)}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${siteUrl}${localizedPagePath(page.path, 'en')}`)}" />
     <lastmod>${page.lastmod}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>${imageXml}
@@ -166,7 +167,8 @@ export default defineEventHandler((event) => {
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlsXml}
 </urlset>`
 })

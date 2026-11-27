@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { getProjectText } from '~/data/projects'
+
+const { locale } = useI18n()
 const props = defineProps<{
-  images: { src: string; alt: string }[]
+  images: { src: string; alt: import('~/data/projects').ProjectLocaleText }[]
   groupId: string
 }>()
 
@@ -11,6 +14,7 @@ const lightboxIndex = ref(0)
 const resolvedImages = computed(() =>
   props.images.map(img => ({
     ...img,
+    alt: getProjectText(img.alt, locale.value),
     url: imageKit.screenshot(img.src, 1600),
   })),
 )

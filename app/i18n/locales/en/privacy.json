@@ -5,7 +5,7 @@
     "heading": "Privacy policy",
     "intro": "CPWD.nl is an informational website. We do not keep visitor profiles and we have no user accounts. This policy explains what minimal processing does take place.",
     "updatedLabel": "Last updated",
-    "updatedDate": "22 September 2026",
+    "updatedDate": "27 November 2026",
     "navLabel": "Contents",
     "rightsTitle": "Your rights",
     "rightsIntro": "Even with minimal processing you have rights under the GDPR. Questions? Email info{'@'}cpwd.nl.",
@@ -14,10 +14,14 @@
     "authorityTitle": "Supervisory authority",
     "authorityBody": "If you disagree with how we handle your request, you may lodge a complaint with the Dutch Data Protection Authority (autoriteitpersoonsgegevens.nl).",
     "encrypt": {
-      "label": "End-to-end flow",
+      "label": "Privacy in practice",
       "plain": "No personal dossiers",
       "status": "ANONYMOUS TOTALS ONLY",
-      "tags": ["TLS 1.3", "AES-256", "NO IP LOG"]
+      "tags": [
+        "HTTPS",
+        "NO VISITOR PROFILES",
+        "AGGREGATE COUNTS"
+      ]
     },
     "sections": [
       {
@@ -33,7 +37,7 @@
         "title": "No storage",
         "paragraphs": [
           "This website is informational. We do not maintain a database of visitor profiles, accounts or newsletters.",
-          "Visits to cpwd.nl are not linked to a personal dossier. We do keep anonymous totals: which pages are viewed, on which day, and from which country. No IP address, no name and no message content."
+          "Visits to cpwd.nl are not linked to a visitor profile. We keep aggregated totals for page views, sources, campaign tags and clicks on key actions. These statistics do not store IP addresses, visitor IDs, names or message content."
         ]
       },
       {
@@ -53,29 +57,21 @@
         ]
       },
       {
-        "id": "welcome",
-        "title": "Visitor scan in the homepage animation",
-        "paragraphs": [
-          "The homepage may show a one-time playful scan inside its existing animation. It displays your public IP address and a broad, approximate network location when our hosting provider includes that information.",
-          "For a best-effort VPN, proxy or Tor indication and network provider name, our server sends the public IP address to ipapi.is. The result may be incomplete or inaccurate. When a VPN is detected, the displayed city is the VPN exit location, not your residence.",
-          "CPWD does not store these details or the lookup result in a database."
-        ]
-      },
-      {
         "id": "stats",
         "title": "Anonymous totals",
         "paragraphs": [
-          "For an internal statistics page we count page views, contact requests, planner requests and scans. By day, by page and by country.",
-          "Those totals contain no IP address, no name, no email and no message content. The page is not public and is not in the navigation."
+          "For a private statistics page, we count page views by day, page and country, source domains, campaign tags and key actions, including form starts and sending errors. We also count successful contact and planner requests, with only their source and campaign tag.",
+          "These statistics contain aggregate counts only; they do not store IP addresses, visitor IDs, names, email addresses or message content. The page is private and is not in the navigation."
         ]
       },
       {
         "id": "cookies",
         "title": "Cookies and local storage",
         "paragraphs": [
-          "We only use functional cookies and local browser storage, for example for language preference and to skip the original loading animation after a first visit.",
+          "The site uses functional cookies, including for your language preference and the private statistics page.",
           "No tracking or advertising cookies. You can manage cookies in your browser.",
-          "The private statistics page sets one functional session cookie after a successful login. A normal visit does not set it."
+          "The private statistics page sets one functional session cookie after a successful login. A normal visit does not set it.",
+          "The initial language uses only the country code provided by the host: the Netherlands and Belgium get Dutch, other or unknown countries get English. A manual language choice is stored in a functional cookie. No external location lookup service is used."
         ]
       },
       {

@@ -5,6 +5,17 @@ interface ContactBody {
   email?: string
   message?: string
   website?: string
+  turnstileToken?: string
+  source?: string
+  campaign?: string
+  package?: string
+}
+
+interface TurnstileResponse {
+  success: boolean
+  hostname?: string
+  action?: string
+  'error-codes'?: string[]
 }
 
 interface ResendErrorShape {
@@ -15,15 +26,23 @@ interface ResendErrorShape {
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
-  const body = await readBody<ContactBody>(event)
+  const raw = await readBody<unknown>(event)
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw createError({ statusCode: 400, statusMessage: 'Invalid request' })
+  }
+  const body = raw as ContactBody
 
   if (body.website) {
     return { success: true }
   }
 
+  await verifyTurnstile(body.turnstileToken, config.contactTurnstileSecretKey, config.public.siteUrl, import.meta.dev)
+
   const { name, email, message } = body
 
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  if (typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string'
+    || !name.trim() || !email.trim() || !message.trim()
+    || name.length > 120 || email.length > 254 || message.length > 5000) {
     throw createError({ statusCode: 400, statusMessage: 'Alle velden zijn verplicht' })
   }
 
@@ -40,6 +59,10 @@ export default defineEventHandler(async (event) => {
 
   const toAddress = config.contactToEmail || 'info@cpwd.nl'
   const fromAddress = config.contactFromEmail || 'CPWD Contact <noreply@cpwd.nl>'
+  const packageNames: Record<string, string> = { 'one-page': 'One-page website', business: 'Bedrijfswebsite', portfolio: 'Portfolio', webshop: 'Webshop', webapp: 'Webapp' }
+  const packageName = typeof body.package === 'string' && Object.hasOwn(packageNames, body.package) ? packageNames[body.package] : '-'
+  const source = normalizeStatsSource(body.source) || 'direct'
+  const campaign = normalizeStatsCampaign(body.campaign) || '-'
   const safeName = escapeHtml(payload.name)
   const safeEmail = escapeHtml(payload.email)
   const safeMessage = escapeHtml(payload.message).replace(/\n/g, '<br>')
@@ -63,6 +86,8 @@ export default defineEventHandler(async (event) => {
       <h2>Nieuw contactbericht</h2>
       <p><strong>Naam:</strong> ${safeName}</p>
       <p><strong>Email:</strong> ${safeEmail}</p>
+      <p><strong>Interesse:</strong> ${escapeHtml(packageName || '-')}</p>
+      <p><strong>Bron:</strong> ${escapeHtml(source)} · <strong>Campagne:</strong> ${escapeHtml(campaign)}</p>
       <p><strong>Bericht:</strong></p>
       <p>${safeMessage}</p>
     `,
@@ -90,9 +115,44 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 502, statusMessage: 'Verzenden mislukt. Probeer het later opnieuw.' })
   }
 
-  await recordSiteEvent('contact').catch(() => undefined)
+  await recordSiteEvent('contact', {
+    source: normalizeStatsSource(body.source) ?? undefined,
+    campaign: normalizeStatsCampaign(body.campaign) ?? undefined,
+  }).catch(() => undefined)
   return { success: true }
 })
+
+async function verifyTurnstile(token: string | undefined, secret: string, siteUrl: string, isDev: boolean) {
+  if (!secret || typeof token !== 'string' || !token || token.length > 4096) {
+    throw createError({ statusCode: 400, statusMessage: 'Botcontrole kon niet worden bevestigd. Vernieuw de pagina en probeer het opnieuw.', data: { code: 'captcha' } })
+  }
+
+  let result: TurnstileResponse
+  try {
+    result = await $fetch<TurnstileResponse>('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: { secret, response: token },
+    })
+  } catch {
+    throw createError({ statusCode: 503, statusMessage: 'Botcontrole is tijdelijk niet beschikbaar. Probeer het later opnieuw.', data: { code: 'captcha' } })
+  }
+
+  let expectedHostname = ''
+  try {
+    expectedHostname = new URL(siteUrl).hostname
+  } catch {
+    // If the public URL is misconfigured, do not accept an unbound hostname.
+  }
+
+  const isCloudflareTestSecret = isDev && secret === '1x0000000000000000000000000000000AA'
+  const allowedHostnames = isDev ? [expectedHostname, 'localhost', '127.0.0.1'] : [expectedHostname]
+  const invalidRealWidget = !isCloudflareTestSecret
+    && (result.action !== 'contact' || !expectedHostname || !allowedHostnames.includes(result.hostname || ''))
+
+  if (!result.success || invalidRealWidget) {
+    throw createError({ statusCode: 400, statusMessage: 'Botcontrole verlopen of ongeldig. Vernieuw de controle en probeer het opnieuw.', data: { code: 'captcha' } })
+  }
+}
 
 function escapeHtml(value: string) {
   return value

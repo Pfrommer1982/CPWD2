@@ -29,8 +29,8 @@ const DEFAULT_ANSWERS: WebsitePlannerAnswers = {
   updates: null,
   capabilities: [],
   content: null,
-  visual: null,
-  care: null,
+  visual: 'calm',
+  care: 'self',
 }
 
 function roundToStep(value: number, step: number) {

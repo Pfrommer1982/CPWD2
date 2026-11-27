@@ -1,0 +1,80 @@
+{
+  "localWebsite": {
+    "label": "WEBSITES VANUIT BERGHEM",
+    "heading": "Website laten maken in Berghem",
+    "seoTitle": "Website laten maken in Berghem en omgeving",
+    "seoDescription": "Een website, webshop of webapp laten maken vanuit Berghem? CPWD werkt in de regio Oss, Uden, Nijmegen en Den Bosch én op afstand. Bekijk werk en vanafprijzen.",
+    "intro": "CPWD maakt websites, webshops en webapps vanuit Berghem. Voor bedrijven, verenigingen en iedereen met een online plan. Vertel wat je wilt laten bouwen; dan bespreken we de mogelijkheden.",
+    "contact": "Bespreek je website",
+    "areaLabel": "BERGHEM EN OMGEVING · CIRCA {radius} KM",
+    "areaHeading": "Vanuit Berghem, voor de hele regio",
+    "areaBody": "CPWD werkt vanuit Berghem en richt zich lokaal op een straal van ongeveer {radius} km. Hieronder staan enkele plaatsen in die regio. Voor vragen en het afstemmen van je website kun je rechtstreeks contact opnemen.",
+    "remote": "Woon of werk je verder weg? Ook dan kun je bij CPWD terecht. Afstemmen kan per e-mail; andere vormen van overleg spreken we samen af.",
+    "offerLabel": "WAT WIL JE LATEN BOUWEN?",
+    "offerHeading": "Een website die past bij je plannen",
+    "from": "Vanaf {price}",
+    "discuss": "Bespreek deze website",
+    "prices": "Bekijk alle prijzen",
+    "priceNote": "Dit zijn vanafprijzen. Inhoud, extra pagina’s en functies worden vooraf afgesproken. Een contactformulier is een extra optie van {form}. Hosting via CPWD is optioneel vanaf {hosting} per jaar. Je ontvangt eerst een vaste offerte.",
+    "options": {
+      "one-page": {
+        "title": "One-page website",
+        "body": "Een compacte website met je belangrijkste informatie op één pagina. Bijvoorbeeld voor een initiatief, een dienst of een eerste online presentatie."
+      },
+      "business": {
+        "title": "Bedrijfswebsite",
+        "body": "Meer ruimte voor je bedrijf, diensten en werk. De basisprijs omvat drie pagina’s; verdere inhoud en functies stemmen we vooraf af."
+      },
+      "webshop": {
+        "title": "Webshop",
+        "body": "Een online winkel om producten te presenteren en te verkopen. Productaantallen, betaalmogelijkheden en beheer bepalen de verdere uitwerking."
+      }
+    },
+    "processLabel": "VAN EERSTE BERICHT TOT LIVEGANG",
+    "processHeading": "Zo verloopt het traject",
+    "steps": {
+      "brief": {
+        "title": "Vertel wat je nodig hebt",
+        "body": "Beschrijf je idee of stuur de link naar je huidige website. Een technische briefing is niet nodig."
+      },
+      "quote": {
+        "title": "Duidelijke afspraken vooraf",
+        "body": "We bespreken inhoud, functies en planning. Je ontvangt een vaste offerte voordat de bouw begint."
+      },
+      "build": {
+        "title": "Ontwerp, bouw en controle",
+        "body": "Je bekijkt het ontwerp en de website voordat deze live gaat. We controleren samen de inhoud en afgesproken functies."
+      }
+    },
+    "workLabel": "WERK IN BEELD",
+    "workHeading": "Bekijk wat er is gebouwd",
+    "viewProject": "Bekijk het project",
+    "questionsHeading": "Vragen over je website",
+    "questions": {
+      "start": {
+        "q": "Moet ik al weten hoe mijn website eruit moet zien?",
+        "a": "Nee. Een korte beschrijving van wat je wilt laten zien of mogelijk maken is genoeg om te beginnen. De indeling en het ontwerp werken we daarna uit."
+      },
+      "existing": {
+        "q": "Kan ik ook met een bestaande website terecht?",
+        "a": "Ja. Stuur de link en beschrijf wat je wilt veranderen. We bespreken of aanpassingen passen of dat een nieuwe website logischer is."
+      },
+      "distance": {
+        "q": "Werkt CPWD alleen voor Berghem en Oss?",
+        "a": "Nee. CPWD werkt vanuit Berghem, maar je hoeft niet in de regio te wonen of werken. Ook projecten op afstand zijn welkom."
+      }
+    },
+    "heroLine": "Website laten maken in",
+    "heroNote": "Rechtstreeks contact. Vooraf een vaste offerte.",
+    "registerLabel": "Een greep uit het werkgebied",
+    "processNote": "Geen technisch plan nodig. We maken de stappen concreet en houden je betrokken bij het ontwerp en de bouw.",
+    "allWork": "Bekijk al het werk",
+    "questionsLabel": "GOED OM TE WETEN",
+    "diagram": {
+      "label": "Berghem en omgeving",
+      "radius": "Circa {radius} km · ook op afstand",
+      "pause": "Pauzeer animatie",
+      "resume": "Hervat animatie"
+    }
+  }
+}

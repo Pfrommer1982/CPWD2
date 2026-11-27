@@ -100,6 +100,8 @@ export interface ProjectEstimateRequestPayload {
   phone?: string
   note?: string
   website?: string
+  source?: string
+  campaign?: string
   locale: 'nl' | 'en'
   estimate: {
     projectCode: string
